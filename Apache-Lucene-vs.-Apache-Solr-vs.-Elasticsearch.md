@@ -1,4 +1,4 @@
-# Welcome to the search-engines-comparison-on-we-retail wiki!
+# Welcome to the Search Engines Comparison project!
 
 This project is made from a pure curiosity of how are systems today able to handle so much data and recognize valuable information so fast and with such reliability. This is part of the Master's Thesis on Faculty of Organization and Informatics - Varaždin, Croatia.
 
@@ -65,11 +65,11 @@ User can choose to search different types of content. Options are:
 * All content (pages and assets combined in results)
 * By tag (look for all pages and assets with tag that matches the given term)
 
-Manual reindexing or deleting index data is possible directly from search component.
+* Manual reindexing or deleting index data is possible directly from search component.
+
 
 Detailed implementation of all search engines is available here:
 //TODO
-
 Results of this research is available here:
 //TODO
 
