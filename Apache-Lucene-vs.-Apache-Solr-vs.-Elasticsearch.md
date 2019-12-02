@@ -69,9 +69,25 @@ We Retail is a Web shop that contains about 800 pages which is not much in aspec
 
 For this purpose, there is a great article on top 10 criteria for evaluating search engines made by SEARCH TECHNOLOGIES - part of ACCENTURE. Every one of them is going to be mentioned and explained in relation with research made in this project.
 
-1. TODO
-...
+1. Core Technology
 
+2. Scalability
+
+3. Connectors
+
+4. Content Processing
+
+5. Indexing
+
+6. Query Functionality
+
+7. Search Relevancy
+
+8. Security
+
+9. User Interface
+
+10. Administration, Monitoring & Maintenance
 
 Detailed implementation of all search engines is available here:
 TODO
