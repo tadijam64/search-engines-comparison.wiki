@@ -148,6 +148,12 @@ There are options of introducing special rules based on machine learning analysi
 **While elasticsearch is easier to get started with due to better documentation, higher abstraction level of its API, it is also possible to set many configuration options inside of Java code, without a need to edit configuration (.yaml) files. In Solr it is different, but once you set your .xml configuration files properly, you are ready to perform many search options with minimum room for making a mistake.**
 
 ### 5. Indexing
+> Some aspects of an indexing task include:
+> * Speed of indexing – this is a most commonly evaluated component of indexing. Faster indexing speed allows for greater efficiency, especially if you’re indexing data from social media (ex. millions of tweets per second) or other massive data sources.
+> * Indexing latency – this is the time between indexing and when the content can actually be returned in search results.
+> * Dynamic fields – some search engines require pre-defined fields before indexing while others can automatically define fields during indexing. With the latter, you won’t need to re-index everything
+> as new fields are added; only new fields need to be added for re- indexing.
+
 
 ### 6. Query Functionality
 
