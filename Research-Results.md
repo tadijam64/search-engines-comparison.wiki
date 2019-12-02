@@ -1,7 +1,11 @@
 We Retail is a Web shop that contains about 800 pages which is not much in aspect of what search engines can handle, but it is common application with real content and search engine component as a core functionality. There will also be additional content rendering to test search performance, but for now the focus will be on ease of starting to use the search engines mentioned and how well they perform at common, usual business case of Web-shop application.
 
+![WeRetial](https://user-images.githubusercontent.com/21061194/69993586-67b78680-154c-11ea-9fff-e21abdebae1a.png)
+> We Retail Home Page
+
 ## Apache Lucene vs. Jackrabbit Oak Lucene
 Apache Lucene is a great root of many search engines of many applications we use everyday. It surely can be considered as a revolution in search world specially if we consider it was made in 1999. However, it is just a library and it is not efficient to use it since the whole system should be set up to have a fast, relevant and remote search engine. **Better approach would be to use some of engines that have expanded capabilities based on Apache Lucene, like AEM's Jackrabbit Oak implementation of Lucene.**
+
 
 Jackrabbit Oak Lucene is search implemented as part of AEM's JCR repository to "mark" data from the repository that should be indexed and searched. There are many rules that could be set up and can satisfy all clients needs except the following two:
 * Scalability - it can search only data that is saved in repository which requires large memory resources.
