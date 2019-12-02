@@ -7,7 +7,7 @@ This project is made from a pure curiosity of how are systems today able to hand
 # Introduction
 Most critical part of almost every application for user and for company is search functionality. Why is that so?
 
-According to Bernard Marr,"[How Much Data Do We Create Every Day](https://www.forbes.com/sites/bernardmarr/2018/05/21/how-much-data-do-we-create-every-day-the-mind-blowing-stats-everyone-should-read/#7834d86c60ba): How Much Data Do We Create Every Day? The Mind-Blowing Stats Everyone Should Read 2019. here are some facts:
+According to Bernard Marr,"[How Much Data Do We Create Every Day](https://www.forbes.com/sites/bernardmarr/2018/05/21/how-much-data-do-we-create-every-day-the-mind-blowing-stats-everyone-should-read/#7834d86c60ba): The Mind-Blowing Stats Everyone Should Read 2019. here are some facts:
 
 * 500 million tweets are published in one day.
 * 294 billion mails are sent every day.
