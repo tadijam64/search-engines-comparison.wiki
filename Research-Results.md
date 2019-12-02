@@ -127,12 +127,12 @@ In _Solr_, dynamic fields can be set in configuration file, while in _Elasticsea
 
 For _Solr_ authentication is defined in _security.json_ file or with _Basic Authentication API_. Username and password are sent in a plain text so you should make sure to secure _SSL_. With _Elasticsearch_ authentication is defined in _elasticsearch.yaml_ file under x_pack.security.authc.realms_ section.
 
-**Both search engines support existing authentication mechanisms like _LDAP_ (without support for sub-groups), _PKI, Active Directory, Kerberos_ etc...**
+Both search engines support existing authentication mechanisms like _LDAP_ (without support for sub-groups), _PKI, Active Directory, Kerberos_ etc...
 
-**_Apache Solr_ supports only rule-based authentication while _Elasticsearch_ supports both _rule-based_ and _attribute-based_ authentication.**
+_Apache Solr_ supports only rule-based authentication while _Elasticsearch_ supports both _rule-based_ and _attribute-based_ authentication.
 
 ### 9. User Interface
-**There is no OOTB user interface for Apache Solr and Elasticsearch.**
+There is no OOTB user interface for Apache Solr and Elasticsearch.
 
 ### 10. Administration, Monitoring & Maintenance
-**Apache Solr has free administration interface which is very detailed, intuitive and reliable, while Elasticsearch has the same, but it is free only for trail period of 14 days.**
+Apache Solr has free administration interface which is very detailed, intuitive and reliable, while Elasticsearch has the same, but it is free only for trail period of 14 days.
