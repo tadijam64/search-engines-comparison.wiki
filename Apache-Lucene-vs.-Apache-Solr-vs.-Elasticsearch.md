@@ -65,12 +65,17 @@ User can choose to search different types of content. Options are:
 * All content (pages and assets combined in results)
 * By tag (look for all pages and assets with tag that matches the given term)
 
-* Manual reindexing or deleting index data is possible directly from search component.
+
+Manual reindexing or deleting index data is possible directly from search component.
+
 
 
 Detailed implementation of all search engines is available here:
+
 //TODO
+
 Results of this research is available here:
+
 //TODO
 
 
