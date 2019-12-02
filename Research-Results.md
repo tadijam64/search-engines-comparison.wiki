@@ -1,4 +1,3 @@
-# Research Results
 We Retail is a Web shop that contains about 800 pages which is not much in aspect of what search engines can handle, but it is common application with real content and search engine component as a core functionality. There will also be additional content rendering to test search performance, but for now the focus will be on ease of starting to use the search engines mentioned and how well they perform at common, usual business case of Web-shop application.
 
 ## Apache Lucene vs. Jackrabbit Oak Lucene
