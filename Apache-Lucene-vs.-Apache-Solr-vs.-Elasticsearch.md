@@ -154,10 +154,34 @@ There are options of introducing special rules based on machine learning analysi
 > * Dynamic fields – some search engines require pre-defined fields before indexing while others can automatically define fields during indexing. With the latter, you won’t need to re-index everything
 > as new fields are added; only new fields need to be added for re- indexing.
 
+Latency primarily depends on configuration files, ways of implementation and physical memory. In Elasticsearch this is usually problem of not using _BulkIndexRequest_ class, but _IndexRequest_ class instead.
+
+In _Solr_, dynamic fields can be set in configuration file, while in _Elasticsearch_ it is OOTB functionality.
 
 ### 6. Query Functionality
+> * Query speed
+> * Keyword search
+> * Boolean search
+> * Wildcards
+> * XML search
+> * Field searches
+> * Facets
+> * Sorting
+> * Range searches
+> * Stemming/lemmatization
+> * Synonyms
+> * “Did you mean”
+> * Auto suggestion/query completion
+
+**All of above functionalities are expected of a search engine to be able to handle, and they are all possible to implement in both Apache Solr and Elasticsearch.**
 
 ### 7. Search Relevancy
+> Your search engine should be able to seamlessly support the relevancy tuning tasks below.
+> * Relevancy boosting – prioritizing search results based on specific criteria.
+> * Engine scoring – this uses predictive analytics and sophisticated algorithms for calculating search accuracy metrics, which are helpful for comparing and improving search engine performance over time. Watch a live discussion and demo here.
+> * Tunability – often open source search engines allow for more flexibility, making it easier to configure relevancy algorithms for your specific business or industry.
+
+
 
 ### 8. Security
 
