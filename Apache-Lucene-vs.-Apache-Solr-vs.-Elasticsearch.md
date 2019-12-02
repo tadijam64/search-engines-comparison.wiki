@@ -71,11 +71,7 @@ Manual reindexing or deleting index data is possible directly from search compon
 
 
 Detailed implementation of all search engines is available here:
-
 //TODO
 
 Results of this research is available here:
-
 //TODO
-
-
