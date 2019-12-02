@@ -89,6 +89,8 @@ Latency primarily depends on configuration files, ways of implementation and phy
 
 In _Solr_, dynamic fields can be set in configuration file, while in _Elasticsearch_ it is OOTB functionality.
 
+**Index creation and manipulation is satisfying for given use case in both search engines.**
+
 ### 6. Query Functionality
 > * Query speed
 > * Keyword search
@@ -112,10 +114,25 @@ In _Solr_, dynamic fields can be set in configuration file, while in _Elasticsea
 > * Engine scoring – this uses predictive analytics and sophisticated algorithms for calculating search accuracy metrics, which are helpful for comparing and improving search engine performance over time. Watch a live discussion and demo here.
 > * Tunability – often open source search engines allow for more flexibility, making it easier to configure relevancy algorithms for your specific business or industry.
 
-
+**There is huge amount of freedom to manipulate with relevancy that is based on Boolean and Vector-Space model (tf-idf algorithm). Both search engines offer search logs for analysis as well. No huge difference is noticed since both are based on Lucene relevancy system.**
 
 ### 8. Security
 
+> In many organizations, the most sensitive documents are kept in repositories with particularly complex security regimes. Make sure the following capabilities are built-in or can be integrated seamlessly with your search engine.
+> * Authentication / SSO (Single Sign On)
+> * Authorization
+> * Document-level security
+> * Field-level security
+> * Third-party security trimming APIs
+
+For _Solr_ authentication is defined in _security.json_ file or with _Basic Authentication API_. Username and password are sent in a plain text so you should make sure to secure _SSL_. With _Elasticsearch_ authentication is defined in _elasticsearch.yaml_ file under x_pack.security.authc.realms_ section.
+
+**Both search engines support existing authentication mechanisms like _LDAP_ (without support for sub-groups), _PKI, Active Directory, Kerberos_ etc...**
+
+**_Apache Solr_ supports only rule-based authentication while _Elasticsearch_ supports both _rule-based_ and _attribute-based_ authentication.**
+
 ### 9. User Interface
+**There is no OOTB user interface for Apache Solr and Elasticsearch.**
 
 ### 10. Administration, Monitoring & Maintenance
+**Apache Solr has free administration interface which is very detailed, intuitive and reliable, while Elasticsearch has the same, but it is free only for trail period of 14 days.**
