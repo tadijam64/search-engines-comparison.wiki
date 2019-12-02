@@ -82,36 +82,82 @@ Many details of Jackrabbit Oak Lucene is available in this post:
 ## Apache Solr vs. Elasticsearch
 These are both infrastructures that rely on Apache Lucene. They are similar since they are both using Lucene, but there are some differences to be compared.
 
-> **Note that this research is based on using the search engines with Adobe Experience Manager and We Retail application, so it might not be the case for every other business case. Also, please take notice of versions mentioned in Introduction section, because these parameters can be changed in the future.**
+> **Note that this research is based on using the search engines with Adobe Experience Manager and We Retail application, so it might not be the case for every other business case. Also, please take notice of versions mentioned in the [Introduction section](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene-vs.-Apache-Solr-vs.-Elasticsearch#introduction), because these parameters can be changed in the future.**
 
 For this purpose, there is a great article on top 10 criteria for evaluating search engines made by SEARCH TECHNOLOGIES - part of ACCENTURE. Every one of them is going to be mentioned and explained in relation with research made in this project.
 
 
-1. Core Technology
-* What’s the base programming technology?
-* Is it open source or proprietary?
-* What are the total licensing costs?
-* What are the skill sets needed?
+### 1. Core Technology
+> * What’s the base programming technology?
+> * Is it open source or proprietary?
+> * What are the total licensing costs?
+> * What are the skill sets needed?
 
-Apache Solr and Elasticsearch are both written in Java and based on Apache Lucene. They are both open source projects, so no licensing costs are needed. Skills needed are basic programming skills, because they can be implemented in almost all programming languages. Documentation is pretty detailed and there are a lot of examples available. However, for me personally, Elasticsearch has better documentation and works on higher abstraction level with its High-Level-Rest-Java client. Also, it has documentation available in both Java or CURL, while for Apache Solr it is mostly written only for CURL.
+Apache Solr and Elasticsearch are both written in Java and based on Apache Lucene. They are both open source projects, so no licensing costs are needed. Skills needed are basic programming skills, because they can be implemented in almost all programming languages. Documentation is pretty detailed and there are a lot of examples available.
 
-2. Scalability
+**However, for me personally, Elasticsearch has better documentation and works on higher abstraction level with its High-Level-Rest-Java client. Also, it has documentation available in both Java or CURL, while for Apache Solr it is mostly written only for CURL.**
 
-3. Connectors
+### 2. Scalability
+> Consider the following factors to see whether it would be relatively easy or more complex to scale your search engine:
+> * Number of data sources
+> * Number of records
+> * Number of updates
 
-4. Content Processing
+Scalability is what search engines are made for. Both compared search engines are very good with managing scalability.
 
-5. Indexing
+In Solr, maximum number of documents per one index is 2 billion.  There are no other restrictions, but performance is significantly lower when unusual number of documents/fields are indexed. This could be avoided with proper use of indexes, documents fields and configuration files. I.e. dynamic fields are usually sign of a bad configuration in Solr. It is hard to reach limits on production app.
 
-6. Query Functionality
+In Elasticsearch, borders are set in configuration files. The number of documents per one shard is 2 billion, but it is always recommended to use lower number of fields inside of one document, and larger number of documents. Maximum number of fields is defined inside of configuration files. There are methods that can improve retrieving large number of documents like Scroll API.
 
-7. Search Relevancy
+**The app used for this research had only ~800 documents so it had no scalability problems.**
 
-8. Security
+### 3. Connectors
+> Some search engines provide pre-built connectors to common business applications while others (especially open source engines) do not. In some cases, out-of-the-box connectors may be sufficient. In other cases, you may need custom-built connectors to ensure availability, data quality, and security.
 
-9. User Interface
+**Both Solr and Elasticsearch support following connectors:**
+* File systems
+* Relational Database
+* Content Management Systems (Adobe Experience Manager)
+* Collaboration apps
+* Staging Repositories
+* Social Media Apps
+* Many Others
 
-10. Administration, Monitoring & Maintenance
+### 4. Content Processing
+
+> Records merging can follow these rules:
+> * Merging by identifier
+> * Merging by rule
+> * Merging by content similarity
+> * Custom data structures
+> * Returning specific field set
+
+It is necessary to bring all data (no matter of its source) to the same format for indexing. Other than that, it is important to be aware of required taxonomy based on document categorisation and use of complex rules which helps organisations to achieve their idea of a search functionality.
+
+![Screenshot 2019-12-02 at 17 04 36](https://user-images.githubusercontent.com/21061194/69974580-d503f100-1525-11ea-9116-1a9e7c63302a.png)
+> This is why is good content processing important
+
+_Apache Solr_ uses _IndexMergeTool_ to merge different indexes into one, while _Elasticsearch_ has no specific tool for doing this, but it can be done by setting configuration field "max_num_segments=1" and then running _forcemerge_ function.
+
+It is possible to create a unique data taxonomy but it always depends on the business case. For the We Retail application one page represented one document while its properties were represented as a field inside that document. The same was done with Assets (images). It is possible by using _Solr_ and _Elasticsearch_ as well.
+
+Both Solr and Elasticsearch support entity recognition in text. In Elasticsearch it is done by _Annotated Text Plugin_.
+
+There are options of introducing special rules based on machine learning analysis in both search engines.
+
+**While elasticsearch is easier to get started with due to better documentation, higher abstraction level of its API, it is also possible to set many configuration options inside of Java code, without a need to edit configuration (.yaml) files. In Solr it is different, but once you set your .xml configuration files properly, you are ready to perform many search options with minimum room for making a mistake.**
+
+### 5. Indexing
+
+### 6. Query Functionality
+
+### 7. Search Relevancy
+
+### 8. Security
+
+### 9. User Interface
+
+### 10. Administration, Monitoring & Maintenance
 
 Detailed implementation of all search engines is available here:
 TODO
