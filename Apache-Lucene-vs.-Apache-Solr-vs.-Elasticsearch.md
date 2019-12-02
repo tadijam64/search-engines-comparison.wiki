@@ -16,7 +16,9 @@ According to R.Kwok,"[Best Practice #2](https://www.apteligent.com/technical-res
 * 65 billion messages are exchanged every day on WhatsApp
 * 5 million user search's are performed every single day.
 
-![bigdata-01](https://user-images.githubusercontent.com/21061194/69919099-931d7100-1479-11ea-9e0d-e41a5a5c8d38.png)
+![franki-chamaki-1K6IQsQbizI-unsplash](https://user-images.githubusercontent.com/21061194/69962905-513f0a00-150f-11ea-9b65-95b822feb58b.jpg)
+
+
 > Big Data
 
 You don't have to be an IT expert to realize this is much data and computer resources to handle all of this would probably be very expensive. If you relate this research with Marissa Mayer's talk on Web 2.0 conference, you would think that solution for this "big data" problem is pretty huge.
@@ -67,9 +69,31 @@ User can choose to search different types of content. Options are:
 # Research Results
 We Retail is a Web shop that contains about 800 pages which is not much in aspect of what search engines can handle, but it is common application with real content and search engine component as a core functionality. There will also be additional content rendering to test search performance, but for now the focus will be on ease of starting to use the search engines mentioned and how well they perform at common, usual business case of Web-shop application.
 
+## Apache Lucene vs. Jackrabbit Oak Lucene
+Apache Lucene is a great root of many search engines of many applications we use everyday. It surely can be considered as a revolution in search world specially if we consider it was made in 1999. However, it is just a library and it is not efficient to use it since the whole system should be set up to have a fast, relevant and remote search engine. **Better approach would be to use some of engines that have expanded capabilities based on Apache Lucene, like AEM's Jackrabbit Oak implementation of Lucene.**
+
+Jackrabbit Oak Lucene is search implemented as part of AEM's JCR repository to "mark" data from the repository that should be indexed and searched. There are many rules that could be set up and can satisfy all clients needs except the following two:
+* Scalability - it can search only data that is saved in repository which requires large memory resources.
+* Searching external data - external data should be first saved to the repository to be searched which is often not efficient and scalabile.
+
+Many details of Jackrabbit Oak Lucene is available in this post:
+//TODO
+
+## Apache Solr vs. Elasticsearch
+These are both infrastructures that rely on Apache Lucene. They are similar since they are both using Lucene, but there are some differences to be compared.
+
+> **Note that this research is based on using the search engines with Adobe Experience Manager and We Retail application, so it might not be the case for every other business case. Also, please take notice of versions mentioned in Introduction section, because these parameters can be changed in the future.**
+
 For this purpose, there is a great article on top 10 criteria for evaluating search engines made by SEARCH TECHNOLOGIES - part of ACCENTURE. Every one of them is going to be mentioned and explained in relation with research made in this project.
 
+
 1. Core Technology
+* What’s the base programming technology?
+* Is it open source or proprietary?
+* What are the total licensing costs?
+* What are the skill sets needed?
+
+Apache Solr and Elasticsearch are both written in Java and based on Apache Lucene. They are both open source projects, so no licensing costs are needed. Skills needed are basic programming skills, because they can be implemented in almost all programming languages. Documentation is pretty detailed and there are a lot of examples available. However, for me personally, Elasticsearch has better documentation and works on higher abstraction level with its High-Level-Rest-Java client. Also, it has documentation available in both Java or CURL, while for Apache Solr it is mostly written only for CURL.
 
 2. Scalability
 
