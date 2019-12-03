@@ -85,7 +85,11 @@ The lower its appearance is in other documents (whole index), it will have highe
 
 
 
+After reading this, you are ready to dive into practical work on implementing Apache Solr or Elasticsearch that can be found here:
 
+//TODO
+
+//TODO
 
 
 
