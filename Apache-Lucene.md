@@ -45,23 +45,23 @@ If we then decide to use some analyzers on the following sentence, the following
 
 > „Lucene is mainly used for information retrieval and you can read more about it at lucene.apache.org.“
 
-Whitespace Analyzer:
+* Whitespace Analyzer:
 
 > [Lucene] [is] [mainly] [used] [for] [information] [retrieval] [and] [you] [can] [read] [more] [about] [it] [at] [lucene.apache.org.]
 
-Simple Analyzer:
+* Simple Analyzer:
 
 > [lucene] [is] [mainly] [used] [for] [information] [retrieval] [and] [you] [can] [read] [more] [about] [it] [at] [lucene] [apache] [org]
 
-Stop Analyzer:
+* Stop Analyzer:
 
 > [lucene] [mainly] [used] [information] [retrieval] [you] [can] [read] [more] [about] [lucene] [apache] [org]
 
-Standard Analyzer:
+* Standard Analyzer:
 
 > [lucene] [mainly] [used] [information] [retrieval] [you] [can] [read] [more] [about] [lucene.apache.org]
 
-Snowball Analyzer:
+* Snowball Analyzer:
 
 > [lucen] [is] [main] [use] [for] [inform] [retriev] [and] [you] [can] [read] [more] [about] [it] [at] [lucene.apache.org]
 
