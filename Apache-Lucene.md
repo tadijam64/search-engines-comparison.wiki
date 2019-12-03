@@ -7,7 +7,7 @@ _Apache Lucene_ functions on the following model:
 **1. Retrieve data   ->   2. Add data to index   ->   3. Search data**
 
 ### Retrieving data
-Retrieving data is a mechanism which is not related to Lucene, but it is crucial for its proper functioning. Sometimes data is imported from many different sources so it is necessary to convert all of the data to the same format so that index can treat it the same. One index can hold only one data format which is represented in its documents and fields.
+Retrieving data is a mechanism which is not happening "inside of" Lucene, but it is crucial for its proper functioning. Sometimes data is imported from many different sources so **it is necessary to convert all of the data to the same format** so that index can treat it the same. One index can hold only one data format which is represented in its documents and fields.
 
 > Important: _Lucene_ can have many indexes. Every index has many documents. Every document has many fields. Every field can have many different attributes.
 
@@ -19,7 +19,7 @@ Example of data that can be retrieved:
 * PDF
 
 ### Indexing data
-Adding data to the index is called indexing. Apache Lucene uses mechanism called inverted index to index given data. This is core concept of understanding Lucene indexing. It is going to be explained through an example of the following three sentences:
+Adding data to the index is called indexing. Apache Lucene uses mechanism called **inverted index** to index given data. This is core concept of understanding Lucene indexing. It is going to be explained through an example of the following three sentences:
 
 1. Lucene.
 2. Lucene and Solr.
@@ -28,6 +28,7 @@ Adding data to the index is called indexing. Apache Lucene uses mechanism called
 Every sentence represents one document, and they are all saved to one index. This index is inverted one, has flat architecture, and it looks like this:
 
 <img width="169" alt="Screenshot 2019-12-03 at 10 04 47" src="https://user-images.githubusercontent.com/21061194/70036094-599d5080-15b4-11ea-82a5-b092913b7153.png">
+
 > Source: Lucene 4 Cookbook - Edwood Ng, 2015.
 
 Words in index are sorted alphabetically so it is easy to find them, and other column shows in which index this specific word (term) can be found.
@@ -62,23 +63,23 @@ Snowball Analyzer:
 
 > [lucen] [is] [main] [use] [for] [inform] [retriev] [and] [you] [can] [read] [more] [about] [it] [at] [lucene.apache.org]
 
-Many different analyzer classes apply different rules which can be seen above. It is important to choose correct analyzer according to the data you are indexing.
+Many different analyzer classes apply different rules which can be seen above. It is important to choose correct analyzer according to the structure of data you are indexing.
 
-Another important thing is to be aware that analyzers are used not only on indexing time, but also on the query time.
+**Another important thing is to be aware that analyzers are used not only on indexing time, but also on the query time.**
 
 
 ### Search data
 To search data from index, QueryParser class is used. QueryParser converts text to QueryObject by casting given string to token and applying analyzers on it. Then QueryOobject is used to search matching documents in index.
 
-Search results mainly depends on index and query configuration. For the term that user types, it first uses Boolean model to diversify between documents that match given term and the on that do not.
+**Search results mainly depends on index and query configuration.** For the term that user types, it first uses Boolean model to separate documents that match given term from the ones that doesn't.
 
-After that, it is necessary to sort results that match given term. That is done using Vector-Space Model which is based on term frequency - inverse document frequency (tf-idf) algorithm. To keep this documents on high abstraction level, let's not go too deep into explaining this algorithm. The most important thing to remember is that results in Lucene are by default sorted in a way that top search result is the one that matches one document many times in relation with its matching with other documents in index. This can be confusing so to explain it better:
+After that, it is necessary to sort results that match given term. That is done using Vector-Space Model which is based on **term frequency - inverse document frequency** (tf-idf) algorithm. To keep this documents on high abstraction level, let's not go too deep into explaining this algorithm. The most important thing to remember is that results in Lucene are by default sorted in a way that top search result is the one that matches one document the most times in relation with its matching with other documents in index. This can be confusing so to explain it better:
 
-If term a matches document A on two different places inside of that document, and it does not match any other document in the index, its score will be the highest.
+If term "a" matches the document "A" on two different places inside of that document, and it does not match any other document in the index, its score will be the highest.
 
-If it matches some other documents as well, it will then be considered in which of these documents is appeared more times.
+If it matches some other documents as well, it will then be considered in which of these documents given "term" appeared more times.
 
-The lower its appearance is in other documents, it will have higher score.
+The lower its appearance is in other documents (whole index), it will have higher score.
 
 
 
