@@ -83,7 +83,7 @@ Manual reindexing or deleting index data is possible directly from the search co
 
 ***
 
-#Would you like to know more?
+# Would you like to know more?
 
 This is the first part of the multi-part tutorial on this subject. This part keeps abstraction on high level, so no technical knowledge is needed. This is not the case for other parts of tutorial.
 
