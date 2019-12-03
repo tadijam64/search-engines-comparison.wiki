@@ -9,7 +9,7 @@ Since we are witnessing fast growth of data, scalability isn't a problem that on
 My research has shown that Apache Solr and Elasticsearch are almost equally capable of handling regular business use cases like it is We Retail application. Using Apache Lucene has its advantages in implementation freedom, but I personally consider it not worth the effort since it is similar to creating search engine from scratch.  However, there are slight differences worth noticing that are going to be explained later in this tutorial. Take into consideration that I have a slight bias for Elasticsearch because of the faster implementation and modern documentation.
 ***
 
-## Why search engines?
+# Why search engines?
 
 Most critical part of almost every application for the user and for the company is search functionality. Why is that so?
 
@@ -41,7 +41,7 @@ If you correlate this research with Marissa Mayer's talk on Web 2.0 conference, 
 As many other things, search engines evolved with time so now we are rarely using library and creating search engines from scratch when there are existing open source implementations that provide the whole infrastructure like **Apache Solr** or **Elasticsearch**.
 
 
-# Why Elasticsearch and Apache Solr?
+## Why Elasticsearch and Apache Solr?
 The answer is simple -  they are most popular search engines currently and they both offer great documentation.
 Since the main goal of this tutorial is to learn how search engines function, they are ideal because they are both open source and free to use.
 There are also some other search engines which can be found [here](https://alternativeto.net/software/apache-solr/).
