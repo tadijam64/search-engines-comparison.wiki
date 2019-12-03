@@ -27,9 +27,11 @@ Adding data to the index is called indexing. Apache Lucene uses mechanism called
 
 Every sentence represents one document, and they are all saved to one index. This index is inverted one, has flat architecture, and it looks like this:
 
+
 <img width="169" alt="Screenshot 2019-12-03 at 10 04 47" src="https://user-images.githubusercontent.com/21061194/70036094-599d5080-15b4-11ea-82a5-b092913b7153.png">
 
 > Source: Lucene 4 Cookbook - Edwood Ng, 2015.
+
 
 Words in index are sorted alphabetically so it is easy to find them, and other column shows in which index this specific word (term) can be found.
 
