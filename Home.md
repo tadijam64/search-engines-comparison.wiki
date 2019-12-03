@@ -9,7 +9,7 @@ Since we are witnessing fast growth of data, scalability isn't a problem that on
 My research has shown that Apache Solr and Elasticsearch are almost equally capable of handling regular business use cases like it is We Retail application. Using Apache Lucene has its advantages in implementation freedom, but I personally consider it not worth the effort since it is similar to creating search engine from scratch.  However, there are slight differences worth noticing that are going to be explained later in this tutorial. Take into consideration that I have a slight bias for Elasticsearch because of the faster implementation and modern documentation.
 ***
 
-# Why search engines?
+## Why search engines?
 
 Most critical part of almost every application for the user and for the company is search functionality. Why is that so?
 
