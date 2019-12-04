@@ -2,6 +2,11 @@
 
 Since we are witnessing fast growth of data, scalability isn't a problem that only big companies need to worry about. This tutorial will show you how to implement scalable search engines and will help you to understand how big data is handled with keeping high performance of your application.
 
+<p align="center">
+  <img width="1080" height="520" src="https://i.ytimg.com/vi/GPXQRUNkpwc/maxresdefault.jpg">
+</p>
+<p align="center">Don't start a war you can't win, my friend</p>
+
 ## TL;DR
 
 This is the first part of the multi-part tutorial on this subject. This part keeps abstraction on high level, so no technical knowledge is needed. This is not the case for other parts of tutorial.
@@ -46,9 +51,9 @@ According to Bernard Marr, "[How Much Data Do We Create Every Day](https://www.f
 
 
 <p align="center">
-  <img width="350" height="523" src="https://media.giphy.com/media/a0xGJ8g8xbqso/giphy.gif">
+  <img width="1200" height="500" src="https://www.hivery.com/wp-content/uploads/2018/07/imgDefault2.jpg">
 </p>
-<p align="center">Big Data</p>
+<p align="center">Source: <a href="https://images.unsplash.com/photo-1527474305487-b87b222841cc?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1267&q=80">Unsplash</a></p>
 
 You don't have to be an IT expert to realise this is much data and computer resources to handle all of this would probably be very expensive.
 
