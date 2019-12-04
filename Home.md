@@ -16,7 +16,7 @@ However, there are slight differences worth noticing that are going to be explai
 
 Most critical part of almost every application for the user and for the company is search functionality. Why is that so?
 
-According to Bernard Marr,"[How Much Data Do We Create Every Day](https://www.forbes.com/sites/bernardmarr/2018/05/21/how-much-data-do-we-create-every-day-the-mind-blowing-stats-everyone-should-read/#7834d86c60ba): The Mind-Blowing Stats Everyone Should Read 2019., here are some facts:
+According to Bernard Marr, "[How Much Data Do We Create Every Day](https://www.forbes.com/sites/bernardmarr/2018/05/21/how-much-data-do-we-create-every-day-the-mind-blowing-stats-everyone-should-read/#7834d86c60ba): The Mind-Blowing Stats Everyone Should Read 2019.", here are some facts:
 
 * 500 million tweets are published in one day.
 * 294 billion e-mails are sent every day.
@@ -26,8 +26,8 @@ According to Bernard Marr,"[How Much Data Do We Create Every Day](https://www.fo
 * 5 million user searches are performed every single day.
 
 ![https___blogs-images forbes com_bernardmarr_files_2018_05_AdobeStock_60784412-1200x720](https://user-images.githubusercontent.com/21061194/69992440-f5de3d80-1549-11ea-9080-6164aaafa8ba.jpg)
-
 <p align="center">Big Data</p>
+
 You don't have to be an IT expert to realise this is much data and computer resources to handle all of this would probably be very expensive.
 
 For the ones not so involved in Web 2.0 conferences, here is one fact that Marissa Mayer put out:
@@ -40,7 +40,9 @@ If you correlate this research with Marissa Mayer's talk on Web 2.0 conference, 
 **The truth is that the solution is not so complex as it seems, and it was made in 1999. by Doug Cutting in the form of Apache Lucene search library.**
 
 ![mantle-asf](https://user-images.githubusercontent.com/21061194/69919109-bea05b80-1479-11ea-807a-928a81f5ee11.png)
+
 <p align="center">Apache Lucene Logo</p>
+
 As many other things, search engines evolved with time so now we are rarely using library and creating search engines from scratch when there are existing open source implementations that provide the whole infrastructure like **Apache Solr** or **Elasticsearch**.
 
 
