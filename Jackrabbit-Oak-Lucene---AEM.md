@@ -3,7 +3,7 @@
 </p>
 <p align="center">Apache Jackrabbit Oak Logo</p>
 
-Oak has it's own implementation of _Apache Lucene_. In this post, I'm going to show you how to work with _Lucene_ from _AEM_ on example of _We Retail_ project. After reading this, you should be ready to create fast, reliable and secure search implementation in _AEM_. Full documentation of _Jackrabbit Oak Lucene_ is available here: https://jackrabbit.apache.org/oak/docs/query/lucene.html
+_Oak_ has its own implementation of _Apache Lucene_. In this post, **I'm going to show you how to work with _Lucene_ from _AEM_ on example of _We Retail_ project**. After reading this, you should be ready to create fast, reliable and secure search implementation in _AEM_. Full documentation of _Jackrabbit Oak Lucene_ is available here: https://jackrabbit.apache.org/oak/docs/query/lucene.html
 
 ## Implementation plan
 The implementation idea behind this post is to explain how to create a functionality for user to search for pages which represents products, sites, blogs etc... Also, content authors in _AEM_ are often searching assets to edit them. We should make that possible. Other use case that might be useful is search for pages and assets by tags. Last functionality would be to implement all of above aggregated in one search.
