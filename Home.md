@@ -133,8 +133,9 @@ Options are:
 
 Manual reindexing or deleting index data is possible directly from the search component.
 
-<p align="left"><-[Research Results](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Research-Results)</p>
-<p align="right">->[Apache Lucene](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene)</p>
+<p align="left"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Research-Results"><- Research Results</a></p>
+<p align="left"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene">Apache Lucene -></a></p>
+
 ***
 
 # Would you like to know more?
