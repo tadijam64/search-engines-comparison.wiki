@@ -93,11 +93,27 @@ The lower its appearance is in other documents (whole index), it will have highe
 
 ***
 
-After reading this, you are ready to dive into practical work on implementing Apache Solr or Elasticsearch that can be found here:
+After reading this, you are ready to dive into practical work on implementing Jackrabbit Oak Lucene, Apache Solr and Elasticsearch.
 
-//TODO
+<p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Jackrabbit-Oak-Lucene---AEM">Jackrabbit Oak Lucene -></a></p>
+***
 
-//TODO
+# Would you like to know more?
+This is the first part of the multi-part tutorial on this subject. This part keeps abstraction on high level, so no technical knowledge is needed. This is not the case for other parts of tutorial which follows:
+* [Apache Lucene vs. Apache Solr vs. Elasticsearch](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki)
+* [Jackrabbit Oak Lucene](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Jackrabbit-Oak-Lucene---AEM)
+* [Apache Solr](https://www.linkedin.com/in/tadijamalic/)
+* [Elasticsearch](https://www.linkedin.com/in/tadijamalic/)
+* [Research Results](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Research-Results)
+
+Also, more practical details of this research are in the **_search-engines-comparison-on-we-retail_** project which is made from a pure curiosity of how systems are today able to handle so much data and recognize valuable information so fast and with such reliability. This is part of my Master's Thesis on Faculty of Organization and Informatics - Varaždin, Croatia.
+
+[Master's Thesis - Implementing Search Engines in Adobe Experience Manager](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/Tadija%20Malic%20-%20Integracija%20sustava%20pretra%C5%BEivanja%20i%20Adobe%20Experience%20Managera.pdf) is available in Croatian language under the root of this project.
+
+Feel free to contribute to this open source project. I am open for discussion on one of the following profiles:
+
+* [Tadija Malic - Linkedin](https://www.linkedin.com/in/tadijamalic/)
+* [Tadija Malic - GitHub](https://github.com/tadijam64)
 
 
 
