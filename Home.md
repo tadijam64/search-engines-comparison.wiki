@@ -3,7 +3,7 @@
 Since we are witnessing fast growth of data, scalability isn't a problem that only big companies need to worry about. This tutorial will show you how to implement scalable search engines and will help you to understand how big data is handled with keeping high performance of your application.
 
 <p align="center">
-  <img width="870" height="446" src="https://www.komando.com/wp-content/uploads/2014/04/shutterstock_139367606.jpg">
+  <img width="870" height="300" src="https://www.komando.com/wp-content/uploads/2014/04/shutterstock_139367606.jpg">
 </p>
 <p align="center">Source: <a href="https://www.komando.com/wp-content/uploads/2014/04/shutterstock_139367606.jpg">KIMKOMANDO</a></p>
 
@@ -17,7 +17,6 @@ My research has shown that Apache Solr and Elasticsearch are almost equally capa
 Using Apache Lucene has its advantages in implementation freedom, but I personally consider it not worth the effort since it is after all just a library, and search engine should then be created from the scratch.
 
 However, there are slight differences worth noticing that are going to be explained later in this tutorial. Take into consideration that I have a slight bias for Elasticsearch because of the faster implementation and modern documentation.
-***
 
 ## What are you going to learn?
 * Creating new properties on AEM pages
@@ -51,7 +50,7 @@ According to Bernard Marr, "[How Much Data Do We Create Every Day](https://www.f
 
 
 <p align="center">
-  <img width="870" height="446" src="https://www.hivery.com/wp-content/uploads/2018/07/imgDefault2.jpg">
+  <img width="870" height="300" src="https://www.hivery.com/wp-content/uploads/2018/07/imgDefault2.jpg">
 </p>
 <p align="center">Source: <a href="https://images.unsplash.com/photo-1527474305487-b87b222841cc?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1267&q=80">Unsplash</a></p>
 
@@ -83,7 +82,7 @@ There are also some other search engines which can be found [here](https://alter
 
 The main question when you are dealing with customer that prefer fast and reliable search engine (every customer?) is to use Elasticsearch or Apache Solr.
 <p align="center">
-  <img width="870" height="350" src="https://logz.io/wp-content/uploads/2016/09/soir-versus-elasticsearch-1-1024x372.jpg">
+  <img width="870" height="300" src="https://logz.io/wp-content/uploads/2016/09/soir-versus-elasticsearch-1-1024x372.jpg">
 </p>
 <p align="center">Source: <a href="https://logz.io/blog/solr-vs-elasticsearch/">logz.io</a></p>
 With the goal of answering that question, I'll provide the results of my research made using the following technologies:
@@ -100,7 +99,7 @@ With the goal of answering that question, I'll provide the results of my researc
 To avoid thinking of an imaginary business case and content, We Retail - reference project for AEM is used.
 Here is snapshot of search component:
 
-<img width="1250" alt="Screenshot 2019-12-01 at 20 48 37" src="https://user-images.githubusercontent.com/21061194/69919336-0aec9b00-147c-11ea-8d24-77dea683bcfb.png">
+<img width="1250" height="300" alt="Screenshot 2019-12-01 at 20 48 37" src="https://user-images.githubusercontent.com/21061194/69919336-0aec9b00-147c-11ea-8d24-77dea683bcfb.png">
 
 <p align="center">We Retail Search Component</p>
 The search component is updated with an option for the user to choose a search engine to execute a query with the given term.
