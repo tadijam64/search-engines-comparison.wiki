@@ -1,7 +1,7 @@
 <p align="center">
   <img width="513" height="202" src="https://lucene.apache.org/images/mantle-asf.png">
 </p>
-<p align="center">Apache Lucene Logo</p>
+<p align="center">Apache Jackrabbit Oak Logo</p>
 
 This post offers more about how _Lucene_ operates on theoretical level which is very important to understand because both _Apache Solr_ and _Elasticsearch_ are based on _Lucene_ indexing model.
 
