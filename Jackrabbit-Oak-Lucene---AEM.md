@@ -1,7 +1,7 @@
 <p align="center">
-  <img width="513" height="202" src="https://jackrabbit.apache.org/oak/oak_logo.png">
+  <img width="300" height="300" src="https://jackrabbit.apache.org/oak/oak_logo.png">
 </p>
-<p align="center">Apache Lucene Logo</p>
+<p align="center">Apache Jackrabbit Oak Logo</p>
 
 Oak has it's own implementation of _Apache Lucene_. In this post, I'm going to show you how to work with _Lucene_ from _AEM_ on example of _We Retail_ project. After reading this, you should be ready to create fast, reliable and secure search implementation in _AEM_. Full documentation of _Jackrabbit Oak Lucene_ is available here: https://jackrabbit.apache.org/oak/docs/query/lucene.html
 
