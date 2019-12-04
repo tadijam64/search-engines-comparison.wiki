@@ -6,6 +6,8 @@ _Apache Lucene_ functions on the following model:
 
 **1. Retrieve data   ->   2. Add data to index   ->   3. Search data**
 
+***
+
 ### Retrieving data
 Retrieving data is a mechanism which is not happening "inside of" Lucene, but it is crucial for its proper functioning. Sometimes data is imported from many different sources so **it is necessary to convert all of the data to the same format** so that index can treat it the same. One index can hold only one data format which is represented in its documents and fields.
 
@@ -17,6 +19,8 @@ Example of data that can be retrieved:
 * TXT
 * JSON
 * PDF
+
+***
 
 ### Indexing data
 Adding data to the index is called indexing. Apache Lucene uses mechanism called **inverted index** to index given data. This is core concept of understanding Lucene indexing. It is going to be explained through an example of the following three sentences:
@@ -45,23 +49,23 @@ If we then decide to use some analyzers on the following sentence, the following
 
 > „Lucene is mainly used for information retrieval and you can read more about it at lucene.apache.org.“
 
-* Whitespace Analyzer:
+Whitespace Analyzer:
 
 > [Lucene] [is] [mainly] [used] [for] [information] [retrieval] [and] [you] [can] [read] [more] [about] [it] [at] [lucene.apache.org.]
 
-* Simple Analyzer:
+Simple Analyzer:
 
 > [lucene] [is] [mainly] [used] [for] [information] [retrieval] [and] [you] [can] [read] [more] [about] [it] [at] [lucene] [apache] [org]
 
-* Stop Analyzer:
+Stop Analyzer:
 
 > [lucene] [mainly] [used] [information] [retrieval] [you] [can] [read] [more] [about] [lucene] [apache] [org]
 
-* Standard Analyzer:
+Standard Analyzer:
 
 > [lucene] [mainly] [used] [information] [retrieval] [you] [can] [read] [more] [about] [lucene.apache.org]
 
-* Snowball Analyzer:
+Snowball Analyzer:
 
 > [lucen] [is] [main] [use] [for] [inform] [retriev] [and] [you] [can] [read] [more] [about] [it] [at] [lucene.apache.org]
 
@@ -69,6 +73,8 @@ Many different analyzer classes apply different rules which can be seen above. I
 
 **Another important thing is to be aware that analyzers are used not only on indexing time, but also on the query time.**
 
+
+***
 
 ### Search data
 To search data from index, QueryParser class is used. QueryParser converts text to QueryObject by casting given string to token and applying analyzers on it. Then QueryOobject is used to search matching documents in index.
@@ -84,6 +90,8 @@ If it matches some other documents as well, it will then be considered in which 
 The lower its appearance is in other documents (whole index), it will have higher score.
 
 
+
+***
 
 After reading this, you are ready to dive into practical work on implementing Apache Solr or Elasticsearch that can be found here:
 
