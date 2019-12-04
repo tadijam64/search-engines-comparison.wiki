@@ -150,7 +150,7 @@ Also, more practical details of this research are in the **_search-engines-compa
 
 [Master's Thesis - Implementing Search Engines in Adobe Experience Manager](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/Tadija%20Malic%20-%20Integracija%20sustava%20pretra%C5%BEivanja%20i%20Adobe%20Experience%20Managera.pdf) is available in Croatian language under the root of this project.
 
-Feel free to contribute to this open source project. I am open for discussion on one of the following profiles:
+Feel free to contribute to this open source project. I am open for all technical discussions and constructive critics on this or any other topics on one of the following profiles:
 
 * [Tadija Malic - Linkedin](https://www.linkedin.com/in/tadijamalic/)
 * [Tadija Malic - GitHub](https://github.com/tadijam64)
