@@ -82,9 +82,10 @@ There are also some other search engines which can be found [here](https://alter
 # Implementation plan
 
 The main question when you are dealing with customer that prefer fast and reliable search engine (every customer?) is to use Elasticsearch or Apache Solr.
-
-![soir-versus-elasticsearch-1-1024x372](https://user-images.githubusercontent.com/21061194/69919157-5d2cbc80-147a-11ea-83bb-ef3300f492ad.jpg)
-<p align="center">Elasticsearch vs. Apache Solr</p>
+<p align="center">
+  <img width="870" height="350" src="https://logz.io/wp-content/uploads/2016/09/soir-versus-elasticsearch-1-1024x372.jpg">
+</p>
+<p align="center">Source: <a href="https://logz.io/blog/solr-vs-elasticsearch/">logz.io</a></p>
 With the goal of answering that question, I'll provide the results of my research made using the following technologies:
 
 
