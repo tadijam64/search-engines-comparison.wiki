@@ -61,7 +61,7 @@ According to Bernard Marr, "[How Much Data Do We Create Every Day](https://www.f
 
 
 <p align="center">
-  <img width="600" height="300" src="https://www.hivery.com/wp-content/uploads/2018/07/imgDefault2.jpg">
+  <img width="870" height="300" src="https://www.hivery.com/wp-content/uploads/2018/07/imgDefault2.jpg">
 </p>
 <p align="center">Source: <a href="https://images.unsplash.com/photo-1527474305487-b87b222841cc?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1267&q=80">Unsplash</a></p>
 
@@ -128,7 +128,7 @@ Options are:
 * Pages (all nodes with cq:Page type - i.e. products)
 * Assets (all nodes with dam:Asset type - i.e pictures of products for content authors to edit)
 * All content (pages and assets combined in results)
-* By tag (look for all pages and assets with tag that matches the given term)
+* Content by tag (look for all pages and assets with tag that matches the given term)
 
 
 Manual reindexing or deleting index data is possible directly from the search component.
@@ -136,7 +136,11 @@ Manual reindexing or deleting index data is possible directly from the search co
 ***
 
 # Would you like to know more?
-This is the first part of the multi-part tutorial on this subject. This part keeps abstraction on high level, so no technical knowledge is needed. This is not the case for other parts of tutorial.
+This is the first part of the multi-part tutorial on this subject. This part keeps abstraction on high level, so no technical knowledge is needed. This is not the case for other parts of tutorial which follows:
+* [Apache Lucene](https://www.linkedin.com/in/tadijamalic/)
+* [Jackrabbit Oak Lucene](https://www.linkedin.com/in/tadijamalic/)
+* [Apache Solr](https://www.linkedin.com/in/tadijamalic/)
+* [Elasticsearch](https://www.linkedin.com/in/tadijamalic/)
 
 Also, more practical details of this research are in the **_search-engines-comparison-on-we-retail_** project which is made from a pure curiosity of how systems are today able to handle so much data and recognize valuable information so fast and with such reliability. This is part of my Master's Thesis on Faculty of Organization and Informatics - Varaždin, Croatia.
 
