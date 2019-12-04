@@ -7,7 +7,7 @@ This post offers more about how _Lucene_ operates on theoretical level which is 
 
 _Apache Lucene_ functions on the following model:
 
-**1. Retrieve data   ->   2. Add data to index   ->   3. Search data**
+**Retrieve data   ->   Add data to index   ->   Search data**
 
 ***
 
