@@ -1,6 +1,9 @@
-![mantle-asf](https://user-images.githubusercontent.com/21061194/69919109-bea05b80-1479-11ea-807a-928a81f5ee11.png)
+<p align="center">
+  <img width="513" height="202" src="https://lucene.apache.org/images/mantle-asf.png">
+</p>
+<p align="center">Apache Lucene Logo</p>
 
-Implementation of _Oak_ _Lucene_ Indexes and Querying data is already explained in the previous post. This post is more about how _Lucene_ operates on theoretical level which is very important to understand because both _Apache Solr_ and _Elasticsearch_ are based on _Lucene_ indexing model.
+This post offers more about how _Lucene_ operates on theoretical level which is very important to understand because both _Apache Solr_ and _Elasticsearch_ are based on _Lucene_ indexing model.
 
 _Apache Lucene_ functions on the following model:
 
@@ -9,7 +12,7 @@ _Apache Lucene_ functions on the following model:
 ***
 
 ### Retrieving data
-Retrieving data is a mechanism which is not happening "inside of" Lucene, but it is crucial for its proper functioning. Sometimes data is imported from many different sources so **it is necessary to convert all of the data to the same format** so that index can treat it the same. One index can hold only one data format which is represented in its documents and fields.
+Retrieving data is a mechanism which is happening "outside of" Lucene, but it is crucial for its proper functioning. Sometimes data is imported from many different sources so **it is necessary to convert all of the data to the same format** so that index can treat it the same. One index can hold only one data format which is represented in its documents and fields.
 
 > Important: _Lucene_ can have many indexes. Every index has many documents. Every document has many fields. Every field can have many different attributes.
 
@@ -25,28 +28,29 @@ Example of data that can be retrieved:
 ### Indexing data
 Adding data to the index is called indexing. Apache Lucene uses mechanism called **inverted index** to index given data. This is core concept of understanding Lucene indexing. It is going to be explained through an example of the following three sentences:
 
-1. Lucene.
-2. Lucene and Solr.
-3. Solr extends Lucene.
+1. Lucene
+2. Lucene and Solr
+3. Solr extends Lucene
 
 Every sentence represents one document, and they are all saved to one index. This index is inverted one, has flat architecture, and it looks like this:
 
+<p align="center">
+<img width="200" height="200" alt="Screenshot 2019-12-03 at 10 04 47" src="https://user-images.githubusercontent.com/21061194/70036094-599d5080-15b4-11ea-82a5-b092913b7153.png"></p>
 
-<img width="169" alt="Screenshot 2019-12-03 at 10 04 47" src="https://user-images.githubusercontent.com/21061194/70036094-599d5080-15b4-11ea-82a5-b092913b7153.png">
-
-> Source: Lucene 4 Cookbook - Edwood Ng, 2015.
+<p align="center">Source: Lucene 4 Cookbook - Edwood Ng, 2015.</p>
 
 
-Words in index are sorted alphabetically so it is easy to find them, and other column shows in which index this specific word (term) can be found.
+**Words in index are sorted alphabetically so it is easy to find them, and other column shows in which index this specific word (term) can be found.**
 
-To fasten this way of searching even more, every word is converted to token on which different filters and analyzers are used.
+To fasten way of searching even more, every word is converted to token on which different filters and analyzers are used.
 
-I.e. for the following sentence: „Lucene is an information library written in Java“
+I.e. for the following sentence: **„Lucene is an information library written in Java“**
 
-The following tokens are going to be created: {Lucene}, {is}, {an}, {information}, {library}, {written}, {in}, {Java}.
+The following tokens are going to be created: **{Lucene}, {is}, {an}, {information}, {library}, {written}, {in}, {Java}**.
 
 If we then decide to use some analyzers on the following sentence, the following will happen:
 
+Original sentence to be indexed:
 > „Lucene is mainly used for information retrieval and you can read more about it at lucene.apache.org.“
 
 Whitespace Analyzer:
@@ -76,7 +80,7 @@ Many different analyzer classes apply different rules which can be seen above. I
 
 ***
 
-### Search data
+### Searching data
 To search data from index, QueryParser class is used. QueryParser converts text to QueryObject by casting given string to token and applying analyzers on it. Then QueryOobject is used to search matching documents in index.
 
 **Search results mainly depends on index and query configuration.** For the term that user types, it first uses Boolean model to separate documents that match given term from the ones that doesn't.
