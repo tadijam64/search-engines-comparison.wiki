@@ -3,7 +3,7 @@
 Since we are witnessing fast growth of data, scalability isn't a problem that only big companies need to worry about. This tutorial will show you how to build scalable search engines and how should big data be handled with keeping high performance of your application.
 
 <p align="center">
-  <img width="600" height="300" src="https://previews.123rf.com/images/vectortone/vectortone1609/vectortone160900021/62742793-big-data-and-data-analysis-information-data-and-gadgets-icon-flowing-through-the-searching-operation.jpg">
+  <img width="800" height="400" src="https://previews.123rf.com/images/vectortone/vectortone1609/vectortone160900021/62742793-big-data-and-data-analysis-information-data-and-gadgets-icon-flowing-through-the-searching-operation.jpg">
 </p>
 <p align="center">Source: <a href="https://www.123rf.com/photo_62742793_stock-vector-big-data-and-data-analysis-information-data-and-gadgets-icon-flowing-through-the-searching-operation.html">123RF</a></p>
 
@@ -133,6 +133,8 @@ Options are:
 
 Manual reindexing or deleting index data is possible directly from the search component.
 
+<p align="left"><-[Research Results](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Research-Results)</p>
+<p align="right">->[Apache Lucene](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene)</p>
 ***
 
 # Would you like to know more?
