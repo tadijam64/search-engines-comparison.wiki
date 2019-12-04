@@ -21,17 +21,22 @@ However, there are slight differences worth noticing that are going to be explai
 ## What are you going to learn?
 * Creating new properties on AEM pages
 * Creating new properties on AEM assets
-* Uploading values to properties using Groovy scripts
+
 * What are Groovy scripts and why are they useful in AEM
+* Uploading values to properties using Groovy scripts
+
 * Working with Jackrabbit Oak Lucene Indexes
 * Working with Jackrabbit Oak Property Indexes
 * Searching indexed data with Jackrabbit Oak Lucene
+
 * Get up and running Apache Solr (installation + configuration)
 * Indexing data using Apache Solr
 * Searching indexed data using Apache Solr
+
 * Get up and running Elasticsearch (installation + configuration)
 * Indexing data using Elasticsearch
 * Searching indexed data using Elasticsearch
+
 * Comparison - Lucene vs. Solr vs. Elasticsearch?
 
 
