@@ -105,7 +105,8 @@ After reading this, you are ready to dive into practical work on implementing Ja
 
 
 # Would you like to know more?
-This is the first part of the multi-part tutorial on this subject. This part keeps abstraction on high level, so no technical knowledge is needed. This is not the case for other parts of tutorial which follows:
+This is the second part of the multi-part tutorial on this subject. Other parts follow:
+
 * [Apache Lucene vs. Apache Solr vs. Elasticsearch](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki)
 * [Jackrabbit Oak Lucene](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Jackrabbit-Oak-Lucene---AEM)
 * [Apache Solr](https://www.linkedin.com/in/tadijamalic/)
