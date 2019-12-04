@@ -19,25 +19,34 @@ Using Apache Lucene has its advantages in implementation freedom, but I personal
 However, there are slight differences worth noticing that are going to be explained later in this tutorial. Take into consideration that I have a slight bias for Elasticsearch because of the faster implementation and modern documentation.
 
 ## What are you going to learn?
-* Creating new properties on AEM pages
-* Creating new properties on AEM assets
 
-* What are Groovy scripts and why are they useful in AEM
-* Uploading values to properties using Groovy scripts
+**Creating new properties in AEM**
+* on pages
+* on assets
 
-* Working with Jackrabbit Oak Lucene Indexes
-* Working with Jackrabbit Oak Property Indexes
-* Searching indexed data with Jackrabbit Oak Lucene
+**Groovy scripts**
+* What and why?
+* Uploading values to properties
 
-* Get up and running Apache Solr (installation + configuration)
-* Indexing data using Apache Solr
-* Searching indexed data using Apache Solr
+**Jackrabbit Oak Lucene Indexes**
+* Getting started
+* Property Indexes
+* Lucene Indexes
+* Searching indexed data
 
-* Get up and running Elasticsearch (installation + configuration)
-* Indexing data using Elasticsearch
-* Searching indexed data using Elasticsearch
+**Apache Solr**
+* Getting started (installation + configuration)
+* Indexing data
+* Searching indexed data
 
-* Comparison - Lucene vs. Solr vs. Elasticsearch?
+**Elasticsearch**
+* Getting started (installation + configuration)
+* Indexing data
+* Searching indexed
+
+**Comparison**
+* Research results
+* Lucene vs. Solr vs. Elasticsearch
 
 
 # Why search engines?
