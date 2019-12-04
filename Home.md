@@ -4,6 +4,8 @@ Since we are witnessing fast growth of data, scalability isn't a problem that on
 
 ## TL;DR
 
+This is the first part of the multi-part tutorial on this subject. This part keeps abstraction on high level, so no technical knowledge is needed. This is not the case for other parts of tutorial.
+
 **It is going to be shown how to implement fast and reliable search functionality using real data while comparing three most popular search engines - Apache Lucene, Apache Solr and Elasticsearch combined with world’s most popular CMS - Adobe Experience Manager.**
 
 My research has shown that Apache Solr and Elasticsearch are almost equally capable of handling regular business use cases like it is We Retail application. 
@@ -11,6 +13,23 @@ Using Apache Lucene has its advantages in implementation freedom, but I personal
 
 However, there are slight differences worth noticing that are going to be explained later in this tutorial. Take into consideration that I have a slight bias for Elasticsearch because of the faster implementation and modern documentation.
 ***
+
+## What are you going to learn?
+* Creating new properties on AEM pages
+* Creating new properties on AEM assets
+* Uploading values to properties using Groovy scripts
+* What are Groovy scripts and why are they useful in AEM
+* Working with Jackrabbit Oak Lucene Indexes
+* Working with Jackrabbit Oak Property Indexes
+* Searching indexed data with Jackrabbit Oak Lucene
+* Get up and running Apache Solr (installation + configuration)
+* Indexing data using Apache Solr
+* Searching indexed data using Apache Solr
+* Get up and running Elasticsearch (installation + configuration)
+* Indexing data using Elasticsearch
+* Searching indexed data using Elasticsearch
+* Comparison - Lucene vs. Solr vs. Elasticsearch?
+
 
 # Why search engines?
 
@@ -25,7 +44,10 @@ According to Bernard Marr, "[How Much Data Do We Create Every Day](https://www.f
 * 65 billion messages are exchanged every day on WhatsApp
 * 5 million user searches are performed every single day.
 
-![https___blogs-images forbes com_bernardmarr_files_2018_05_AdobeStock_60784412-1200x720](https://user-images.githubusercontent.com/21061194/69992440-f5de3d80-1549-11ea-9080-6164aaafa8ba.jpg)
+
+<p align="center">
+  <img width="350" height="523" src="https://media.giphy.com/media/a0xGJ8g8xbqso/giphy.gif">
+</p>
 <p align="center">Big Data</p>
 
 You don't have to be an IT expert to realise this is much data and computer resources to handle all of this would probably be very expensive.
@@ -39,8 +61,9 @@ If you correlate this research with Marissa Mayer's talk on Web 2.0 conference, 
 
 **The truth is that the solution is not so complex as it seems, and it was made in 1999. by Doug Cutting in the form of Apache Lucene search library.**
 
-![mantle-asf](https://user-images.githubusercontent.com/21061194/69919109-bea05b80-1479-11ea-807a-928a81f5ee11.png)
-
+<p align="center">
+  <img width="513" height="202" src="https://lucene.apache.org/images/mantle-asf.png">
+</p>
 <p align="center">Apache Lucene Logo</p>
 
 As many other things, search engines evolved with time so now we are rarely using library and creating search engines from scratch when there are existing open source implementations that provide the whole infrastructure like **Apache Solr** or **Elasticsearch**.
@@ -97,11 +120,6 @@ Manual reindexing or deleting index data is possible directly from the search co
 ***
 
 # Would you like to know more?
-
-This is the first part of the multi-part tutorial on this subject. This part keeps abstraction on high level, so no technical knowledge is needed. This is not the case for other parts of tutorial.
-
-Other parts are the following:
-- //TODO
 
 More practical details of this research are in the **_search-engines-comparison-on-we-retail_** project which is made from a pure curiosity of how systems are today able to handle so much data and recognize valuable information so fast and with such reliability. This is part of my Master's Thesis on Faculty of Organization and Informatics - Varaždin, Croatia.
 
