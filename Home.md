@@ -132,5 +132,5 @@ More practical details of this research are in the **_search-engines-comparison-
 
 Feel free to contribute to this open source project. I am open for discussion on one of the following profiles:
 
-[Tadija Malic - Linkedin](https://www.linkedin.com/in/tadijamalic/)
-[Tadija Malic - GitHub](https://github.com/tadijam64)
+* [Tadija Malic - Linkedin](https://www.linkedin.com/in/tadijamalic/)
+* [Tadija Malic - GitHub](https://github.com/tadijam64)
