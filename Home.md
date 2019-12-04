@@ -1,6 +1,6 @@
 # Apache Lucene vs. Apache Solr vs. Elasticsearch
 
-Since we are witnessing fast growth of data, scalability isn't a problem that only big companies need to worry about. This tutorial will show you how to implement scalable search engines and will help you to understand how big data is handled with keeping high performance of your application.
+Since we are witnessing fast growth of data, scalability isn't a problem that only big companies need to worry about. This tutorial will show you how to build scalable search engines and how should big data be handled with keeping high performance of your application.
 
 <p align="center">
   <img width="600" height="300" src="https://previews.123rf.com/images/vectortone/vectortone1609/vectortone160900021/62742793-big-data-and-data-analysis-information-data-and-gadgets-icon-flowing-through-the-searching-operation.jpg">
@@ -8,12 +8,9 @@ Since we are witnessing fast growth of data, scalability isn't a problem that on
 <p align="center">Source: <a href="https://www.123rf.com/photo_62742793_stock-vector-big-data-and-data-analysis-information-data-and-gadgets-icon-flowing-through-the-searching-operation.html">123RF</a></p>
 
 ## TL;DR
+**I'll shown you how to build fast and reliable search functionality using real data while comparing three most popular search engines - Apache Lucene, Apache Solr and Elasticsearch, all combined with world’s most popular CMS - Adobe Experience Manager.**
 
-This is the first part of the multi-part tutorial on this subject. This part keeps abstraction on high level, so no technical knowledge is needed. This is not the case for other parts of tutorial.
-
-**It is going to be shown how to implement fast and reliable search functionality using real data while comparing three most popular search engines - Apache Lucene, Apache Solr and Elasticsearch combined with world’s most popular CMS - Adobe Experience Manager.**
-
-My research has shown that Apache Solr and Elasticsearch are almost equally capable of handling regular business use cases like it is We Retail application. 
+My research has shown that Apache Solr and Elasticsearch are almost equally capable of handling regular business use cases like it is We Retail application.
 Using Apache Lucene has its advantages in implementation freedom, but I personally consider it not worth the effort since it is after all just a library, and search engine should then be created from the scratch.
 
 However, there are slight differences worth noticing that are going to be explained later in this tutorial. Take into consideration that I have a slight bias for Elasticsearch because of the faster implementation and modern documentation.
@@ -25,8 +22,8 @@ However, there are slight differences worth noticing that are going to be explai
 * on assets
 
 **Groovy scripts**
-* What and why?
-* Uploading values to properties
+* What are they and why are they used?
+* Uploading values to new properties
 
 **Jackrabbit Oak Lucene Indexes**
 * Getting started
@@ -51,7 +48,7 @@ However, there are slight differences worth noticing that are going to be explai
 
 # Why search engines?
 
-Most critical part of almost every application for the user and for the company is search functionality. Why is that so?
+The most critical part of almost every application for both users and companies is a search functionality. Why is that so?
 
 According to Bernard Marr, "[How Much Data Do We Create Every Day](https://www.forbes.com/sites/bernardmarr/2018/05/21/how-much-data-do-we-create-every-day-the-mind-blowing-stats-everyone-should-read/#7834d86c60ba): The Mind-Blowing Stats Everyone Should Read 2019.", here are some facts:
 
@@ -64,7 +61,7 @@ According to Bernard Marr, "[How Much Data Do We Create Every Day](https://www.f
 
 
 <p align="center">
-  <img width="870" height="300" src="https://www.hivery.com/wp-content/uploads/2018/07/imgDefault2.jpg">
+  <img width="600" height="300" src="https://www.hivery.com/wp-content/uploads/2018/07/imgDefault2.jpg">
 </p>
 <p align="center">Source: <a href="https://images.unsplash.com/photo-1527474305487-b87b222841cc?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1267&q=80">Unsplash</a></p>
 
@@ -139,8 +136,9 @@ Manual reindexing or deleting index data is possible directly from the search co
 ***
 
 # Would you like to know more?
+This is the first part of the multi-part tutorial on this subject. This part keeps abstraction on high level, so no technical knowledge is needed. This is not the case for other parts of tutorial.
 
-More practical details of this research are in the **_search-engines-comparison-on-we-retail_** project which is made from a pure curiosity of how systems are today able to handle so much data and recognize valuable information so fast and with such reliability. This is part of my Master's Thesis on Faculty of Organization and Informatics - Varaždin, Croatia.
+Also, more practical details of this research are in the **_search-engines-comparison-on-we-retail_** project which is made from a pure curiosity of how systems are today able to handle so much data and recognize valuable information so fast and with such reliability. This is part of my Master's Thesis on Faculty of Organization and Informatics - Varaždin, Croatia.
 
 [Master's Thesis - Implementing Search Engines in Adobe Experience Manager](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/Tadija%20Malic%20-%20Integracija%20sustava%20pretra%C5%BEivanja%20i%20Adobe%20Experience%20Managera.pdf) is available in Croatian language under the root of this project.
 
