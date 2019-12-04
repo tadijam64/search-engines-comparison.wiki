@@ -81,7 +81,7 @@ Many different analyzer classes apply different rules which can be seen above. I
 ***
 
 ### Searching data
-To search data from index, QueryParser class is used. QueryParser converts text to QueryObject by casting given string to token and applying analyzers on it. Then QueryOobject is used to search matching documents in index.
+To search data from index, QueryParser class is used. QueryParser converts text to QueryObject by casting given string to token and applying analyzers on it. Then QueryObject is used to search matching documents in index.
 
 **Search results mainly depends on index and query configuration.** For the term that user types, it first uses Boolean model to separate documents that match given term from the ones that doesn't.
 
@@ -91,16 +91,18 @@ If term "a" matches the document "A" on two different places inside of that docu
 
 If it matches some other documents as well, it will then be considered in which of these documents given "term" appeared more times.
 
-The lower its appearance is in other documents (whole index), it will have higher score.
+The lower its appearance is in other documents (or whole index), it will have higher score.
 
 
 
-***
 
 After reading this, you are ready to dive into practical work on implementing Jackrabbit Oak Lucene, Apache Solr and Elasticsearch.
 
 <p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Jackrabbit-Oak-Lucene---AEM">Jackrabbit Oak Lucene -></a></p>
+
+
 ***
+
 
 # Would you like to know more?
 This is the first part of the multi-part tutorial on this subject. This part keeps abstraction on high level, so no technical knowledge is needed. This is not the case for other parts of tutorial which follows:
