@@ -97,7 +97,7 @@ Now we are done with adding new properties on pages and assets.
 
 ***
 
-next step is to add values to our new properties. Since there are already ~ 800 pages and assets, it would require much effort to add them manually. We don't have our indexes properly set up for this project yet so the only way to do this quick and without much consequences is by creating a Groovy scripts.
+The next step is to add values to our new properties. Since there are already ~ 800 pages and assets, it would require much effort to add them manually. We don't have our indexes properly set up for this project yet so the only way to do this quick and without much consequences is by creating a Groovy scripts.
 
 Groovy scripts can easily iterate through already created nodes without querying them which is hard to do inside of AEM. There is an AEM support for using Groovy scripts which can be installed and used directly on server.
 
