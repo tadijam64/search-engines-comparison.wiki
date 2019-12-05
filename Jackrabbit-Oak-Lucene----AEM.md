@@ -12,7 +12,7 @@ The implementation idea behind this post is to explain how to create a functiona
 
 This is what we want to achieve:
 <p align="center">
-<img width="900" height="450" alt="We Retail - Search component" src="https://user-images.githubusercontent.com/21061194/69995878-32616780-1551-11ea-8176-c90dd4a39caa.png">
+<img width="900" height="350" alt="We Retail - Search component" src="https://user-images.githubusercontent.com/21061194/69995878-32616780-1551-11ea-8176-c90dd4a39caa.png">
 </p>
 <p align="center">Search component</p>
 
@@ -55,7 +55,7 @@ To add _Search engines_ tab to every page property add the following code to you
 
 
 <p align="center">
-<img width="701" height="803" alt="New properties on pages" src="https://user-images.githubusercontent.com/21061194/70219010-63ee5480-1744-11ea-8be4-e4e655920f0b.png">
+<img width="601" height="653" alt="New properties on pages" src="https://user-images.githubusercontent.com/21061194/70219010-63ee5480-1744-11ea-8be4-e4e655920f0b.png">
 </p>
 <p align="center">Adding new properties on all pages</p>
 
@@ -67,7 +67,7 @@ Now it's time to add new properties to assets as well. It is usually done by edi
 
 On AEM server go to "Tools/Assets/Metadata Schema" and edit the "default" schema. I have added following three properties to the "Advanced" tab.
 <p align="center">
-<img width="493" height="709" alt="New properties on assets" src="https://user-images.githubusercontent.com/21061194/70220392-cd6f6280-1746-11ea-9e38-6b597caa77f5.png">
+<img width="393" height="609" alt="New properties on assets" src="https://user-images.githubusercontent.com/21061194/70220392-cd6f6280-1746-11ea-9e38-6b597caa77f5.png">
 </p>
 <p align="center">Adding new properties on all assetes</p>
 
@@ -81,7 +81,7 @@ Details on how to install and set up _IntelliVault_ can be found [here](https://
 To pull our code do a right click on the "conf/global/settings/dam/adminui-extension/metadataschema/default/" (if you dont have this file structure, just create it manually), and then click the following:
 
 <p align="center">
-<img width="784" height="631" alt="Pull changes from CRXDE with IntelliVault" src="https://user-images.githubusercontent.com/21061194/70221210-3efbe080-1748-11ea-8e15-28b90ac62943.png">
+<img width="584" height="431" alt="Pull changes from CRXDE with IntelliVault" src="https://user-images.githubusercontent.com/21061194/70221210-3efbe080-1748-11ea-8e15-28b90ac62943.png">
 </p>
 <p align="center">Pulling changes from CRXDE with IntelliVault</p>
 
