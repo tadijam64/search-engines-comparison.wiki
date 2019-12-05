@@ -8,7 +8,7 @@ Since we are witnessing fast growth of data, scalability isn't a problem that on
 <p align="center">Source: <a href="https://www.123rf.com/photo_62742793_stock-vector-big-data-and-data-analysis-information-data-and-gadgets-icon-flowing-through-the-searching-operation.html">123RF</a></p>
 
 ## TL;DR
-**I'll shown you how to build fast and reliable search functionality using real data while comparing three most popular search engines - Apache Lucene, Apache Solr and Elasticsearch, all combined with world’s most popular CMS - Adobe Experience Manager.**
+**I'll show you how to build fast and reliable search functionality using real data while comparing three most popular search engines - Apache Lucene, Apache Solr and Elasticsearch, all combined with world’s most popular CMS - Adobe Experience Manager.**
 
 My research has shown that Apache Solr and Elasticsearch are almost equally capable of handling regular business use cases like it is We Retail application.
 Using Apache Lucene has its advantages in implementation freedom, but I personally consider it not worth the effort since it is after all just a library, and search engine should then be created from the scratch.
