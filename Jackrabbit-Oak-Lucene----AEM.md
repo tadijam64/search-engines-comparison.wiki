@@ -112,10 +112,32 @@ After successfully installing Groovy on AEM instance, let's run the following tw
 You can notice that Groovy is very similar to Java code with couple of AEM methods added. There are couple of similar values added to all pages and assets. The reason the values are similar is that we want to make it hard for search engine to provide us with the info we are looking for. This way will make us configure it properly and to the details or otherwise the user won't get the results he is looking for.
 
 ***
+## Indexing data from the CRXDE
+Now when our fresh data is ready, we want to index it so it can be searched quickly. Indexing in AEM is done inside of CRXDE repository. There are two index types that are going to be shown here - Property Index and Lucene Index.
 
+### Property Index
+Per Oak's documentation, property index is useful whenever there is a query with a property constraint that is not full-text. You can read more about it [here](https://jackrabbit.apache.org/oak/docs/query/property-index.html). Implementation of this type of index is pretty simple. It is necessary to create an index under oak:index node and set its type to oak:QueryIndexDefinition.
+
+Here are properties set for the Property node:
+
+<p align="center">
+<img width="494" height="221" alt="Property Index" src="https://user-images.githubusercontent.com/21061194/70223861-9308c400-174c-11ea-91e2-32cbad036d3d.png">
+</p>
+<p align="center">Property Index for tags</p>
+
+This property is created as an example of property index and it will serve us to search for tags. This is declared by setting the following property:
+`declaringNodeTypes: cq:tags`
+
+Other important property to notice from previous image are type and unique which names speaks of their meanings so no further explanations are needed.
+
+> To completely understand meaning of indexing and specifically this index, it is necessary to stay on this post until its end.
+
+Now we are going to create couple of Lucene Indexes in order to search for all pages and assets.
+### Lucene Index
+First we are going to create a LuceneBackupIndex. Why is it called backup? Because before using any index, Lucene calculates cost of using it. This is important for us because we don't want to create large indexes because their cost will be high and they will not be used. That is why we will create specific indexes for searching pages and for searching assets. T
 
 # Would you like to know more?
-This is the second part of the multi-part tutorial on this subject. Other parts are the following:
+This is the third part of the multi-part tutorial on this subject. Other parts are the following:
 
 * [Apache Lucene vs. Apache Solr vs. Elasticsearch](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki)
 * [Apache Lucene](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene)
