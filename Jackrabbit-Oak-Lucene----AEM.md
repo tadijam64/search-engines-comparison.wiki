@@ -134,7 +134,7 @@ Other important property to notice from previous image are type and unique which
 
 Now we are going to create couple of Lucene Indexes in order to search for all pages and assets.
 ### Lucene Index
-First we are going to create a LuceneBackupIndex. Why is it called backup? Because before using any index, Lucene calculates cost of using it. This is important for us because we don't want to create large indexes because their cost will be high and they will not be used. That is why we will create specific indexes for searching pages and for searching assets. T
+First we are going to create a _LuceneBackupIndex_. Why is it called backup? Because before using any index, Lucene calculates cost of using it. This is important for us because we don't want to create large indexes with  high cost that will not be used at the end because there are the ones with the lower cost. That is why we will create specific indexes for searching pages and for searching assets. However, we will still create one index that serves for indexing both pages and assets together - _LuceneBackupIndex_. This index will have higher cost and will not be used in regular situations, except when there is some problem with LucenePageIndex or LuceneAssetIndex.
 
 # Would you like to know more?
 This is the third part of the multi-part tutorial on this subject. Other parts are the following:
