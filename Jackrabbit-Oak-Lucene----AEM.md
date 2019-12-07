@@ -116,7 +116,7 @@ You can notice that Groovy is very similar to Java code with couple of AEM metho
 Now when our fresh data is ready, we want to index it so it can be searched quickly. Indexing in AEM is done inside of CRXDE repository. There are two index types that are going to be shown here - Property Index and Lucene Index.
 
 ### Property Index
-Per Oak's documentation, property index is useful whenever there is a query with a property constraint that is not full-text. You can read more about it [here](https://jackrabbit.apache.org/oak/docs/query/property-index.html). Implementation of this type of index is pretty simple. It is necessary to create an index under oak:index node and set its type to oak:QueryIndexDefinition.
+Per Oak's documentation, property index is useful whenever there is a query with a property constraint that is not full-text. You can read more about it [here](https://jackrabbit.apache.org/oak/docs/query/property-index.html). Implementation of this type of index is pretty simple. It is necessary to create an index under oak:index node and set its type to _oak:QueryIndexDefinition_.
 
 Here are properties set for the Property node:
 
@@ -134,7 +134,14 @@ Other important property to notice from previous image are type and unique which
 
 Now we are going to create couple of Lucene Indexes in order to search for all pages and assets.
 ### Lucene Index
-First we are going to create a _LuceneBackupIndex_. Why is it called backup? Because before using any index, Lucene calculates cost of using it. This is important for us because we don't want to create large indexes with  high cost that will not be used at the end because there are the ones with the lower cost. That is why we will create specific indexes for searching pages and for searching assets. However, we will still create one index that serves for indexing both pages and assets together - _LuceneBackupIndex_. This index will have higher cost and will not be used in regular situations, except when there is some problem with LucenePageIndex or LuceneAssetIndex.
+First we are going to create a _LuceneBackupIndex_. Why is it called backup? Because before using any index, Lucene calculates cost of using it. This is important for us because we don't want to create large indexes with  high cost that will not be used at the end because there are the ones with the lower cost. That is why we will create specific indexes for searching pages and for searching assets. However, we will still create one index that serves for indexing both pages and assets together - _LuceneBackupIndex_. This index will have higher cost and will not be used in regular situations, except when there is some problem with _LucenePageIndex_ or _LuceneAssetIndex_.
+
+This index will be as well created under oak:index node and its type will be _oak:QueryIndexDefinition_. After creating index, we should set some basic properties to be able to save it.
+
+<p align="center">
+<img width="624" height="241" alt="Property Index" src="https://user-images.githubusercontent.com/21061194/70251942-c6654600-1780-11ea-8ebe-18053a2d1384.png">
+</p>
+<p align="center">LuceneBackupIndex</p>
 
 # Would you like to know more?
 This is the third part of the multi-part tutorial on this subject. Other parts are the following:
