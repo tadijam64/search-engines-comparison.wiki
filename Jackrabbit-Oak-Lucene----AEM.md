@@ -203,6 +203,39 @@ With this we are finished with creating our LuceneBackupIndex. This index and tw
 
 
 ## Lucene Search
+To check if indexes are set correctly and all of queries search the index they should, there is great tool in AEM called **Query Performance**. It can be found under _Tools/Diagnosis/_. This way you can execute query even before implementing search functionality.
+
+Our pageDescription field has random value "Lorem ipsum dolor ...", so we will try to search for "ipsum" term to get all the pages in the search results.
+
+Inside of Query Performance, go to "Explain Query" tab and execute the following query:
+`/jcr:root/content/we-retail/language-masters/en//element(*, cq:Page)[(jcr:contains(., '*ipsum*'))]	`
+* Language: XPath
+* Include Execution Time
+* Include Node Count
+
+<p align="center">
+<img width="478" height="586" alt="Explain Query" src="https://user-images.githubusercontent.com/21061194/70393053-87382e80-19e6-11ea-95cc-5a524021a9f3.png">
+</p>
+<p align="center">Explain Query for searching pages</p>
+
+It can be seen how correct index is used since with this query we wanted to search nodes of type "cq:Page". It can also be seen that there are different 125 pages in this project and that total time for query execution and return of results is 19s.
+
+How did AEM knew which index it should use? We've already talked about that, but Query Performance tool explained it in more details under the "Logs" section:
+
+`"XPath > SQL2: explain select [jcr:path], [jcr:score], * from [cq:Page] as a where contains(*, '*ipsum*') and isdescendantnode(a, '/content/we-retail/language-masters/en') /* xpath: /jcr:root/content/we-retail/language-masters/en//element(*, cq:Page)[(jcr:contains(., '*ipsum*'))] */\n"`
+
+As it is mentioned earlier, queries are first translated to the SQL syntax and then executed.
+
+`"**cost for** [/oak:index/**LuceneIndex**] of type (lucene-property) with plan [lucene:LuceneIndex(/oak:index/LuceneIndex) full:jcr:content/cq:tags:*ipsum*^2.0 :fulltext:*ipsum* ft:(\"*ipsum*\")] is **1628.00**\n",`
+            `"**cost for** [/oak:index/**LuceneBackupIndex**] of type (lucene-property) with plan [lucene:LuceneBackupIndex(/oak:index/LuceneBackupIndex) full:jcr:content/metadata/cq:tags:*ipsum*^2.0 full:jcr:content/cq:tags:*ipsum*^2.0 :fulltext:*ipsum* ft:(\"*ipsum*\")] is **140735.00**\n",`
+            `"**cost for lucene-property**[/oak:index/LuceneIndex] is **1628.0**\n",`
+            `"**cost for aggregate lucene is Infinity**\n",`
+            `"**cost for solr is Infinity**\n",`
+            `"**cost for traverse is Infinity**\n",`
+
+After that cost for executing query with every index is calculated and it can be seen how the lowest cost of getting results of the query is with LuceneIndex because it contains only "nt:Page" nodes. In other words, this index is specialised to deal with queries for pages, while for example LuceneBackupIndex can be used for queries looking for pages and assets as well, so its cost is higher.
+
+
 
 
 # Would you like to know more?
