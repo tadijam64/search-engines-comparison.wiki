@@ -199,6 +199,11 @@ Now we have defined the type for indexing for all of newly added properties. Ano
 
 With this we are finished with creating our LuceneBackupIndex. This index and two more specific ones - LuceneIndex and LuceneAssetsIndex can be [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/tree/master/ui.content/src/main/content/jcr_root/_oak_index).
 
+***
+
+
+## Lucene Search
+
 
 # Would you like to know more?
 This is the third part of the multi-part tutorial on this subject. Other parts are the following:
