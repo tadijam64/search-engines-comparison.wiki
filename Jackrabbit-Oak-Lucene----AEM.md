@@ -59,7 +59,6 @@ To add _Search engines_ tab to every page property add the following code to you
 </p>
 <p align="center">Adding new properties on all pages</p>
 
-<p align="right"><a href="https://www.linkedin.com/in/tadijamalic/">Apache Solr -></a></p>
 
 You can notice that I've added three properties of different types, just to see how Oak indexing and searching will handle different data types. Important property is "searchPageDescription" because it will contain a large amount of text as its value.
 
