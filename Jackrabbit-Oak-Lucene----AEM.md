@@ -235,6 +235,69 @@ As it is mentioned earlier, queries are first translated to the SQL syntax and t
 
 After that cost for executing query with every index is calculated and it can be seen how the lowest cost of getting results of the query is with LuceneIndex because it contains only "nt:Page" nodes. In other words, this index is specialised to deal with queries for pages, while for example LuceneBackupIndex can be used for queries looking for pages and assets as well, so its cost is higher.
 
+Note: try the following queries as well and see if you are satisfied with choose of index used to retrieve the results.
+`/jcr:root/content/we-retail/language-masters/en//element(*, dam:Asset)[(jcr:contains(., '*ipsum*'))]	`
+`(/jcr:root/content/we-retail/language-masters/en//element(*, cq:Page)[(jcr:contains(., '*ipsum*'))] | /jcr:root/content/dam/we-retail//element(*, dam:Asset)[(jcr:contains(., '*ipsum*'))])	`
+
+
+Now it's time to implement the search functionality. The whole frontend part of the search component can be found [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/tree/master/ui.apps/src/main/content/jcr_root/apps/weretail/components/structure/search). This post has a focus on backend part of implementing search functionality. With every writing of terms, request to the SearchServlet is going to be called. Full implementation of search servlet can be found [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/main/java/we/retail/core/servlets/SearchServlet.java). Every method has Java docs written so it is easy understandable. However, main concepts of performing search in AEM will be explained here.
+
+As there are many options of performing search in this project, we have to decide which one to use by reading users choice from the options bar.
+
+<p align="center">
+<img width="1000" height="700" alt="Search Servlet" src="https://user-images.githubusercontent.com/21061194/70393831-d2563f80-19ee-11ea-8230-d253f7010cf8.png">
+</p>
+<p align="center">Search Servlet - search method choice</p>
+
+For Lucene search the "getLuceneResults method is called with parameters representing the current page from which search is executed, request and resource of the search component.
+
+Here is how search is executed using Predicates.
+
+<p align="center">
+<img width="1000" height="700" alt="Search Servlet" src="https://user-images.githubusercontent.com/21061194/70394498-f2d5c800-19f5-11ea-8239-7bf440504858.png">
+</p>
+<p align="center">Search Servlet - get Lucene search results</p>
+
+1. get term from user's input and check its length.
+2. set query predicates to define what type of results we want to achieve (example, put "*" wildcard before and after given term to return results where term is only part of the result):
+```java
+/**
+     * This method set query predicates to search pages, assets, all content or tags
+     * @param request
+     * @param predicatesMap
+     * @param fulltext
+     * @param searchRootPagePath
+     */
+    public static void setQueryPredicates(SlingHttpServletRequest request, Map<String, String> predicatesMap, String fulltext, String searchRootPagePath)
+    {
+        predicatesMap.put(PREDICATE_FULLTEXT, "*" + fulltext + "*");
+        String searchContentType = request.getParameter(PROP_SEARCH_CONTENT_TYPE);
+
+        if (searchContentType.equalsIgnoreCase(PROP_SEARCH_ASSETS))
+        {
+            addQueryConditions(predicatesMap, PROP_SEARCH_ROOT_ASSETS, NT_DAM_ASSET);
+        }
+        else if (searchContentType.equalsIgnoreCase(PROP_SEARCH_PAGES))
+        {
+            addQueryConditions(predicatesMap, searchRootPagePath, NT_PAGE);
+        }
+        else
+        {
+            if (searchContentType.equalsIgnoreCase(PROP_SEARCH_TAGS))
+            {
+                addTagQueryConditions(request, predicatesMap);
+            }
+
+            prepareAllContentQuery(searchRootPagePath, predicatesMap);
+        }
+    }
+
+
+```
+3. Execute query with its predicates and get results (hits)
+4. Add hits to resultItems which will represent the data displayed on the users interface.
+
+This was the last step in reproducing search functionality using Oal Lucene. More details are available inside of (the GitHub repository)[https://github.com/tadijam64/search-engines-comparison-on-we-retail].
 
 
 
