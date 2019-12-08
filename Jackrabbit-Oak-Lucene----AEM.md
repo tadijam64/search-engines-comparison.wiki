@@ -61,11 +61,11 @@ To add _Search engines_ tab to every page property add the following code to you
 
 <p align="right"><a href="https://www.linkedin.com/in/tadijamalic/">Apache Solr -></a></p>
 
-You can notice that I've added three properties of different types, just to see how Oak indexing and searching will handle different data types. Important property is the "searchPageDescription" because it will contain a large amount of text as its value.
+You can notice that I've added three properties of different types, just to see how Oak indexing and searching will handle different data types. Important property is "searchPageDescription" because it will contain a large amount of text as its value.
 
 Now it's time to add new properties to assets as well. It is usually done by editing metadata schema directly in AEM.
 
-On AEM server go to "Tools/Assets/Metadata Schema" and edit the "default" schema. I have added following three properties to the "Advanced" tab.
+On AEM server go to "Tools/Assets/Metadata Schema" and edit the "default" schema. I have added following three properties to "Advanced" tab.
 <p align="center">
 <img width="393" height="609" alt="New properties on assets" src="https://user-images.githubusercontent.com/21061194/70220392-cd6f6280-1746-11ea-9e38-6b597caa77f5.png">
 </p>
@@ -74,51 +74,51 @@ On AEM server go to "Tools/Assets/Metadata Schema" and edit the "default" schema
 You can add a random values to the fields for now. Changes that we've made can be seen in the CRXDE on the following path:
 "/conf/global/settings/dam/adminui-extension/metadataschema/default/items/tabs/items/tab2/items/col3/items".
 
-To prevent AEM to override new properties on every new start of the instance, this should be pulled to our code base. It can be done by creating a package in package manager and importing it to our repository, but when using IntelliJ IDE there is an easier way. We can use _IntelliVault_ plugin to automatically pull all changes from the CRXDE to our code base.
+To prevent AEM from overriding new properties with every start of the instance, this change should be pulled to our code base. It can be done by creating a package in the package manager and importing it manually to our repository, but when using IntelliJ IDE there is an easier way. We can use _IntelliVault_ plugin to automatically pull all changes from the CRXDE to our code base.
 
-Details on how to install and set up _IntelliVault_ can be found [here](https://plugins.jetbrains.com/plugin/7328-intellivault) (dont forget to set you server data in settings of the plugin). It takes only couple of minutes to set everything up and pull our code.
+Details on how to install and set up _IntelliVault_ can be found [here](https://plugins.jetbrains.com/plugin/7328-intellivault) (don't forget to set you server data in the settings of the plugin). It takes only couple of minutes to set everything up and pull your code.
 
-To pull our code do a right click on the "conf/global/settings/dam/adminui-extension/metadataschema/default/" (if you dont have this file structure, just create it manually), and then click the following:
+To pull our code, do a right click on the "conf/global/settings/dam/adminui-extension/metadataschema/default/" (if you don't have this file structure, just create it manually), and then click the following:
 
 <p align="center">
 <img width="584" height="431" alt="Pull changes from CRXDE with IntelliVault" src="https://user-images.githubusercontent.com/21061194/70221210-3efbe080-1748-11ea-8e15-28b90ac62943.png">
 </p>
-<p align="center">Pulling changes from CRXDE with IntelliVault</p>
+<p align="center">Pulling the changes from CRXDE with IntelliVault</p>
 
-This should pull all the changes to our code base. If there are some errors, it's probably because your _IntelliVault_ settings inside of IntelliJ are not set properly.
+This should pull all the changes to our code base. If there are some errors, it's probably because _IntelliVault_ settings inside of IntelliJ are not set properly.
 
-There is one last step to make sure our changes won't be overwritten. It is setting our newly added files to the filter.xml file of ui.content module.
+There is one last step to make sure our changes won't be overwritten on every project build. It is setting our newly added files to the filter.xml file of ui.content module.
 
-Go to the ".../ui.content/src/main/content/META-INF/vault/filter.xml" and add the following line:
+Go to the ".../ui.content/src/main/content/META-INF/vault/filter.xml" and add the following filter:
 
 `<filter root="/conf/global/settings/dam/adminui-extension/metadataschema/default" mode="merge" />`
 
-Now we are done with adding new properties on pages and assets. 
+This will merge everything from given path with the changes found in CRXDE. Now we are done with adding new properties on pages and assets. 
 
 ***
 
-The next step is to add values to our new properties. Since there are already ~ 800 pages and assets, it would require much effort to add them manually. We don't have our indexes properly set up for this project yet so the only way to do this quick and without much consequences is by creating a Groovy scripts.
+The next step is to add values to our new properties. Since there are already ~ 800 pages and assets, it would require much effort to add them manually. We don't have our indexes properly set up for this project yet so the only way to do this quick and without much consequences is by creating a Groovy scripts. Why?
 
-Groovy scripts can easily iterate through already created nodes without querying them which is hard to do inside of AEM. There is an AEM support for using Groovy scripts which can be installed and used directly on server.
+Groovy scripts can easily iterate through already created nodes without querying them which is hard to do inside of AEM. There is an AEM support for running Groovy scripts which can be installed and run directly on server.
 
 To install and use Groovy scripts in AEM, go to the following URL:
 
 https://github.com/icfnext/aem-groovy-console
 
-After successfully installing Groovy on AEM instance, let's run the following two scripts:
+After successfully installing Groovy on AEM instance, let's run the following two scripts which will iterate through all the pages and assets we have in project and add different values to them:
 * [Adding random values to page properties](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/resources/groovyScripts/pagesUpdate.groovy)
 * [Adding random value to asset properties](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/resources/groovyScripts/assetUpdate.groovy)
 
-You can notice that Groovy is very similar to Java code with couple of AEM methods added. There are couple of similar values added to all pages and assets. The reason the values are similar is that we want to make it hard for search engine to provide us with the info we are looking for. This way will make us configure it properly and to the details or otherwise the user won't get the results he is looking for.
+You can notice that Groovy syntax is very similar to Java with couple of AEM methods added. There are also couple of similar values added to all the pages and assets. The reason the values are similar is that we want to make it harder for search engine to provide us with the "right" info we were looking for. This way will make us invest additional time configuring indexes properly and to the details or otherwise the user won't get the results he is looking for.
 
 ***
 ## Indexing data from the CRXDE
-Now when our fresh data is ready, we want to index it so it can be searched quickly. Indexing in AEM is done inside of CRXDE repository. There are two index types that are going to be shown here - Property Index and Lucene Index.
+Now when our fresh data is ready, we want to index it so it can be searched through quickly. Indexing in AEM is done inside of CRXDE repository. There are two index types that are going to be shown here - Property Index and Lucene Index.
 
 ### Property Index
 Per Oak's documentation, property index is useful whenever there is a query with a property constraint that is not full-text. You can read more about it [here](https://jackrabbit.apache.org/oak/docs/query/property-index.html). Implementation of this type of index is pretty simple. It is necessary to create an index under oak:index node and set its type to _oak:QueryIndexDefinition_.
 
-Here are properties set for the Property node:
+Here are properties set for the Property node we've added:
 
 <p align="center">
 <img width="494" height="221" alt="Property Index" src="https://user-images.githubusercontent.com/21061194/70223861-9308c400-174c-11ea-91e2-32cbad036d3d.png">
@@ -128,7 +128,7 @@ Here are properties set for the Property node:
 This property is created as an example of property index and it will serve us to search for tags. This is declared by setting the following property:
 `declaringNodeTypes: cq:tags`
 
-Other important property to notice from previous image are type and unique which names speaks of their meanings so no further explanations are needed.
+Other important properties to notice from the previous image are "type" and "unique" which names speaks of their meanings so no further explanations are needed.
 
 > To completely understand meaning of indexing and specifically this index, it is necessary to stay on this post until its end.
 
@@ -136,12 +136,69 @@ Now we are going to create couple of Lucene Indexes in order to search for all p
 ### Lucene Index
 First we are going to create a _LuceneBackupIndex_. Why is it called backup? Because before using any index, Lucene calculates cost of using it. This is important for us because we don't want to create large indexes with  high cost that will not be used at the end because there are the ones with the lower cost. That is why we will create specific indexes for searching pages and for searching assets. However, we will still create one index that serves for indexing both pages and assets together - _LuceneBackupIndex_. This index will have higher cost and will not be used in regular situations, except when there is some problem with _LucenePageIndex_ or _LuceneAssetIndex_.
 
-This index will be as well created under oak:index node and its type will be _oak:QueryIndexDefinition_. After creating index, we should set some basic properties to be able to save it.
+This index will be as well created under oak:index node and its type will be _oak:QueryIndexDefinition_. After creating the index, we should set some basic properties to be able to save it.
 
 <p align="center">
 <img width="624" height="241" alt="Property Index" src="https://user-images.githubusercontent.com/21061194/70251942-c6654600-1780-11ea-8ebe-18053a2d1384.png">
 </p>
 <p align="center">LuceneBackupIndex</p>
+
+* async - set to the value async -> this is what sends the index update process to a background thread
+* compatVersion - by default Oak uses older Lucene index implementation which does not supports property restrictions, index time aggregation etc. To make use of this feature set it to 2.
+* excludedPaths - List of paths which should be excluded from indexing. In these case these are system paths and replication paths (always make sure to restrict paths where already indexed data will be indexed first. Whenever you have 2 paths with the same data on them, always restrict one of them to make index faster).
+* reindex - this can be set to true/false for manual reindexing.
+* reindexCount - number of times manual reindexing is done (this is a lot for this project since we are experimenting with different index settings. Usually only asynchronous indexing will be enough).
+* type - Required and should always be _Lucene_. We already showed how to create a property index, but all that can be done with property index can also be done with using a _Lucene_ index type.
+
+After setting properties, two descendant nodes should be created.
+* aggregates - sometimes it is useful to include the contents of descendant nodes into a single node to easier search on content that is scattered across multiple nodes.
+This will be more clear after seeing the following example.
+* indexRules - while indexing any node the indexer would lookup for applicable indexRule for that node based on its primaryType. If a direct match is found then that rule would be used otherwise it would look for rule for any of the parent types. The rules are looked up in the order of there entry under indexRules node.
+
+
+<p align="center">
+<img width="718" height="320" alt="Aggregations" src="https://user-images.githubusercontent.com/21061194/70382023-3d533800-1955-11ea-9f59-ec8960df317a.png">
+</p>
+<p align="center">LuceneBackupIndex Aggregations</p>
+
+From the previous picture it can be seen how I've made aggregation for all nodes of type _nt:file_ (and its every subtype) and _dam:Assets_. Showed example does the magic of considering main node and its descendant node named "jcr:content" the same while indexing them.
+
+
+<p align="center">
+<img width="1372" height="426" alt="Page node" src="https://user-images.githubusercontent.com/21061194/70382012-18f75b80-1955-11ea-823f-22372db683de.png">
+</p>
+<p align="center">Example of the page node: Experiences</p>
+
+In this example, we want to index new fields we have added: "manualCreationDate", "pageImportanceRank" and "searchDescription". All of these fields are added to the "jcr:created" node which is descendant node of the experience node. Experience node contains some basic info about this page, but for indexing this is usually not enough. This is use case where it is great to have an ability to aggregate two nodes this easy.
+
+IndexingRules adds us an ability to set a different rules on specific properties of a node. Rules are set by specifying property with descendant node of the indexRule node. All rules are then set inside of that node. Example:
+
+<p align="center">
+<img width="458" height="792" alt="IndexRules" src="https://user-images.githubusercontent.com/21061194/70382126-cf0f7500-1956-11ea-83a3-1a61823c5da0.png">
+</p>
+<p align="center">IndexRules</p>
+
+It can be seen how there are many special rules applied for indexing. We will have focus on the new fields we've created and apply some rules on indexing them.
+
+<p align="center">
+<img width="458" height="792" alt="pageDescription" src="https://user-images.githubusercontent.com/21061194/70382206-73de8200-1958-11ea-8f8f-276906bae876.png">
+</p>
+<p align="center">pageDescription indexing rules</p>
+
+<p align="center">
+<img width="458" height="792" alt="pageImportanceRank" src="https://user-images.githubusercontent.com/21061194/70382221-abe5c500-1958-11ea-8ce7-e725e54da1d7.png">
+</p>
+<p align="center">pageImportanceRank indexing rules</p>
+
+<p align="center">
+<img width="458" height="792" alt="manualCreationDate" src="https://user-images.githubusercontent.com/21061194/70382232-e0598100-1958-11ea-97b7-cf00ec24bdeb.png">
+</p>
+<p align="center">manualCreationDate indexing rules</p>
+
+Now we have defined the type for indexing for all of newly added properties. Another important rule is "nodeScopeIndex" which when set to "true" means that this property should be enabled for the full-text search. "propertyIndex" set to "true" means the index for this property is used for equality conditions, ordering, and is not null conditions. We've also added the ability to these properties to be used for search suggestion.
+
+With this we are finished with creating our LuceneBackupIndex. This index and two more specific ones - LuceneIndex and LuceneAssetsIndex can be [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/tree/master/ui.content/src/main/content/jcr_root/_oak_index).
+
 
 # Would you like to know more?
 This is the third part of the multi-part tutorial on this subject. Other parts are the following:
