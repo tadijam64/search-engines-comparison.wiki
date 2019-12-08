@@ -157,7 +157,7 @@ This will be more clear after seeing the following example.
 
 
 <p align="center">
-<img width="718" height="320" alt="Aggregations" src="https://user-images.githubusercontent.com/21061194/70382023-3d533800-1955-11ea-9f59-ec8960df317a.png">
+<img width="618" height="320" alt="Aggregations" src="https://user-images.githubusercontent.com/21061194/70382023-3d533800-1955-11ea-9f59-ec8960df317a.png">
 </p>
 <p align="center">LuceneBackupIndex Aggregations</p>
 
@@ -165,7 +165,7 @@ From the previous picture it can be seen how I've made aggregation for all nodes
 
 
 <p align="center">
-<img width="1372" height="426" alt="Page node" src="https://user-images.githubusercontent.com/21061194/70382012-18f75b80-1955-11ea-823f-22372db683de.png">
+<img width="972" height="326" alt="Page node" src="https://user-images.githubusercontent.com/21061194/70382012-18f75b80-1955-11ea-823f-22372db683de.png">
 </p>
 <p align="center">Example of the page node: Experiences</p>
 
@@ -174,24 +174,24 @@ In this example, we want to index new fields we have added: "manualCreationDate"
 IndexingRules adds us an ability to set a different rules on specific properties of a node. Rules are set by specifying property with descendant node of the indexRule node. All rules are then set inside of that node. Example:
 
 <p align="center">
-<img width="458" height="792" alt="IndexRules" src="https://user-images.githubusercontent.com/21061194/70382126-cf0f7500-1956-11ea-83a3-1a61823c5da0.png">
+<img width="258" height="492" alt="IndexRules" src="https://user-images.githubusercontent.com/21061194/70382126-cf0f7500-1956-11ea-83a3-1a61823c5da0.png">
 </p>
 <p align="center">IndexRules</p>
 
 It can be seen how there are many special rules applied for indexing. We will have focus on the new fields we've created and apply some rules on indexing them.
 
 <p align="center">
-<img width="458" height="792" alt="pageDescription" src="https://user-images.githubusercontent.com/21061194/70382206-73de8200-1958-11ea-8f8f-276906bae876.png">
+<img width="1282" height="354" alt="pageDescription" src="https://user-images.githubusercontent.com/21061194/70382206-73de8200-1958-11ea-8f8f-276906bae876.png">
 </p>
 <p align="center">pageDescription indexing rules</p>
 
 <p align="center">
-<img width="458" height="792" alt="pageImportanceRank" src="https://user-images.githubusercontent.com/21061194/70382221-abe5c500-1958-11ea-8ce7-e725e54da1d7.png">
+<img width="1282" height="354" alt="pageImportanceRank" src="https://user-images.githubusercontent.com/21061194/70382221-abe5c500-1958-11ea-8ce7-e725e54da1d7.png">
 </p>
 <p align="center">pageImportanceRank indexing rules</p>
 
 <p align="center">
-<img width="458" height="792" alt="manualCreationDate" src="https://user-images.githubusercontent.com/21061194/70382232-e0598100-1958-11ea-97b7-cf00ec24bdeb.png">
+<img width="1282" height="354" alt="manualCreationDate" src="https://user-images.githubusercontent.com/21061194/70382232-e0598100-1958-11ea-97b7-cf00ec24bdeb.png">
 </p>
 <p align="center">manualCreationDate indexing rules</p>
 
