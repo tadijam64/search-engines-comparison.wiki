@@ -307,9 +307,8 @@ Here is how search is executed using Predicates.
 4. Add hits to resultItems which will represent the data displayed on the users interface.
 
 **This was the last step in reproducing search functionality using Oak Lucene. More details are available inside of [the GitHub repository](https://github.com/tadijam64/search-engines-comparison-on-we-retail).**
-<p align="right">
-[Apache Solr -->](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Solr-AEM)
-</p>
+
+<p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Solr-AEM">Apache Solr -></a></p>
 ***
 
 
