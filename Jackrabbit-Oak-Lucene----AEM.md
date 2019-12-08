@@ -47,7 +47,7 @@ I.e. we want to get the product "Expedition Tech Long-Sleeved Shirt", by typing 
 
 To make our job more difficult, let's add couple of properties to pages and assets. This way we are going to add additional fields inside one document to be searched.
 
-To add properties to pages, it is necessary to find _cq:dialog_ of base page and add properties there so they are available on all pages.
+**To add properties to pages, it is necessary to find the _cq:dialog_ file of the base page and add properties there so they are available on all pages.**
 
 Base page can be found under: `apps/weretail/components/structure/page/_cq_dialog/.content.xml`
 
@@ -63,22 +63,23 @@ To add _Search engines_ tab to every page property add the following code to you
 
 You can notice that I've added three properties of different types, just to see how Oak indexing and searching will handle different data types. Important property is "searchPageDescription" because it will contain a large amount of text as its value.
 
-Now it's time to add new properties to assets as well. It is usually done by editing metadata schema directly in AEM.
+**Now it's time to add new properties to assets as well. It is usually done by editing metadata schema directly in AEM.**
 
-On AEM server go to "Tools/Assets/Metadata Schema" and edit the "default" schema. I have added following three properties to "Advanced" tab.
+On AEM server go to the "_Tools/Assets/Metadata Schema_" and edit the "_default_" schema. I have added following three properties to the "_Advanced_" tab.
 <p align="center">
 <img width="393" height="609" alt="New properties on assets" src="https://user-images.githubusercontent.com/21061194/70220392-cd6f6280-1746-11ea-9e38-6b597caa77f5.png">
 </p>
 <p align="center">Adding new properties on all assetes</p>
 
-You can add a random values to the fields for now. Changes that we've made can be seen in the CRXDE on the following path:
-"/conf/global/settings/dam/adminui-extension/metadataschema/default/items/tabs/items/tab2/items/col3/items".
 
-To prevent AEM from overriding new properties with every start of the instance, this change should be pulled to our code base. It can be done by creating a package in the package manager and importing it manually to our repository, but when using IntelliJ IDE there is an easier way. We can use _IntelliVault_ plugin to automatically pull all changes from the CRXDE to our code base.
+You can add a random values to the fields for now. Changes that we've made can be seen in the CRXDE on the following path:
+`/conf/global/settings/dam/adminui-extension/metadataschema/default/items/tabs/items/tab2/items/col3/items`.
+
+**To prevent AEM from overriding new properties with every start of the instance, this change should be pulled to our code base. It can be done by creating a package in the package manager and importing it manually to our repository, but when using IntelliJ IDE there is an easier way. We can use _IntelliVault_ plugin to automatically pull all changes from the CRXDE to our code base.**
 
 Details on how to install and set up _IntelliVault_ can be found [here](https://plugins.jetbrains.com/plugin/7328-intellivault) (don't forget to set you server data in the settings of the plugin). It takes only couple of minutes to set everything up and pull your code.
 
-To pull our code, do a right click on the "conf/global/settings/dam/adminui-extension/metadataschema/default/" (if you don't have this file structure, just create it manually), and then click the following:
+To pull our code, do a right click on the `conf/global/settings/dam/adminui-extension/metadataschema/default/` (if you don't have this file structure, just create it manually), and then click the following:
 
 <p align="center">
 <img width="584" height="431" alt="Pull changes from CRXDE with IntelliVault" src="https://user-images.githubusercontent.com/21061194/70221210-3efbe080-1748-11ea-8e15-28b90ac62943.png">
@@ -87,9 +88,9 @@ To pull our code, do a right click on the "conf/global/settings/dam/adminui-exte
 
 This should pull all the changes to our code base. If there are some errors, it's probably because _IntelliVault_ settings inside of IntelliJ are not set properly.
 
-There is one last step to make sure our changes won't be overwritten on every project build. It is setting our newly added files to the filter.xml file of ui.content module.
+**There is one last step to make sure our changes won't be overwritten on every project build. It is setting our newly added files to the filter.xml file of ui.content module.**
 
-Go to the ".../ui.content/src/main/content/META-INF/vault/filter.xml" and add the following filter:
+Go to the `.../ui.content/src/main/content/META-INF/vault/filter.xml` and add the following filter:
 
 `<filter root="/conf/global/settings/dam/adminui-extension/metadataschema/default" mode="merge" />`
 
@@ -97,9 +98,9 @@ This will merge everything from given path with the changes found in CRXDE. Now 
 
 ***
 
-The next step is to add values to our new properties. Since there are already ~ 800 pages and assets, it would require much effort to add them manually. We don't have our indexes properly set up for this project yet so the only way to do this quick and without much consequences is by creating a Groovy scripts. Why?
+**The next step would be adding values to our new properties**. Since there are already ~ 800 pages and assets, it would require much effort to add them manually. We don't have our indexes properly set up for this project yet so the only way to do this quick and without much consequences is by creating a Groovy scripts. Why?
 
-Groovy scripts can easily iterate through already created nodes without querying them which is hard to do inside of AEM. There is an AEM support for running Groovy scripts which can be installed and run directly on server.
+**Groovy scripts can easily iterate through already created nodes without querying them which is hard to do inside of AEM. There is an AEM support for running Groovy scripts which can be installed and run directly on server.**
 
 To install and use Groovy scripts in AEM, go to the following URL:
 
@@ -109,14 +110,14 @@ After successfully installing Groovy on AEM instance, let's run the following tw
 * [Adding random values to page properties](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/resources/groovyScripts/pagesUpdate.groovy)
 * [Adding random value to asset properties](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/resources/groovyScripts/assetUpdate.groovy)
 
-You can notice that Groovy syntax is very similar to Java with couple of AEM methods added. There are also couple of similar values added to all the pages and assets. The reason the values are similar is that we want to make it harder for search engine to provide us with the "right" info we were looking for. This way will make us invest additional time configuring indexes properly and to the details or otherwise the user won't get the results he is looking for.
+You can notice that Groovy syntax is very similar to Java with couple of AEM methods added. **There are also couple of similar values added to all the pages and assets. The reason the values are similar is that we want to make it harder for search engine to provide us with the "right" info we were looking for. This way will make us invest additional time configuring indexes properly and to the details or otherwise the user won't get the results he is looking for.**
 
 ***
 ## Indexing data from the CRXDE
 Now when our fresh data is ready, we want to index it so it can be searched through quickly. Indexing in AEM is done inside of CRXDE repository. There are two index types that are going to be shown here - Property Index and Lucene Index.
 
 ### Property Index
-Per Oak's documentation, property index is useful whenever there is a query with a property constraint that is not full-text. You can read more about it [here](https://jackrabbit.apache.org/oak/docs/query/property-index.html). Implementation of this type of index is pretty simple. It is necessary to create an index under oak:index node and set its type to _oak:QueryIndexDefinition_.
+Per Oak's documentation, **property index is useful whenever there is a query with a property constraint that is not full-text**. You can read more about it [here](https://jackrabbit.apache.org/oak/docs/query/property-index.html). Implementation of this type of index is pretty simple. It is necessary to create an index under oak:index node and set its type to _oak:QueryIndexDefinition_.
 
 Here are properties set for the Property node we've added:
 
@@ -128,18 +129,18 @@ Here are properties set for the Property node we've added:
 This property is created as an example of property index and it will serve us to search for tags. This is declared by setting the following property:
 `declaringNodeTypes: cq:tags`
 
-Other important properties to notice from the previous image are "type" and "unique" which names speaks of their meanings so no further explanations are needed.
+Other important properties to notice from the previous image are "type" and "unique" which names speaks for itself.
 
 > To completely understand meaning of indexing and specifically this index, it is necessary to stay on this post until its end.
 
 Now we are going to create couple of Lucene Indexes in order to search for all pages and assets.
 ### Lucene Index
-First we are going to create a _LuceneBackupIndex_. Why is it called backup? Because before using any index, Lucene calculates cost of using it. This is important for us because we don't want to create large indexes with  high cost that will not be used at the end because there are the ones with the lower cost. That is why we will create specific indexes for searching pages and for searching assets. However, we will still create one index that serves for indexing both pages and assets together - _LuceneBackupIndex_. This index will have higher cost and will not be used in regular situations, except when there is some problem with _LucenePageIndex_ or _LuceneAssetIndex_.
+First we are going to create a _LuceneBackupIndex_. Why is it called backup? **Because before using any index, Lucene calculates cost of using it. This is important for us because we don't want to create large indexes with  high cost that will not be used at the end because there are the ones with the lower cost. That is why we will create specific indexes for searching pages and for searching assets.** However, we will still create one index that serves for indexing both pages and assets together - _LuceneBackupIndex_. This index will have higher cost and will not be used in regular situations, except when there is some problem with _LucenePageIndex_ or _LuceneAssetIndex_.
 
-This index will be as well created under oak:index node and its type will be _oak:QueryIndexDefinition_. After creating the index, we should set some basic properties to be able to save it.
+**This index will be as well created under oak:index node and its type will be _oak:QueryIndexDefinition_. After creating the index, we should set some basic properties to be able to save it.**
 
 <p align="center">
-<img width="624" height="241" alt="Property Index" src="https://user-images.githubusercontent.com/21061194/70251942-c6654600-1780-11ea-8ebe-18053a2d1384.png">
+<img width="494" height="221" alt="LuceneBackupIndex" src="https://user-images.githubusercontent.com/21061194/70251942-c6654600-1780-11ea-8ebe-18053a2d1384.png">
 </p>
 <p align="center">LuceneBackupIndex</p>
 
@@ -150,14 +151,15 @@ This index will be as well created under oak:index node and its type will be _oa
 * reindexCount - number of times manual reindexing is done (this is a lot for this project since we are experimenting with different index settings. Usually only asynchronous indexing will be enough).
 * type - Required and should always be _Lucene_. We already showed how to create a property index, but all that can be done with property index can also be done with using a _Lucene_ index type.
 
-After setting properties, two descendant nodes should be created.
+**After setting properties, two descendant nodes should be created.**
+
 * aggregates - sometimes it is useful to include the contents of descendant nodes into a single node to easier search on content that is scattered across multiple nodes.
 This will be more clear after seeing the following example.
 * indexRules - while indexing any node the indexer would lookup for applicable indexRule for that node based on its primaryType. If a direct match is found then that rule would be used otherwise it would look for rule for any of the parent types. The rules are looked up in the order of there entry under indexRules node.
 
 
 <p align="center">
-<img width="618" height="320" alt="Aggregations" src="https://user-images.githubusercontent.com/21061194/70382023-3d533800-1955-11ea-9f59-ec8960df317a.png">
+<img width="418" height="300" alt="Aggregations" src="https://user-images.githubusercontent.com/21061194/70382023-3d533800-1955-11ea-9f59-ec8960df317a.png">
 </p>
 <p align="center">LuceneBackupIndex Aggregations</p>
 
@@ -169,35 +171,35 @@ From the previous picture it can be seen how I've made aggregation for all nodes
 </p>
 <p align="center">Example of the page node: Experiences</p>
 
-In this example, we want to index new fields we have added: "manualCreationDate", "pageImportanceRank" and "searchDescription". All of these fields are added to the "jcr:created" node which is descendant node of the experience node. Experience node contains some basic info about this page, but for indexing this is usually not enough. This is use case where it is great to have an ability to aggregate two nodes this easy.
+**In this example, we want to index new fields we have added: "manualCreationDate", "pageImportanceRank" and "searchDescription". All of these fields are added to the "jcr:created" node which is descendant node of the experience node. Experience node contains some basic info about this page, but for indexing this is usually not enough. This is use case where it is great to have an ability to aggregate two nodes this easy.**
 
 IndexingRules adds us an ability to set a different rules on specific properties of a node. Rules are set by specifying property with descendant node of the indexRule node. All rules are then set inside of that node. Example:
 
 <p align="center">
-<img width="258" height="492" alt="IndexRules" src="https://user-images.githubusercontent.com/21061194/70382126-cf0f7500-1956-11ea-83a3-1a61823c5da0.png">
+<img width="258" height="392" alt="IndexRules" src="https://user-images.githubusercontent.com/21061194/70382126-cf0f7500-1956-11ea-83a3-1a61823c5da0.png">
 </p>
 <p align="center">IndexRules</p>
 
 It can be seen how there are many special rules applied for indexing. We will have focus on the new fields we've created and apply some rules on indexing them.
 
 <p align="center">
-<img width="882" height="254" alt="pageDescription" src="https://user-images.githubusercontent.com/21061194/70382206-73de8200-1958-11ea-8f8f-276906bae876.png">
+<img width="682" height="154" alt="pageDescription" src="https://user-images.githubusercontent.com/21061194/70382206-73de8200-1958-11ea-8f8f-276906bae876.png">
 </p>
 <p align="center">pageDescription indexing rules</p>
 
 <p align="center">
-<img width="882" height="254" alt="pageImportanceRank" src="https://user-images.githubusercontent.com/21061194/70382221-abe5c500-1958-11ea-8ce7-e725e54da1d7.png">
+<img width="682" height="154" alt="pageImportanceRank" src="https://user-images.githubusercontent.com/21061194/70382221-abe5c500-1958-11ea-8ce7-e725e54da1d7.png">
 </p>
 <p align="center">pageImportanceRank indexing rules</p>
 
 <p align="center">
-<img width="882" height="254" alt="manualCreationDate" src="https://user-images.githubusercontent.com/21061194/70382232-e0598100-1958-11ea-97b7-cf00ec24bdeb.png">
+<img width="682" height="154" alt="manualCreationDate" src="https://user-images.githubusercontent.com/21061194/70382232-e0598100-1958-11ea-97b7-cf00ec24bdeb.png">
 </p>
 <p align="center">manualCreationDate indexing rules</p>
 
-Now we have defined the type for indexing for all of newly added properties. Another important rule is "nodeScopeIndex" which when set to "true" means that this property should be enabled for the full-text search. "propertyIndex" set to "true" means the index for this property is used for equality conditions, ordering, and is not null conditions. We've also added the ability to these properties to be used for search suggestion.
+Now we have defined the type for indexing for all of newly added properties. Another important rule is _nodeScopeIndex_ which when set to "_true_" means that this property should be enabled for the full-text search. _propertyIndex_ set to "_true_" means the index for this property is used for equality conditions, ordering, and is not null conditions. We've also added the ability to these properties to be used for search suggestion.
 
-With this we are finished with creating our LuceneBackupIndex. This index and two more specific ones - LuceneIndex and LuceneAssetsIndex can be [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/tree/master/ui.content/src/main/content/jcr_root/_oak_index).
+**With this we are finished with creating our LuceneBackupIndex. This index and two more specific ones - LuceneIndex and LuceneAssetsIndex can be [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/tree/master/ui.content/src/main/content/jcr_root/_oak_index).**
 
 ***
 
@@ -205,7 +207,7 @@ With this we are finished with creating our LuceneBackupIndex. This index and tw
 ## Lucene Search
 To check if indexes are set correctly and all of queries search the index they should, there is great tool in AEM called **Query Performance**. It can be found under _Tools/Diagnosis/_. This way you can execute query even before implementing search functionality.
 
-Our pageDescription field has random value "Lorem ipsum dolor ...", so we will try to search for "ipsum" term to get all the pages in the search results.
+Our pageDescription field has random value "_Lorem ipsum dolor ..._", so we will try to search for "**_ipsum_**" term to get all the pages in the search results.
 
 Inside of Query Performance, go to "Explain Query" tab and execute the following query:
 `/jcr:root/content/we-retail/language-masters/en//element(*, cq:Page)[(jcr:contains(., '*ipsum*'))]	`
@@ -214,38 +216,45 @@ Inside of Query Performance, go to "Explain Query" tab and execute the following
 * Include Node Count
 
 <p align="center">
-<img width="278" height="486" alt="Explain Query" src="https://user-images.githubusercontent.com/21061194/70393053-87382e80-19e6-11ea-95cc-5a524021a9f3.png">
+<img width="258" height="466" alt="Explain Query" src="https://user-images.githubusercontent.com/21061194/70393053-87382e80-19e6-11ea-95cc-5a524021a9f3.png">
 </p>
 <p align="center">Explain Query for searching pages</p>
 
 It can be seen how correct index is used since with this query we wanted to search nodes of type "cq:Page". It can also be seen that there are different 125 pages in this project and that total time for query execution and return of results is 19s.
 
-How did AEM knew which index it should use? We've already talked about that, but Query Performance tool explained it in more details under the "Logs" section:
+**How did AEM knew which index it should use? We've already talked about that, but Query Performance tool explained it in more details under the "Logs" section:**
 
-`"XPath > SQL2: explain select [jcr:path], [jcr:score], * from [cq:Page] as a where contains(*, '*ipsum*') and isdescendantnode(a, '/content/we-retail/language-masters/en') /* xpath: /jcr:root/content/we-retail/language-masters/en//element(*, cq:Page)[(jcr:contains(., '*ipsum*'))] */\n"`
+```
+"XPath > SQL2: explain select [jcr:path], [jcr:score], * from [cq:Page] as a where contains(*, '*ipsum*') and isdescendantnode(a, '/content/we-retail/language-masters/en') /* xpath: /jcr:root/content/we-retail/language-masters/en//element(*, cq:Page)[(jcr:contains(., '*ipsum*'))] */\n"
+```
 
 As it is mentioned earlier, queries are first translated to the SQL syntax and then executed.
 
-`"**cost for** [/oak:index/**LuceneIndex**] of type (lucene-property) with plan [lucene:LuceneIndex(/oak:index/LuceneIndex) full:jcr:content/cq:tags:*ipsum*^2.0 :fulltext:*ipsum* ft:(\"*ipsum*\")] is **1628.00**\n",`
-            `"**cost for** [/oak:index/**LuceneBackupIndex**] of type (lucene-property) with plan [lucene:LuceneBackupIndex(/oak:index/LuceneBackupIndex) full:jcr:content/metadata/cq:tags:*ipsum*^2.0 full:jcr:content/cq:tags:*ipsum*^2.0 :fulltext:*ipsum* ft:(\"*ipsum*\")] is **140735.00**\n",`
-            `"**cost for lucene-property**[/oak:index/LuceneIndex] is **1628.0**\n",`
-            `"**cost for aggregate lucene is Infinity**\n",`
-            `"**cost for solr is Infinity**\n",`
-            `"**cost for traverse is Infinity**\n",`
+```
+"**cost for** [/oak:index/**LuceneIndex**] of type (lucene-property) with plan [lucene:LuceneIndex(/oak:index/LuceneIndex) full:jcr:content/cq:tags:*ipsum*^2.0 :fulltext:*ipsum* ft:(\"*ipsum*\")] is **1628.00**\n",
+            "**cost for** [/oak:index/**LuceneBackupIndex**] of type (lucene-property) with plan [lucene:LuceneBackupIndex(/oak:index/LuceneBackupIndex) full:jcr:content/metadata/cq:tags:*ipsum*^2.0 full:jcr:content/cq:tags:*ipsum*^2.0 :fulltext:*ipsum* ft:(\"*ipsum*\")] is **140735.00**\n",
+            "**cost for lucene-property**[/oak:index/LuceneIndex] is **1628.0**\n",
+            "**cost for aggregate lucene is Infinity**\n",
+            "**cost for solr is Infinity**\n",
+            "**cost for traverse is Infinity**\n",
+```
 
 After that cost for executing query with every index is calculated and it can be seen how the lowest cost of getting results of the query is with LuceneIndex because it contains only "nt:Page" nodes. In other words, this index is specialised to deal with queries for pages, while for example LuceneBackupIndex can be used for queries looking for pages and assets as well, so its cost is higher.
 
 Note: try the following queries as well and see if you are satisfied with choose of index used to retrieve the results.
+
 `/jcr:root/content/we-retail/language-masters/en//element(*, dam:Asset)[(jcr:contains(., '*ipsum*'))]	`
 `(/jcr:root/content/we-retail/language-masters/en//element(*, cq:Page)[(jcr:contains(., '*ipsum*'))] | /jcr:root/content/dam/we-retail//element(*, dam:Asset)[(jcr:contains(., '*ipsum*'))])	`
 
 
-Now it's time to implement the search functionality. The whole frontend part of the search component can be found [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/tree/master/ui.apps/src/main/content/jcr_root/apps/weretail/components/structure/search). This post has a focus on backend part of implementing search functionality. With every writing of terms, request to the SearchServlet is going to be called. Full implementation of search servlet can be found [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/main/java/we/retail/core/servlets/SearchServlet.java). Every method has Java docs written so it is easy understandable. However, main concepts of performing search in AEM will be explained here.
+**Now it's time to implement the search functionality.**
 
-As there are many options of performing search in this project, we have to decide which one to use by reading users choice from the options bar.
+The whole frontend part of the search component can be found [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/tree/master/ui.apps/src/main/content/jcr_root/apps/weretail/components/structure/search). This post has a focus on backend part of implementing search functionality. With every writing of terms, request to the SearchServlet is going to be called. **Full implementation of search servlet can be found [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/main/java/we/retail/core/servlets/SearchServlet.java).** Every method has Java docs written so it is easy understandable. However, main concepts of performing search in AEM will be explained here.
+
+**As there are many options of performing search in this project, we have to decide which one to use by reading the users choice from the options bar.**
 
 <p align="center">
-<img width="1000" height="700" alt="Search Servlet" src="https://user-images.githubusercontent.com/21061194/70393831-d2563f80-19ee-11ea-8230-d253f7010cf8.png">
+<img width="1000" height="670" alt="Search Servlet" src="https://user-images.githubusercontent.com/21061194/70393831-d2563f80-19ee-11ea-8230-d253f7010cf8.png">
 </p>
 <p align="center">Search Servlet - search method choice</p>
 
@@ -254,7 +263,7 @@ For Lucene search the "getLuceneResults method is called with parameters represe
 Here is how search is executed using Predicates.
 
 <p align="center">
-<img width="1000" height="700" alt="Search Servlet" src="https://user-images.githubusercontent.com/21061194/70394498-f2d5c800-19f5-11ea-8239-7bf440504858.png">
+<img width="1000" height="670" alt="Search Servlet" src="https://user-images.githubusercontent.com/21061194/70394498-f2d5c800-19f5-11ea-8239-7bf440504858.png">
 </p>
 <p align="center">Search Servlet - get Lucene search results</p>
 
@@ -297,7 +306,9 @@ Here is how search is executed using Predicates.
 3. Execute query with its predicates and get results (hits)
 4. Add hits to resultItems which will represent the data displayed on the users interface.
 
-This was the last step in reproducing search functionality using Oal Lucene. More details are available inside of (the GitHub repository)[https://github.com/tadijam64/search-engines-comparison-on-we-retail].
+**This was the last step in reproducing search functionality using Oak Lucene. More details are available inside of [the GitHub repository](https://github.com/tadijam64/search-engines-comparison-on-we-retail).**
+
+***
 
 
 
