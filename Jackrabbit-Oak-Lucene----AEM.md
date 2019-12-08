@@ -181,17 +181,17 @@ IndexingRules adds us an ability to set a different rules on specific properties
 It can be seen how there are many special rules applied for indexing. We will have focus on the new fields we've created and apply some rules on indexing them.
 
 <p align="center">
-<img width="1282" height="354" alt="pageDescription" src="https://user-images.githubusercontent.com/21061194/70382206-73de8200-1958-11ea-8f8f-276906bae876.png">
+<img width="882" height="254" alt="pageDescription" src="https://user-images.githubusercontent.com/21061194/70382206-73de8200-1958-11ea-8f8f-276906bae876.png">
 </p>
 <p align="center">pageDescription indexing rules</p>
 
 <p align="center">
-<img width="1282" height="354" alt="pageImportanceRank" src="https://user-images.githubusercontent.com/21061194/70382221-abe5c500-1958-11ea-8ce7-e725e54da1d7.png">
+<img width="882" height="254" alt="pageImportanceRank" src="https://user-images.githubusercontent.com/21061194/70382221-abe5c500-1958-11ea-8ce7-e725e54da1d7.png">
 </p>
 <p align="center">pageImportanceRank indexing rules</p>
 
 <p align="center">
-<img width="1282" height="354" alt="manualCreationDate" src="https://user-images.githubusercontent.com/21061194/70382232-e0598100-1958-11ea-97b7-cf00ec24bdeb.png">
+<img width="882" height="254" alt="manualCreationDate" src="https://user-images.githubusercontent.com/21061194/70382232-e0598100-1958-11ea-97b7-cf00ec24bdeb.png">
 </p>
 <p align="center">manualCreationDate indexing rules</p>
 
