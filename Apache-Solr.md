@@ -1,5 +1,4 @@
-**In this post I'll show you what is Apache Solr and what are advantages of using it.**
-
+In this post I'll show you what is Apache Solr and what are advantages of using it.
 It will also be shown how to index and search data using **Apache Solr and AEM**, how to properly index unstructured data from AEM and what are the ways of searching through it.
 
 <p align="center">
@@ -8,34 +7,37 @@ It will also be shown how to index and search data using **Apache Solr and AEM**
 <p align="center">Source: <a href="https://www.zdnet.com/article/exploit-code-published-for-two-dangerous-apache-solr-remote-code-execution-flaws/">ZDNet</a></p>
 
 ## Introduction
-**Apache Solr** is the search engine written in Java and based on Apache Lucene library. It acts as Enterprise Search Server. Good thing about Solr is that it can be used to index external data which doesn't need to be saved to the repository which makes stuff faster. It supports XML and JSON files and offers server, data crawler and great API - **SolrJ**. With every good thing, there is at least one bad. In this case it will require some additional effort to edit **configuration files** in order to properly index data and it requires some additional time to get your index up and running.
+**Apache Solr** is the search engine written in Java and based on Apache Lucene library. It acts as Enterprise Search Server. Good thing about Solr is that it can be used to index external data which doesn't need to be saved to the repository which makes stuff faster. It supports XML and JSON files and offers server, data crawler and great API - **SolrJ**.
+
+With every good thing, there is at least one bad. In this case it is regarding the additional effort needed to edit **configuration files** in order to properly index data and it requires some additional time to get your index up and running.
 
 There are three different ways of using Apache Solr with AEM.
 * Embedded Solr
 * Remote Solr
-* RESTFul Solr integration
+* **RESTFul Solr integration**
 
 Per [Adobe documentation](https://helpx.adobe.com/uk/experience-manager/6-4/sites/deploying/using/queries-and-indexing.html#TheSolrIndex) embedding Solr is good only for testing purposes.
 > Do not use an embedded Solr server in a production environment. It should be used only in a development environment.
 
-Both Embedding Solr and Remote Solr are happening on the repository level. Remote Server can be set inside the Web Console in Configuration Manager, and more about it can be [here](https://helpx.adobe.com/uk/experience-manager/6-4/sites/deploying/using/queries-and-indexing.html#TheSolrIndex). 
+Both Embedding Solr and Remote Solr are happening on the repository level. Remote Server can be set inside the Web Console in the Configuration Manager, and more about it can be found [here](https://helpx.adobe.com/uk/experience-manager/6-4/sites/deploying/using/queries-and-indexing.html#TheSolrIndex). 
 
 **The only recommended way of integrating Solr to AEM by Adobe is to implement custom Solr integration using its REST Client.**
 
 ## RESTful Apache Solr
 First step to start working with Solr is to edit its configuration files. There are few of them:
-* solr.xml - general Solr configuration like host, hostPort, timeouts etc.
-* zoo.cfg - needed for SolrCloud mode
-* protwords.xml - if there are some words to be indexed that have the same root, but we don't want stemming to equalise them, this is the place to put them
-* stopwords.xml - words that are going to be removed from indexing because they are irrelevant like "is", "the", "a" etc...
-* synonyms.xml - it's self-explanatory
-* solrconfig.cml - Solr server configurations. It is important to set right Lucene version.
-* managed-schema.xml - this is the file that should be changed to our data needs. Here we define all the types of data that the index can receive and set how that data should be handled.
+* **solr.xml** - general Solr configuration like host, hostPort, timeouts etc.
+* **zoo.cfg** - needed for SolrCloud mode
+* **protwords.xml** - if there are some words to be indexed that have the same root, but we don't want stemming to equalise them, this is the place to put them
+* **stopwords.xml** - words that are going to be removed from indexing because they are irrelevant like "is", "the", "a" etc...
+* **synonyms.xml** - it's self-explanatory
+* **solrconfig.xml** - Solr server configurations. It is important to set right Lucene version.
+* **managed-schema.xml** - this is the file that should be changed to our data needs. Here we define all the types of data that the index can receive and set how that data should be handled.
 
-##Implementation
+## Implementation
 
 ### Configuration files
-First, we are going to show the most important snippets we've changed to be able to work with the data from AEM.
+First, we are going to show the most important snippets we've changed to be able to work with the data from AEM. All work from this chapter is done inside of manager-schema.xml file. Other files didn't need any specific change for purpose of establishing a regular search application for AEM data. It does not mean that this is true for all business cases. It is often required to define at least some synonyms.
+
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -81,14 +83,19 @@ First, we are going to show the most important snippets we've changed to be able
 
 ```
 
-In the snippet above, it is shown how fields are defined for pages and assets. These are the fields we expect to have in our index, and we are going to send them to the SolrJ API in the format given in this xml file. All of written fields has their type, but Solr still does not know what that type is. It does not automatically recognise what "string" means. The same is with "text_general", "pint" and other field types. Since it is not recognised, it should be defined explicitly.
+**In the snippet above, it is shown how fields are defined for pages and assets.** These are the fields we expect to have in our index, and we are going to send them to the SolrJ API in the format given in this xml file.
+
+**All of written fields have their own type defined, but Solr can not know what that type is. It does not automatically recognise what "string" means. The same is with "text_general", "pint" and other field types. Since it is not recognised, it should be defined explicitly.**
+
 
 ```xml
 <!-- catchall field, containing all other searchable text fields (implemented via copyField further on in this schema -->
 <field name="text" type="text_general" indexed="true" stored="false" multiValued="true"/>
 ```
 
-It is also important to have one field defined to catch all fields which is not recognised by existing schema and to treat it as a _text_general_ field. This is done by the line above.
+
+It is also important to have one field defined to **catch all** (backup) fields which are not recognised by existing schema and to treat them as a _text_general_ field. This is done by the line above.
+
 
 ```xml
 <!-- Dynamic field definitions allow using convention over configuration
@@ -132,7 +139,7 @@ It is also important to have one field defined to catch all fields which is not 
 
 ```
 
-Dynamic fields are important in situations where some fields can be recognised by its name. Example from the last line of snippet above: all fields beginning with "attr_" are always be saved and indexed as _fulltext_ (_text_general_) fields.
+Dynamic fields are important in situations where some fields can be recognised by their name. Example from the last line of snippet above: all fields beginning with "attr_" are always be saved and indexed as _fulltext_ (_text_general_) fields.
 
 ```xml
 <!-- Field to use to determine and enforce document uniqueness. Unless this field is marked with required="false", it will be a required field -->
@@ -168,7 +175,8 @@ It is also necessary to define unique identification field as shown above.
     <copyField source="cqTags_asset" dest="text"/> 
 ```
 
-Sometimes there are situations where many fields are required to be saved as one field, or some specific field should be saved in many different ways, copyFields are used. 
+Sometimes, when there are situations where many fields are required to be saved as one field, or some specific field should be saved in many different ways, **copyFields** are used. 
+
 Example above: _creationDate_ - we want user to be able to search dates by typing full date in search field, but also is he writes only part of that date, he will expect the same results. For us this means that creationDate should be saved as date, but also as text_general (for _fulltext_ search). This is why we copy this field into text.
 
 ```xml
@@ -200,7 +208,9 @@ Example above: _creationDate_ - we want user to be able to search dates by typin
     <fieldType name="ignored" stored="false" indexed="false" multiValued="true" class="solr.StrField" />
 ```
 
-In the block above it is defined what some field type means. I.e. strings is marked as a field which can consist many values.
+
+In the block above are field type definitions. I.e. strings is marked as a field which can consist many values.
+
 
 ```*.xml
 <!-- A general text field that has reasonable, generic
@@ -228,13 +238,20 @@ In the block above it is defined what some field type means. I.e. strings is mar
     </fieldType>
 ```
 
-For type text_general in the code above it is defined which analyzers and filters are going to be used on its indexing. Similar is done for all fields mentioned in this document. It is also possible to define languages this way where different analyzers are used. I.e. stemming does not work the same for every other language as it works for english.
+**For type text_general in the code above it is defined which analyzers and filters are going to be used on its indexing. Similar is done for all fields mentioned in this document.**
 
-Now we have our configuration set properly to work with Apache Solr. All Solr configuration files can be found [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/tree/master/core/src/resources/solrConfig).
+It is also possible to define languages this way where different analyzers are used. I.e. stemming does not work the same for every other language as it works for english.
+
+Now we have our configuration set properly to work with Apache Solr. **All Solr configuration files can be found** [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/tree/master/core/src/resources/solrConfig).
+
+<p align="center">
+  <img width="350" height="350" src="https://media.giphy.com/media/1bHdnX1QMeQTe/giphy.gif">
+</p>
+<p align="center">Apache Solr Configuration Hell</a></p>
 
 ### Indexing
 
-To be able to work with Solr, these dependencies have to be added:
+To be able to work with Solr, these dependencies have to be added (versions can differ):
 
 ```*.xml
             <!-- Solr Dependencies -->
@@ -260,7 +277,9 @@ To be able to work with Solr, these dependencies have to be added:
             </dependency>
 ```
 
-Since these dependencies are not all bundles, but jars, and they have some transitive dependencies requires, they should be added to the _maven-bundle-plugin_ inside the core module as well.
+**Since these dependencies are not all bundles, but jars, and they have some transitive dependencies required, they should be added to the _maven-bundle-plugin_ inside the core module as well. 
+
+This is important because AEM functions above the OSGi technology which require special manifest file to be added inside of jar to be considered as a bundle. Then bundles communicate with each other based on Whiteboard pattern. Bundle can be created manually out of the .jar file, but _maven-bundle-plugin_ does that automatically for us.**
 
 ```*.xml
 <plugin>
@@ -289,11 +308,11 @@ Since these dependencies are not all bundles, but jars, and they have some trans
             </plugin>
 ```
 
-Note: wits this line we have added all dependencies, and with them Solr dependencies as well to this plugin.
+Note: with this line we have added all dependencies, and with them Solr dependencies should be added as well to this plugin (because of already mentioned reasons).
 `<Embed-Dependency>*;scope=compile|runtime</Embed-Dependency>`
 
 
-The following way allows us to see concrete results to the user:
+The following is a frontend code which allows user to index and search for data with Solr:
 
 
 ```*.html
@@ -334,7 +353,9 @@ The following way allows us to see concrete results to the user:
 </script>
 ```
 
-Now user will be able to do indexing and searching with Solr on one screen.
+
+**Now user will be able to do the indexing and searching with Solr on one screen.**
+
 
 <p align="center">
   <img width="800" height="300" src="https://user-images.githubusercontent.com/21061194/70437795-b4d7b300-1a8c-11ea-8a13-982198da2c9d.png">
@@ -435,14 +456,16 @@ public class SolrServerConfigurationImpl implements SolrServerConfiguration
 }
 ```
 
-This way content authors can edit Solr server details inside the `system/console/configMgr`:
+**This way content authors can edit Solr server details inside the `system/console/configMgr`:**
 
 <p align="center">
   <img width="1200" height="200" src="https://user-images.githubusercontent.com/21061194/70439164-a9d25200-1a8f-11ea-886d-e84d4876f3ac.png">
 </p>
 <p align="center">Apache Solr Server Details</a></p>
 
+
 Request for indexing or deleting indexed data is done by [SolrIndexingServlet](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/main/java/we/retail/core/servlets/SolrIndexingServlet.java). Code explanation follows:
+
 
 ```*.java
 /**
@@ -470,9 +493,9 @@ Request for indexing or deleting indexed data is done by [SolrIndexingServlet](h
     }
 ```
 
-Not much to explain here. Request parameters are evaluated and depending on user’s choice, method for indexing data or deleting index are called.
+**Request parameters are evaluated and depending on the user’s choice, method for indexing data or deleting index are called.**
 
-If deleting existing data is required, it is easily done with the following:
+If **deleting existing data** is required, it is easily done with the following:
 
 ```*.java
 /**
@@ -495,7 +518,7 @@ If deleting existing data is required, it is easily done with the following:
     }
 ```
 
-However, if indexing is requested, it requires more coding. 
+However, if indexing is requested, it requires more coding.
 
 ```*.java
 /**
@@ -523,9 +546,9 @@ However, if indexing is requested, it requires more coding.
     }
 ```
 
-With the data set in configuration manager, _HttpSolrClient_ is created. Then two methods are called. First one is _crawlContent_ which crawls through content to return it in shape defined by the _AbstractSlrItemModel_.
+With the data set in the configuration manager, **_HttpSolrClient_** is created. Then two methods are called. First one is called _crawlContent_ because it crawls through the content to return it in shape defined by the **_AbstractSlrItemModel_**.
 
-After that all returned data is indexed using the _indexPageToSolr_ method. After that response of successful or unsuccessful indexing is returned to user.
+After that all of returned data is indexed using the _indexPageToSolr_ method. **At the end, response of successful or unsuccessful indexing is returned to user.**
 
 ```*.java
 /**
@@ -549,7 +572,9 @@ After that all returned data is indexed using the _indexPageToSolr_ method. Afte
     }
 ```
 
-This method queries all data from our repository to create an ItemsMetadataArray.
+
+**This method queries all data from our repository to create an ItemsMetadataArray which will then be used for indexing.**
+
 
 ```*.java
 /**
@@ -595,9 +620,9 @@ This method queries all data from our repository to create an ItemsMetadataArray
     }
 ```
 
-Here every result hit is first converted to the correct data that Solr expects (defined earlier in its configuration) and adds that data to the array regardless if that's assets data or pages data. This is possible because our array has type of **AbstractSolrItemModel** which is abstract class representing all items in CRXDE. Two classes are inheriting this class and those are **SolrPageModel** and **SolrAssetModel**.
+**Every result hit is first converted to the correct data that Solr expects (defined earlier in its configuration) and adds that data to the array regardless if that's assets data or pages data.** This is possible because our array has type of **AbstractSolrItemModel** which is abstract class representing all items in CRXDE. Two classes are inheriting this class and those are **SolrPageModel** and **SolrAssetModel**.
 
-After this, all data is ready to be indexed. This method is used for indexing:
+**After this, all data is ready to be indexed. This method is used for indexing:**
 
 ```*.java
 /**
@@ -664,11 +689,13 @@ After this, all data is ready to be indexed. This method is used for indexing:
     }
 ```
 
-The same is done for assets as well. It works in the simple way. Just create the SolrInputDocument (document) variable and add fields together with its type inside of it.
 
-Every document is then added to the server. With this indexing is done, and indexed data can be seen on intuitive and free Solr Administrator Interface - http://hostname:8983/solr/.
+The same is done for assets as well. It works in the simple way. **Just create the SolrInputDocument (document) variable and add fields together with its type inside of it.**
+
+**Every document is then added to the server. With this indexing is done, and indexed data can be seen on intuitive and free Solr Administrator Interface - http://hostname:8983/solr/.**
 
 One of our documents in the index look like this:
+
 
 ```
 {
@@ -686,6 +713,14 @@ One of our documents in the index look like this:
 ```
 
 ### Search
+
+We are now ready to search indexed data.
+
+
+<p align="center">
+  <img width="350" height="350" src="https://media.giphy.com/media/26n6WywJyh39n1pBu/giphy.gif">
+</p>
+<p align="center">Apache Solr Search</a></p>
 
 Same as with Jackrabbit Oak Lucene, search request is handled by the SearchServlet class.
 
@@ -720,9 +755,11 @@ Same as with Jackrabbit Oak Lucene, search request is handled by the SearchServl
     }
 ```
 
-After taking request parameters such as search term (fulltext), _SolrQuery_ is instantiated. After that predicated are added to the _SolrQuery_ variable. When query is ready, _HttpSolrClient_ method is instantiated using already explained configuration and query response is forwarded to the _addResultDocsToResultItemList_ method.
+After taking the request parameters such as search term (fulltext), _SolrQuery_ is instantiated. After that predicated are added to the _SolrQuery_ variable. When query is ready, _HttpSolrClient_ method is instantiated using already explained configuration and query response is forwarded to the _addResultDocsToResultItemList_ method.
 
-Depending on users choice, query predicates are set to query _Solr_ index for assets, pages, all content or content by tags.
+**Depending on users choice, query predicates are set to query _Solr_ index for assets, pages, all content or content by tags.**
+
+
 ```*.java
 /**
      * This method takes searchContentType to add different query parameters
@@ -754,7 +791,9 @@ Depending on users choice, query predicates are set to query _Solr_ index for as
     }
 ```
 
-After that every result we got from this query is converted to the format expected in users results.
+
+**After that every result we got from this query is converted to the format expected in users results.**
+
 
 ```*.java
 **
@@ -787,7 +826,7 @@ After that every result we got from this query is converted to the format expect
     }
 ```
 
-This way user get desired results:
+**This way user gets the desired results:**
 
 <p align="center">
   <img width="800" height="400" src="https://user-images.githubusercontent.com/21061194/70442220-2f590080-1a96-11ea-9cd6-a301d78dcdac.png">
