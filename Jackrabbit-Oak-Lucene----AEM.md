@@ -320,8 +320,8 @@ This is the third part of the multi-part tutorial on this subject. Other parts a
 
 * [Apache Lucene vs. Apache Solr vs. Elasticsearch](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki)
 * [Apache Lucene](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene)
-* [Apache Solr](https://www.linkedin.com/in/tadijamalic/)
-* [Elasticsearch](https://www.linkedin.com/in/tadijamalic/)
+* [Apache Solr](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Solr)
+* [Elasticsearch](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Elasticsearch)
 * [Research Results](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Research-Results)
 
 Also, more practical details of this research are in the **_search-engines-comparison-on-we-retail_** project which is made from a pure curiosity of how systems are today able to handle so much data and recognize valuable information so fast and with such reliability. This is part of my Master's Thesis on Faculty of Organization and Informatics - Varaždin, Croatia.
