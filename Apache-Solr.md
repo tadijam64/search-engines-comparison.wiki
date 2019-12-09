@@ -18,11 +18,510 @@ There are three different ways of using Apache Solr with AEM.
 Per [Adobe documentation](https://helpx.adobe.com/uk/experience-manager/6-4/sites/deploying/using/queries-and-indexing.html#TheSolrIndex) embedding Solr is good only for testing purposes.
 > Do not use an embedded Solr server in a production environment. It should be used only in a development environment.
 
-Both Embedding Solr and Remote Solr are happening on the repository level. Remote Server can be set inside the Web Console in Configuration Manager, and more about it can be [here](https://helpx.adobe.com/uk/experience-manager/6-4/sites/deploying/using/queries-and-indexing.html#TheSolrIndex). **The only recommended way of integrating Solr to AEM by Adobe is to implement custom Solr integration using its REST Client.**
+Both Embedding Solr and Remote Solr are happening on the repository level. Remote Server can be set inside the Web Console in Configuration Manager, and more about it can be [here](https://helpx.adobe.com/uk/experience-manager/6-4/sites/deploying/using/queries-and-indexing.html#TheSolrIndex). 
+
+**The only recommended way of integrating Solr to AEM by Adobe is to implement custom Solr integration using its REST Client.**
 
 ## RESTful Apache Solr
+First step to start working with Solr is to edit its configuration files. There are few of them:
+* solr.xml - general Solr configuration like host, hostPort, timeouts etc..
+* zoo.cfg - needed for SolrCloud mode
+* protwords.xml - if there are some words to be indexed that have the same root, but we don't want stemming to equalise them, this is the place to put them
+* stopwords.xml - words that are going to be removed from indexing because they are irrelevant like "is", "the", "a" etc...
+* synonyms.xml - it's self explanatory
+* solrconfig.cml - Solr server configurations. It is important to set right Lucene version.
+* managed-schema.xml - this is the file that should be changed to our data needs. Here we define all the types of data that the index can receive and set how that data should be handled.
+
+##Implementation
+
+### Configuration files
+First we are going to show the most important snippets we've changed to be able to work with the data from AEM.
+
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<schema name="aem-config" version="1.6">
+
+    <field name="id" type="string" indexed="true" stored="true" required="true" multiValued="false" />
+    <field name="type" type="string" indexed="true" stored="true" required="true" multiValued="false" />
+    <!-- docValues are enabled by default for long type so we don't need to index the version field  -->
+    <field name="_version_" type="plong" indexed="false" stored="false"/>
+
+    <!-- If you don't use child/nested documents, then you should remove the next two fields:  -->
+    <!-- for nested documents (minimal; points to root document) -->
+    <field name="_root_" type="string" indexed="true" stored="false" docValues="false" />
+    <!-- for nested documents (relationship tracking) -->
+    <field name="_nest_path_" type="_nest_path_" /><fieldType name="_nest_path_" class="solr.NestPathField" />
+
+    <!-- PAGES -->
+  <field name="jcr_title" type="string" indexed="true" stored="true" />
+  <field name="jcr_created" type="pdate" indexed="true" stored="true" />
+  <field name="jcr_description" type="string" indexed="true" stored="true" />
+  <field name="cq_lastModified" type="pdate" indexed="true" stored="true" />
+  <field name="jcr_name" type="string" indexed="true" stored="true" />
+  <field name="jcr_primaryType" type="string" indexed="true" stored="true" />
+  <field name="sling_resourceType" type="string" indexed="true" stored="true" />
+  <field name="cqTags" type="strings" indexed="true" stored="true" />
+  <field name="searchDescription" type="text_general" indexed="true" stored="true" omitNorms="true"/>
+  <field name="pageImportanceRank" type="pint" indexed="true" stored="true" />
+  <field name="manualCreationDate" type="pdate" indexed="true" stored="true" />
 
 
+  <!-- ASSETS -->
+  <field name="damAssetId" type="string" indexed="true" stored="true" />
+  <field name="jcr_mimeType" type="string" indexed="true" stored="true" />
+  <field name="dam:MIMEtype" type="string" indexed="true" stored="true" />
+  <field name="cqName" type="string" indexed="true" stored="true" />
+  <field name="cqParentPath" type="text_general" indexed="true" stored="true" />
+  <field name="damRelativePath" type="text_general" indexed="true" stored="true" />
+  <field name="description" type="text_general" indexed="true" stored="true" omitNorms="true"/>
+  <field name="sellingPriotiry" type="pint" indexed="true" stored="true" />
+  <field name="creationDate" type="pdate" indexed="true" stored="true" />
+  <field name="cqTags_asset" type="strings" indexed="true" stored="true" />
+
+```
+
+In the snippet above, it is shown how fields are defined for pages and assets. These are the fields we expect to have in our index and we are going to send them to the SolrJ API in the format given in this xml file. All of written fields has their type, but Solr still does not know what that type is. It does not automatically recognise what "string" means. The same is with "text_general", "pint" and other field types. Since it is not recognised, it should be defined explicitly.
+
+```xml
+<!-- catchall field, containing all other searchable text fields (implemented via copyField further on in this schema -->
+<field name="text" type="text_general" indexed="true" stored="false" multiValued="true"/>
+```
+
+It is also important to have one field defined to catch all fields which is not recognised by existing schema and to threat it as a _text_general_ field. This is done by the line above.
+
+```xml
+<!-- Dynamic field definitions allow using convention over configuration
+       for fields via the specification of patterns to match field names.
+       EXAMPLE:  name="*_i" will match any field ending in _i (like myid_i, z_i)
+       RESTRICTION: the glob-like pattern in the name attribute must have a "*" only at the start or the end.  -->
+   
+    <dynamicField name="*_i"  type="pint"    indexed="true"  stored="true"/>
+    <dynamicField name="*_is" type="pints"    indexed="true"  stored="true"/>
+    <dynamicField name="*_s"  type="string"  indexed="true"  stored="true" />
+    <dynamicField name="*_ss" type="strings"  indexed="true"  stored="true"/>
+    <dynamicField name="*_l"  type="plong"   indexed="true"  stored="true"/>
+    <dynamicField name="*_ls" type="plongs"   indexed="true"  stored="true"/>
+    <dynamicField name="*_t" type="text_general" indexed="true" stored="true" multiValued="false"/>
+    <dynamicField name="*_txt" type="text_general" indexed="true" stored="true"/>
+    <dynamicField name="*_b"  type="boolean" indexed="true" stored="true"/>
+    <dynamicField name="*_bs" type="booleans" indexed="true" stored="true"/>
+    <dynamicField name="*_f"  type="pfloat"  indexed="true"  stored="true"/>
+    <dynamicField name="*_fs" type="pfloats"  indexed="true"  stored="true"/>
+    <dynamicField name="*_d"  type="pdouble" indexed="true"  stored="true"/>
+    <dynamicField name="*_ds" type="pdoubles" indexed="true"  stored="true"/>
+    <!--<dynamicField name="*" type="text_general" indexed="true" stored="true" /> -->
+    <dynamicField name="random_*" type="random"/>
+    <dynamicField name="ignored_*" type="ignored"/>
+
+
+    <!-- Type used for data-driven schema, to add a string copy for each text field -->
+    <dynamicField name="*_str" type="strings" stored="false" docValues="true" indexed="false" useDocValuesAsStored="false"/>
+
+    <dynamicField name="*_dt"  type="pdate"    indexed="true"  stored="true"/>
+    <dynamicField name="*_dts" type="pdate"    indexed="true"  stored="true" multiValued="true"/>
+    <dynamicField name="*_p"  type="location" indexed="true" stored="true"/>
+    <dynamicField name="*_srpt"  type="location_rpt" indexed="true" stored="true"/>
+
+    <!-- payloaded dynamic fields -->
+    <dynamicField name="*_dpf" type="delimited_payloads_float" indexed="true"  stored="true"/>
+    <dynamicField name="*_dpi" type="delimited_payloads_int" indexed="true"  stored="true"/>
+    <dynamicField name="*_dps" type="delimited_payloads_string" indexed="true"  stored="true"/>
+
+    <dynamicField name="attr_*" type="text_general" indexed="true" stored="true" multiValued="true"/>
+
+```
+
+Dynamic fields are important in situations where some fields can be recognised by its name. Example from the last line of snippet above: all fields beginning with "attr_" are always be saved and indexed as _fulltext_ (_text_general_) fields.
+
+```xml
+<!-- Field to use to determine and enforce document uniqueness. Unless this field is marked with required="false", it will be a required field -->
+<uniqueKey>id</uniqueKey>
+```
+
+It is also necessary to define unique identification field as shown above.
+
+```xml
+ <!-- copyField commands copy one field to another at the time a document
+       is added to the index.  It's used either to index the same field differently,
+       or to add multiple fields to the same field for easier/faster searching. -->
+       <!-- copyField commands copy one field to another at the time a document
+        is added to the index.  It's used either to index the same field differently,
+        or to add multiple fields to the same field for easier/faster searching.  -->
+
+    <copyField source="jcr_title" dest="text"/>
+    <copyField source="jcr_description" dest="text"/>
+    <copyField source="jcr_name" dest="text"/>
+    <copyField source="jcr_primaryType" dest="text"/>
+    <copyField source="sling_resourceType" dest="text"/>
+    <copyField source="cqTags" dest="text"/>
+    <copyField source="searchDescription" dest="text"/>
+    <copyField source="pageImportanceRank" dest="text"/>
+    <copyField source="manualCreationDate" dest="text"/>
+
+    <copyField source="cqName" dest="text"/>
+    <copyField source="cqParentPath" dest="text"/>
+    <copyField source="damRelativePath" dest="text"/>
+    <copyField source="description" dest="text"/>
+    <copyField source="sellingPriotiry" dest="text"/>
+    <copyField source="creationDate" dest="text"/>
+    <copyField source="cqTags_asset" dest="text"/> 
+```
+
+Sometimes there are situations where many fields are required to be saved as one field, or some specific field should be saved in many different ways, copyFields are used. 
+Example above: _creationDate_ - we want user to be able to search dates by typing full date in search field, but also is he writes only part of that date, he will expect the same results. For us this means that creationDate should be saved as date, but also as text_general (for _fulltext_ search). This is why we copy this field into text.
+
+```xml
+<!-- The StrField type is not analyzed, but indexed/stored verbatim. -->
+    <fieldType name="string" class="solr.StrField" sortMissingLast="true" docValues="true" />
+    <fieldType name="strings" class="solr.StrField" sortMissingLast="true" multiValued="true" docValues="true" />
+
+    <!-- boolean type: "true" or "false" -->
+    <fieldType name="boolean" class="solr.BoolField" sortMissingLast="true"/>
+    <fieldType name="booleans" class="solr.BoolField" sortMissingLast="true" multiValued="true"/>
+
+    <!--
+      Numeric field types that index values using KD-trees.
+      Point fields don't support FieldCache, so they must have docValues="true" if needed for sorting, faceting, functions, etc.
+    -->
+    <fieldType name="pint" class="solr.IntPointField" docValues="true"/>
+    <fieldType name="pfloat" class="solr.FloatPointField" docValues="true"/>
+    <fieldType name="plong" class="solr.LongPointField" docValues="true"/>
+    <fieldType name="pdouble" class="solr.DoublePointField" docValues="true"/>
+
+    <fieldType name="pints" class="solr.IntPointField" docValues="true" multiValued="true"/>
+    <fieldType name="pfloats" class="solr.FloatPointField" docValues="true" multiValued="true"/>
+    <fieldType name="plongs" class="solr.LongPointField" docValues="true" multiValued="true"/>
+    <fieldType name="pdoubles" class="solr.DoublePointField" docValues="true" multiValued="true"/>
+    <fieldType name="random" class="solr.RandomSortField" indexed="true"/>
+
+    <!-- since fields of this type are by default not stored or indexed,
+       any data added to them will be ignored outright.  -->
+    <fieldType name="ignored" stored="false" indexed="false" multiValued="true" class="solr.StrField" />
+```
+
+In the block above it is defined what some field type means. I.e. strings is marked as a field which can consist many values.
+
+```*.xml
+<!-- A general text field that has reasonable, generic
+         cross-language defaults: it tokenizes with StandardTokenizer,
+	       removes stop words from case-insensitive "stopwords.txt"
+	       (empty by default), and down cases.  At query time only, it
+	       also applies synonyms.
+	  -->
+    <fieldType name="text_general" class="solr.TextField" positionIncrementGap="100" multiValued="true">
+      <analyzer type="index">
+        <tokenizer class="solr.StandardTokenizerFactory"/>
+        <filter class="solr.StopFilterFactory" ignoreCase="true" words="stopwords.txt" />
+        <!-- in this example, we will only use synonyms at query time
+        <filter class="solr.SynonymGraphFilterFactory" synonyms="index_synonyms.txt" ignoreCase="true" expand="false"/>
+        <filter class="solr.FlattenGraphFilterFactory"/>
+        -->
+        <filter class="solr.LowerCaseFilterFactory"/>
+      </analyzer>
+      <analyzer type="query">
+        <tokenizer class="solr.StandardTokenizerFactory"/>
+        <filter class="solr.StopFilterFactory" ignoreCase="true" words="stopwords.txt" />
+        <filter class="solr.SynonymGraphFilterFactory" synonyms="synonyms.txt" ignoreCase="true" expand="true"/>
+        <filter class="solr.LowerCaseFilterFactory"/>
+      </analyzer>
+    </fieldType>
+```
+
+For type text_general in the code above it is defined which analyzers and filters are going to be used on its indexing. Similar is done for all fields mentioned in this document. It is also possible to define languages this way where different analyzers are used. I.e. stemming does not work the same for every other language as it works for english.
+
+Now we have our configuration set properly to work with Apache Solr. All Solr configuration files can be found [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/tree/master/core/src/resources/solrConfig).
+
+### Indexing
+
+To be able to work with Solr, these dependencies have to be added:
+
+```*.xml
+            <!-- Solr Dependencies -->
+            <dependency>
+                <groupId>org.apache.servicemix.bundles</groupId>
+                <artifactId>org.apache.servicemix.bundles.solr-solrj</artifactId>
+                <version>5.4.1_1</version>
+            </dependency>
+            <dependency>
+                <groupId>log4j</groupId>
+                <artifactId>log4j</artifactId>
+                <version>1.2.17</version>
+            </dependency>
+            <dependency>
+                <groupId>org.noggit</groupId>
+                <artifactId>noggit</artifactId>
+                <version>0.5</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.zookeeper</groupId>
+                <artifactId>zookeeper</artifactId>
+                <version>3.5.6</version>
+            </dependency>
+```
+
+Since these dependencies are not all bundles, but jars, and they have some transitive dependencies requires, they should be added to the _maven-bundle-plugin_ insode of core module as well.
+
+```*.xml
+<plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-scr-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <Embed-Dependency>*;scope=compile|runtime</Embed-Dependency>
+                        <Embed-Transitive>true</Embed-Transitive>
+                        <Embed-Directory>OSGI-INF/lib</Embed-Directory>
+                        <Export-Package>we.retail.core.model*</Export-Package>
+                        <Import-Package>*;resolution:=optional</Import-Package>
+                        <Private-Package>
+                            we.retail.core*
+                        </Private-Package>
+                        <Sling-Model-Packages>
+                            we.retail.core.model
+                        </Sling-Model-Packages>
+                    </instructions>
+                </configuration>
+            </plugin>
+```
+
+Note: wits this line we have added all dependencies, and with them solr dependencies as well to this plugin.
+`<Embed-Dependency>*;scope=compile|runtime</Embed-Dependency>`
+
+
+The following way allows us to see concrete results to the user:
+
+
+```*.html
+<form id="solrForm" action="${currentPage.path @ addSelectors=['indexSolrPages'], extension='json', suffix = search.relativePath}" autocomplete="off" method="get" style="display: none;">
+        <h3>Solr collection management</h3>
+        <button name="indexType" type="submit" value="indexpages" style="background-color:#D43732; border-radius: 8px; display:inline-block;  margin-right:10px">
+            Index data
+        </button>
+        <button name="indexType" type="submit" value="deleteindexdata" style="background-color:#D43732; border-radius: 8px; display:inline-block;">
+            Delete index
+        </button>
+    </form>
+    <form id="elasticsearchForm" action="${currentPage.path @ addSelectors=['indexElasticsearchPages'], extension='json', suffix = search.relativePath}" autocomplete="off" method="get" style="display: none;">
+        <h3>Elasticsearch index management</h3>
+        <button name="indexType" type="submit" value="indexpages" style="background-color:#D43732; border-radius: 8px; display:inline-block;  margin-right:10px">
+            Index data
+        </button>
+        <button name="indexType" type="submit" value="deleteindexdata" style="background-color:#D43732; border-radius: 8px; display:inline-block;">
+            Delete index
+        </button>
+    </form>
+    <br>
+</section>
+
+<script>
+    function yesnoCheck(that) {
+        if (that.value == "solr") {
+            document.getElementById("solrForm").style.display = "block";
+            document.getElementById("elasticsearchForm").style.display = "none";
+        } else if (that.value == "elasticsearch") {
+            document.getElementById("solrForm").style.display = "none";
+            document.getElementById("elasticsearchForm").style.display = "block";
+        } else {
+            document.getElementById("solrForm").style.display = "none";
+            document.getElementById("elasticsearchForm").style.display = "none";
+        }
+    }
+</script>
+```
+
+Now user will be able to do indexing and searching with Solr on one screen.
+
+<p align="center">
+  <img width="800" height="300" src="https://user-images.githubusercontent.com/21061194/70437795-b4d7b300-1a8c-11ea-8a13-982198da2c9d.png">
+</p>
+<p align="center">Apache Solr Search</a></p>
+
+To index data, first we have to add configuration where content authors will be able to enter Solr server details. It is done in the following way:
+
+[SolrConfigurationService](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/main/java/we/retail/core/services/SolrConfigurationService.java)
+
+```*.java
+@ObjectClassDefinition(name = "AEM Solr Search - Solr Configuration Service", description = "Service Configuration")
+public @interface SolrConfigurationService
+{
+    @AttributeDefinition(name = "Protocol", description = "Configuration value") //
+      String protocolValue() default "http";
+
+    @AttributeDefinition(name = "Solr Server Name", description = "Server name or IP address") //
+      String serverName() default "localhost";
+
+    @AttributeDefinition(name = "Solr Server Port", description = "Server Port") //
+      String serverPort() default "8983";
+
+    /**
+     * This is a collection (index) name in Solr terminology
+     */
+    @AttributeDefinition(name = "Solr Core Name", description = "Core name in Solr server") //
+      String serverCollection() default "gettingstarted";
+}
+```
+
+These are the details content authors need to enter for us to be able to communicate with _Solr API_.
+
+[SolrServerConfiguration](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/main/java/we/retail/core/config/SolrServerConfiguration.java)
+
+```*.java
+public interface SolrServerConfiguration
+{
+    String getSolrProtocol();
+
+    String getSolrServerName();
+
+    String getSolrServerPort();
+
+    String getSolrCoreName();
+}
+```
+
+[SolrServerConfigurationImpl](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/main/java/we/retail/core/config/impl/SolrServerConfigurationImpl.java)
+
+```*.java
+/**
+ * Configuration impl class.
+ * Values can be set using AEM Web Console - OSGi Configuration
+ */
+@Component(immediate = true, service = SolrServerConfiguration.class, configurationPolicy = ConfigurationPolicy.REQUIRE)
+@Designate(ocd = SolrConfigurationService.class)
+public class SolrServerConfigurationImpl implements SolrServerConfiguration
+{
+    private String solrProtocol;
+    private String solrServerName;
+    private String solrServerPort;
+    private String solrCoreName;
+
+    @Activate
+    @Modified
+    public void activate(SolrConfigurationService config)
+    {
+        this.solrProtocol = config.protocolValue();
+        this.solrServerName = config.serverName();
+        this.solrServerPort = config.serverPort();
+        this.solrCoreName = config.serverCollection();
+    }
+
+    @Override
+    public String getSolrProtocol()
+    {
+        return this.solrProtocol;
+    }
+
+    @Override
+    public String getSolrServerName()
+    {
+        return this.solrServerName;
+    }
+
+    @Override
+    public String getSolrServerPort()
+    {
+        return this.solrServerPort;
+    }
+
+    @Override
+    public String getSolrCoreName()
+    {
+        return this.solrCoreName;
+    }
+}
+```
+
+This way content authors can edit Solr server details inside the `system/console/configMgr`:
+
+<p align="center">
+  <img width="1200" height="300" src="https://user-images.githubusercontent.com/21061194/70439164-a9d25200-1a8f-11ea-886d-e84d4876f3ac.png">
+</p>
+<p align="center">Apache Solr Server Details</a></p>
+
+Request for indexing or deleting indexed data is done by [SolrIndexingServlet](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/main/java/we/retail/core/servlets/SolrIndexingServlet.java). Code explanation follows:
+
+```*.java
+/**
+     * This method calls other methods for indexing content or deleting indexed content from Solr server.
+     * This is based on user's choice provided in given request.
+     * This method writes response of successful or unsuccessful indexing/deleting.
+     * @param request
+     * @param response
+     */
+    @Override
+    protected void doPost(@Nonnull SlingHttpServletRequest request, @Nonnull SlingHttpServletResponse response)
+    {
+        response.setContentType(CT_TEXT_HTML);
+        String indexType = request.getParameter(PARAM_INDEX_TYPE);
+        String url = getSolrServerUrl(this.solrConfigurationService);
+
+        if (indexType.equalsIgnoreCase(PROP_INDEX_TYPE_INDEX))
+        {
+            indexData(request, response, url);
+        }
+        else if (indexType.equalsIgnoreCase(PROP_INDEX_TYPE_DELETE))
+        {
+            deleteData(url, response);
+        }
+    }
+```
+
+Not much to explain here. Request parameters are evaluated and depending on users choice, method for indexing data or deleting index are called.
+
+If deleting existing data is required, it is easily done with the following:
+
+```*.java
+/**
+     * This method takes URL of Solr client to write info response about index data deletion.
+     * @param url
+     * @param response
+     */
+    private void deleteData(String url, SlingHttpServletResponse response)
+    {
+        try (HttpSolrClient server = new HttpSolrClient(url))
+        {
+            server.deleteByQuery("*:*");
+            server.commit();
+            response.getWriter().write("<h3>Deleted all the indexes from solr server </h3>");
+        }
+        catch (SolrServerException | IOException e)
+        {
+            LOG.error("Exception due to ", e);
+        }
+    }
+```
+
+However, if indexing is requested, it requires more coding. 
+
+```*.java
+/**
+     * This method performs indexing.
+     * It is done by taking Solr server URL to create client, index data and return response
+     * @param request
+     * @param response
+     * @param url
+     */
+    private void indexData(SlingHttpServletRequest request, SlingHttpServletResponse response, String url)
+    {
+        Resource resource = request.getResource();
+        try (HttpSolrClient server = new HttpSolrClient(url); ResourceResolver resourceResolver = resource.getResourceResolver())
+        {
+            Session session = resourceResolver.adaptTo(Session.class);
+            List<AbstractSolrItemModel> indexPageData = this.solrSearchService.crawlContent(session);
+            boolean dataIndexed = this.solrSearchService.indexPagesToSolr(indexPageData, server);
+
+            writeResponse(dataIndexed, response);
+        }
+        catch (Exception e)
+        {
+            LOG.error("Exception due to ", e);
+        }
+    }
+```
 
 
 
