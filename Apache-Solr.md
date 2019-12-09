@@ -438,7 +438,7 @@ public class SolrServerConfigurationImpl implements SolrServerConfiguration
 This way content authors can edit Solr server details inside the `system/console/configMgr`:
 
 <p align="center">
-  <img width="1200" height="350" src="https://user-images.githubusercontent.com/21061194/70439164-a9d25200-1a8f-11ea-886d-e84d4876f3ac.png">
+  <img width="1200" height="200" src="https://user-images.githubusercontent.com/21061194/70439164-a9d25200-1a8f-11ea-886d-e84d4876f3ac.png">
 </p>
 <p align="center">Apache Solr Server Details</a></p>
 
