@@ -8,7 +8,7 @@ Since we are witnessing fast growth of data, scalability isn't a problem that on
 <p align="center">Source: <a href="https://www.123rf.com/photo_62742793_stock-vector-big-data-and-data-analysis-information-data-and-gadgets-icon-flowing-through-the-searching-operation.html">123RF</a></p>
 
 ## TL;DR
-**I'll shown you how to build fast and reliable search functionality using real data while comparing three most popular search engines - Apache Lucene, Apache Solr and Elasticsearch, all combined with world’s most popular CMS - Adobe Experience Manager.**
+**I'll show you how to build fast and reliable search functionality using real data while comparing three most popular search engines - Apache Lucene, Apache Solr and Elasticsearch, all combined with world’s most popular CMS - Adobe Experience Manager.**
 
 My research has shown that Apache Solr and Elasticsearch are almost equally capable of handling regular business use cases like it is We Retail application.
 Using Apache Lucene has its advantages in implementation freedom, but I personally consider it not worth the effort since it is after all just a library, and search engine should then be created from the scratch.
@@ -141,9 +141,9 @@ Manual reindexing or deleting index data is possible directly from the search co
 # Would you like to know more?
 This is the first part of the multi-part tutorial on this subject. This part keeps abstraction on high level, so no technical knowledge is needed. This is not the case for other parts of tutorial which follows:
 * [Apache Lucene](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene)
-* [Jackrabbit Oak Lucene](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Jackrabbit-Oak-Lucene---AEM)
-* [Apache Solr](https://www.linkedin.com/in/tadijamalic/)
-* [Elasticsearch](https://www.linkedin.com/in/tadijamalic/)
+* [Jackrabbit Oak Lucene](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Jackrabbit-Oak-Lucene----AEM)
+* [Apache Solr](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Solr)
+* [Elasticsearch](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Elasticsearch)
 * [Research Results](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Research-Results)
 
 Also, more practical details of this research are in the **_search-engines-comparison-on-we-retail_** project which is made from a pure curiosity of how systems are today able to handle so much data and recognize valuable information so fast and with such reliability. This is part of my Master's Thesis on Faculty of Organization and Informatics - Varaždin, Croatia.
