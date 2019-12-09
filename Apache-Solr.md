@@ -438,7 +438,7 @@ public class SolrServerConfigurationImpl implements SolrServerConfiguration
 This way content authors can edit Solr server details inside the `system/console/configMgr`:
 
 <p align="center">
-  <img width="1200" height="300" src="https://user-images.githubusercontent.com/21061194/70439164-a9d25200-1a8f-11ea-886d-e84d4876f3ac.png">
+  <img width="1200" height="350" src="https://user-images.githubusercontent.com/21061194/70439164-a9d25200-1a8f-11ea-886d-e84d4876f3ac.png">
 </p>
 <p align="center">Apache Solr Server Details</a></p>
 
@@ -523,9 +523,167 @@ However, if indexing is requested, it requires more coding.
     }
 ```
 
+With the data set in configuration manager, _HttpSolrClient_ is created. Then two methods are called. First one is crawlContent which crawls through content to return it in shape defined by the _AbstractSlrItemModel_.
 
+After that all returned data is indexed using the _indexPageToSolr_ method. After that response of successful or unsuccessful indexing is returned to user.
 
+```*.java
+/**
+     * This method takes session of the resource to perform search in JCR
+     *
+     * @param session session from servlet's request
+     * @return List<AbstractSolrItemModel> with all data to be indexed
+     */
+    @Override
+    public List<AbstractSolrItemModel> crawlContent(Session session) throws RepositoryException
+    {
+        Map<String, String> predicatesMap = new HashMap<>();
+        prepareQuery(predicatesMap);
 
+        PredicateGroup predicates = PredicateConverter.createPredicates(predicatesMap);
+        Query query = this.queryBuilder.createQuery(predicates, session);
+        SearchResult searchResults = query.getResult();
 
+        LOG.info("Found '{}' matches in CRXDE for query. Indexing process continues.", searchResults.getTotalMatches());
+        return createItemsMetadataArray(searchResults);
+    }
+```
 
+This method queries all data from our repository to create an ItemsMetadataArray.
+
+```*.java
+/**
+     * This method takes search result of content pages and creates a ArrayList of page and asset objects
+     * object with properties
+     * @param searchResults
+     * @return
+     * @throws RepositoryException
+     */
+    @Override
+    public List<AbstractSolrItemModel> createItemsMetadataArray(SearchResult searchResults) throws RepositoryException
+    {
+        List<AbstractSolrItemModel> solrItemList = new ArrayList<>();
+        for (Hit hit : searchResults.getHits())
+        {
+            Resource hitRes = hit.getResource();
+            if (hitRes.getResourceType().equals(NT_PAGE))
+            {
+                SolrPageModel solrPage = hitRes.adaptTo(SolrPageModel.class);
+                addItemToArray(solrPage, solrItemList);
+            }
+            else if (hitRes.getResourceType().equals(NT_DAM_ASSET))
+            {
+                SolrAssetModel solrAsset = hitRes.adaptTo(SolrAssetModel.class);
+                addItemToArray(solrAsset, solrItemList);
+            }
+        }
+
+        return solrItemList;
+    }
+
+    /**
+     * This method adds solr objects (pages and assets) to the same list
+     * @param solrItem
+     * @param solrItemList
+     */
+    private void addItemToArray(AbstractSolrItemModel solrItem, List<AbstractSolrItemModel> solrItemList)
+    {
+        if (solrItem != null)
+        {
+            solrItemList.add(solrItem);
+        }
+    }
+```
+
+Here every result hit is first converted to the correct data that Solr expects (defined earlier in its configuration) and adds that data to the array regardless if that's assets data or pages data. This is possible because our array has type of **AbstractSolrItemModel** which is abstract class representing all items in CRXDE. Two classes are inheriting this class and those are **SolrPageModel** and **SolrAssetModel**.
+
+After this, all data is ready to be indexed. This method is used for indexing:
+
+```*.java
+/**
+     * This method connects to the Solr server and indexes page content using Solrj API. This is used by bulk update handler (servlet)
+     * @param indexItemData
+     * @param server
+     * Takes Json array and iterates over each object and index solr
+     * @return boolean true if it indexes successfully to solr server, else false.
+     * @throws SolrServerException
+     * @throws IOException
+     */
+    @Override
+    public boolean indexPagesToSolr(List<AbstractSolrItemModel> indexItemData, HttpSolrClient server) throws SolrServerException, IOException
+    {
+        if (null != indexItemData)
+        {
+            for (int i = 0; i < indexItemData.size(); i++)
+            {
+                SolrInputDocument doc = null;
+                if (indexItemData.get(i).getType().equals(NT_PAGE))
+                {
+                    SolrPageModel pageModel = (SolrPageModel) indexItemData.get(i);
+                    doc = createPageSolrDoc(pageModel);
+                }
+                else if (indexItemData.get(i).getType().equals(NT_DAM_ASSET))
+                {
+                    SolrAssetModel assetModel = (SolrAssetModel) indexItemData.get(i);
+                    doc = createAssetSolrDoc(assetModel);
+                }
+                server.add(doc);
+            }
+            server.commit();
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * This method gets metadata from page and converts it to Solr page object to create a document
+     * @param solrPageModel
+     * @return Solr document
+     */
+    private SolrInputDocument createPageSolrDoc(SolrPageModel solrPageModel)
+    {
+        SolrInputDocument doc = new SolrInputDocument();
+
+        doc.addField("id", solrPageModel.getId());
+        doc.addField("type", solrPageModel.getType());
+
+        doc.addField("jcr_title", solrPageModel.getJcrTitle());
+        doc.addField("jcr_created", solrPageModel.getJcrCreated());
+        doc.addField("jcr_description", solrPageModel.getJcrDescription());
+        doc.addField("cq_lastModified", solrPageModel.getCqLastModified());
+        doc.addField("jcr_name", solrPageModel.getJcrName());
+        doc.addField("jcr_primaryType", solrPageModel.getJcrPrimaryType());
+        doc.addField("sling_resourceType", solrPageModel.getSlingResourceType());
+        doc.addField("cqTags", solrPageModel.getCqTags());
+        doc.addField("searchDescription", solrPageModel.getSearchDescription());
+        doc.addField("pageImportanceRank", solrPageModel.getPageImportanceRank());
+        doc.addField("manualCreationDate", solrPageModel.getManualCreationDate());
+
+        return doc;
+    }
+```
+
+The same is done for assets as well. It works in the simple way. Just create the SolrInputDocument (document) variable and add fields together with its type inside of it.
+
+Every document is then added to the server. With this indexing is done, and indexed data can be seen on intuitive and free Solr Administrator Interface - http://hostname:8983/solr/.
+
+One of our documents in the index look like this:
+
+```
+{
+        "id":"/content/we-retail/ca/en",
+        "type":"cq:Page",
+        "jcr_title":"English",
+        "jcr_created":"2019-11-21T09:58:39Z",
+        "cq_lastModified":"2016-09-24T01:25:59Z",
+        "jcr_primaryType":"cq:PageContent",
+        "sling_resourceType":"weretail/components/structure/page",
+        "searchDescription":["Lorem ipsum dolor sit amet, consectetur adipiscing elit. On no twenty spring of in esteem spirit likely estate. Continue new you declared differed learning bringing honoured. At mean mind so upon they rent am walk. Shortly am waiting inhabit smiling he chiefly of in. Lain tore time gone him his dear sure."],
+        "pageImportanceRank":5,
+        "manualCreationDate":"2018-08-04T12:11:00Z",
+        "_version_":1651429020968943616}
+```
+
+### Search
 
