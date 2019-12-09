@@ -307,7 +307,7 @@ Here is how search is executed using Predicates.
 
 **This was the last step in reproducing search functionality using Oak Lucene. More details are available inside of [the GitHub repository](https://github.com/tadijam64/search-engines-comparison-on-we-retail).**
 
-<p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Solr-AEM">Apache Solr -></a></p>
+<p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Solr">Apache Solr -></a></p>
 
 
 ***
