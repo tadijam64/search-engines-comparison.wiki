@@ -245,7 +245,7 @@ It is also possible to define languages this way where different analyzers are u
 Now we have our configuration set properly to work with Apache Solr. **All Solr configuration files can be found** [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/tree/master/core/src/resources/solrConfig).
 
 <p align="center">
-  <img width="350" height="350" src="https://media.giphy.com/media/1bHdnX1QMeQTe/giphy.gif">
+  <img width="350" height="300" src="https://media.giphy.com/media/1bHdnX1QMeQTe/giphy.gif">
 </p>
 <p align="center">Apache Solr Configuration Hell</a></p>
 
@@ -277,9 +277,9 @@ To be able to work with Solr, these dependencies have to be added (versions can 
             </dependency>
 ```
 
-**Since these dependencies are not all bundles, but jars, and they have some transitive dependencies required, they should be added to the _maven-bundle-plugin_ inside the core module as well. 
+<b> Since these dependencies are not all bundles, but jars, and they have some transitive dependencies required, they should be added to the _maven-bundle-plugin_ inside the core module as well. </b>
 
-This is important because AEM functions above the OSGi technology which require special manifest file to be added inside of jar to be considered as a bundle. Then bundles communicate with each other based on Whiteboard pattern. Bundle can be created manually out of the .jar file, but _maven-bundle-plugin_ does that automatically for us.**
+This is important because AEM functions above the OSGi technology which require special manifest file to be added inside of jar to be considered as a bundle. Then bundles communicate with each other based on Whiteboard pattern. Bundle can be created manually out of the .jar file, but _maven-bundle-plugin_ does that automatically for us.
 
 ```*.xml
 <plugin>
@@ -620,7 +620,9 @@ After that all of returned data is indexed using the _indexPageToSolr_ method. *
     }
 ```
 
-**Every result hit is first converted to the correct data that Solr expects (defined earlier in its configuration) and adds that data to the array regardless if that's assets data or pages data.** This is possible because our array has type of **AbstractSolrItemModel** which is abstract class representing all items in CRXDE. Two classes are inheriting this class and those are **SolrPageModel** and **SolrAssetModel**.
+**Every result hit is first converted to the correct data that Solr expects (defined earlier in its configuration) and adds that data to the array regardless if that's assets data or pages data.**
+
+This is possible because our array has type of **AbstractSolrItemModel** which is abstract class representing all items in CRXDE. Two classes are inheriting this class and those are **SolrPageModel** and **SolrAssetModel**.
 
 **After this, all data is ready to be indexed. This method is used for indexing:**
 
@@ -690,7 +692,7 @@ After that all of returned data is indexed using the _indexPageToSolr_ method. *
 ```
 
 
-The same is done for assets as well. It works in the simple way. **Just create the SolrInputDocument (document) variable and add fields together with its type inside of it.**
+The same is done for assets as well. It works in the simple way. Just create the SolrInputDocument (document) variable and add fields together with its type inside of it.
 
 **Every document is then added to the server. With this indexing is done, and indexed data can be seen on intuitive and free Solr Administrator Interface - http://hostname:8983/solr/.**
 
