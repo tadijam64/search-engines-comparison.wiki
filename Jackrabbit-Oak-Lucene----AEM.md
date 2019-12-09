@@ -215,7 +215,7 @@ Inside of Query Performance, go to "Explain Query" tab and execute the following
 * Include Node Count
 
 <p align="center">
-<img width="258" height="466" alt="Explain Query" src="https://user-images.githubusercontent.com/21061194/70393053-87382e80-19e6-11ea-95cc-5a524021a9f3.png">
+<img width="258" height="366" alt="Explain Query" src="https://user-images.githubusercontent.com/21061194/70393053-87382e80-19e6-11ea-95cc-5a524021a9f3.png">
 </p>
 <p align="center">Explain Query for searching pages</p>
 
