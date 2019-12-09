@@ -262,7 +262,7 @@ For Lucene search the "getLuceneResults method is called with parameters represe
 Here is how search is executed using Predicates.
 
 <p align="center">
-<img width="1000" height="670" alt="Search Servlet" src="https://user-images.githubusercontent.com/21061194/70394498-f2d5c800-19f5-11ea-8239-7bf440504858.png">
+<img width="1000" height="570" alt="Search Servlet" src="https://user-images.githubusercontent.com/21061194/70394498-f2d5c800-19f5-11ea-8239-7bf440504858.png">
 </p>
 <p align="center">Search Servlet - get Lucene search results</p>
 
