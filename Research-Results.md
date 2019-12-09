@@ -141,7 +141,7 @@ There is no OOTB user interface for Apache Solr and Elasticsearch.
 ### 10. Administration, Monitoring & Maintenance
 Apache Solr has free administration interface which is very detailed, intuitive and reliable, while Elasticsearch has the same, but it is free only for trail period of 14 days.
 
-<p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki">Apache Lucene -></a></p>
+<p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki">Apache Lucene vs. Apache Solr vs. Elasticsearch -></a></p>
 
 ***
 
