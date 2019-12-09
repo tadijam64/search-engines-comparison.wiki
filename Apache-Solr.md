@@ -687,3 +687,114 @@ One of our documents in the index look like this:
 
 ### Search
 
+Same as with Jackrabbit Oak Lucene, search request is handled by the SearchServlet class.
+
+```*.java
+/**
+     * This method takes request to return search results by querying index on remote Solr server
+     * @param request
+     * @return list of search results
+     */
+    private List<ListItem> getSolrResults(SlingHttpServletRequest request)
+    {
+        List<ListItem> results = new ArrayList<>();
+        String fulltext = request.getParameter(PREDICATE_FULLTEXT);
+        String searchContentType = request.getParameter(PROP_SEARCH_CONTENT_TYPE);
+
+        SolrQuery query = new SolrQuery();
+        addPredicatesToQuery(searchContentType, query, fulltext);
+
+        try (HttpSolrClient server = new HttpSolrClient(getSolrServerUrl(this.solrConfigurationService)))
+        {
+            QueryResponse response = server.query(query);
+            SolrDocumentList resultDocs = response.getResults();
+
+            addResultDocsToResultItemList(resultDocs, request, results);
+        }
+        catch (SolrServerException | IOException e)
+        {
+            LOGGER.error("Exception due to ", e);
+        }
+
+        return results;
+    }
+```
+
+After taking request parameters such as search term (fulltext), SolrQuery is instantiated. After that predicated are added to the SolrQuery variable. When query is ready, HttpSolrClient method is instantiated using already explained configuration and query response is forwarded to the addResultDocsToResultItemList method.
+
+Depending on users choice, query predicates are set to query Solr index for assets, pages, all content or content by tags.
+```*.java
+/**
+     * This method takes searchContentType to add different query parameters
+     * @param searchContentType
+     * @param query
+     * @param fulltext
+     */
+    public static void addPredicatesToQuery(String searchContentType, SolrQuery query, String fulltext)
+    {
+        if (searchContentType.equalsIgnoreCase(PROP_SEARCH_ASSETS))
+        {
+            query.setFilterQueries(PROP_SEARCH_TYPE + ":\"" + NT_DAM_ASSET + "\"");
+        }
+        else if (searchContentType.equalsIgnoreCase(PROP_SEARCH_PAGES))
+        {
+            query.setFilterQueries(PROP_SEARCH_TYPE + ":\"" + NT_PAGE + "\"");
+        }
+
+        if (searchContentType.equalsIgnoreCase(PROP_SEARCH_TAGS))
+        {
+            query.setQuery("(" + PROP_SEARCH_TAGS_ON_PAGES + ":*" + fulltext + ") OR (" + PROP_SEARCH_TAGS_ON_ASSETS + ":*" + fulltext + ")");
+        }
+        else
+        {
+            query.setQuery(PROP_SOLR_QUERY_FULLTEXT + fulltext);
+        }
+        query.setStart(0);
+        query.setRows(10);
+    }
+```
+
+After that every result we got from this query is converted to the format expected in users results.
+
+```*.java
+**
+     * This method takes lucene query results to create Solr documents ready for indexing
+     * @param resultDocs
+     * @param request
+     * @param results
+     */
+    public static void addResultDocsToResultItemList(SolrDocumentList resultDocs, SlingHttpServletRequest request, List<ListItem> results)
+    {
+        ResourceResolver resourceResolver = request.getResourceResolver();
+
+        for (SolrDocument solrDocument : resultDocs)
+        {
+            String path = solrDocument.getFieldValue("id").toString();
+            Resource res = resourceResolver.getResource(path);
+
+            if (res != null)
+            {
+                if (res.getResourceType().equals(NT_PAGE))
+                {
+                    addPageToResultsList(results, request, res);
+                }
+                else if (res.getResourceType().equals(NT_DAM_ASSET))
+                {
+                    addAssetToResultsList(results, request, res);
+                }
+            }
+        }
+    }
+```
+
+This way user get desired results:
+
+<p align="center">
+  <img width="800" height="500" src="https://user-images.githubusercontent.com/21061194/70442220-2f590080-1a96-11ea-9cd6-a301d78dcdac.png">
+</p>
+<p align="center">Apache Solr Searh Results</p>
+
+
+
+
+
