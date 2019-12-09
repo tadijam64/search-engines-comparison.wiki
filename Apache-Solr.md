@@ -15,7 +15,7 @@ There are three different ways of using Apache Solr with AEM.
 * Remote Solr
 * RESTFul Solr integration
 
-Per [Adobe documentation](hhttps://helpx.adobe.com/uk/experience-manager/6-4/sites/deploying/using/queries-and-indexing.html#TheSolrIndex) embedding Solr is good only for testing purposes.
+Per [Adobe documentation](https://helpx.adobe.com/uk/experience-manager/6-4/sites/deploying/using/queries-and-indexing.html#TheSolrIndex) embedding Solr is good only for testing purposes.
 > Do not use an embedded Solr server in a production environment. It should be used only in a development environment.
 
 Both Embedding Solr and Remote Solr are happening on the repository level. Remote Server can be set inside the Web Console in Configuration Manager, and more about it can be [here](https://helpx.adobe.com/uk/experience-manager/6-4/sites/deploying/using/queries-and-indexing.html#TheSolrIndex). **The only recommended way of integrating Solr to AEM by Adobe is to implement custom Solr integration using its REST Client.**
