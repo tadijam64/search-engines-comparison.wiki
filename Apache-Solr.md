@@ -24,18 +24,18 @@ Both Embedding Solr and Remote Solr are happening on the repository level. Remot
 
 ## RESTful Apache Solr
 First step to start working with Solr is to edit its configuration files. There are few of them:
-* solr.xml - general Solr configuration like host, hostPort, timeouts etc..
+* solr.xml - general Solr configuration like host, hostPort, timeouts etc.
 * zoo.cfg - needed for SolrCloud mode
 * protwords.xml - if there are some words to be indexed that have the same root, but we don't want stemming to equalise them, this is the place to put them
 * stopwords.xml - words that are going to be removed from indexing because they are irrelevant like "is", "the", "a" etc...
-* synonyms.xml - it's self explanatory
+* synonyms.xml - it's self-explanatory
 * solrconfig.cml - Solr server configurations. It is important to set right Lucene version.
 * managed-schema.xml - this is the file that should be changed to our data needs. Here we define all the types of data that the index can receive and set how that data should be handled.
 
 ##Implementation
 
 ### Configuration files
-First we are going to show the most important snippets we've changed to be able to work with the data from AEM.
+First, we are going to show the most important snippets we've changed to be able to work with the data from AEM.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -81,14 +81,14 @@ First we are going to show the most important snippets we've changed to be able 
 
 ```
 
-In the snippet above, it is shown how fields are defined for pages and assets. These are the fields we expect to have in our index and we are going to send them to the SolrJ API in the format given in this xml file. All of written fields has their type, but Solr still does not know what that type is. It does not automatically recognise what "string" means. The same is with "text_general", "pint" and other field types. Since it is not recognised, it should be defined explicitly.
+In the snippet above, it is shown how fields are defined for pages and assets. These are the fields we expect to have in our index, and we are going to send them to the SolrJ API in the format given in this xml file. All of written fields has their type, but Solr still does not know what that type is. It does not automatically recognise what "string" means. The same is with "text_general", "pint" and other field types. Since it is not recognised, it should be defined explicitly.
 
 ```xml
 <!-- catchall field, containing all other searchable text fields (implemented via copyField further on in this schema -->
 <field name="text" type="text_general" indexed="true" stored="false" multiValued="true"/>
 ```
 
-It is also important to have one field defined to catch all fields which is not recognised by existing schema and to threat it as a _text_general_ field. This is done by the line above.
+It is also important to have one field defined to catch all fields which is not recognised by existing schema and to treat it as a _text_general_ field. This is done by the line above.
 
 ```xml
 <!-- Dynamic field definitions allow using convention over configuration
@@ -260,7 +260,7 @@ To be able to work with Solr, these dependencies have to be added:
             </dependency>
 ```
 
-Since these dependencies are not all bundles, but jars, and they have some transitive dependencies requires, they should be added to the _maven-bundle-plugin_ insode of core module as well.
+Since these dependencies are not all bundles, but jars, and they have some transitive dependencies requires, they should be added to the _maven-bundle-plugin_ inside the core module as well.
 
 ```*.xml
 <plugin>
@@ -289,7 +289,7 @@ Since these dependencies are not all bundles, but jars, and they have some trans
             </plugin>
 ```
 
-Note: wits this line we have added all dependencies, and with them solr dependencies as well to this plugin.
+Note: wits this line we have added all dependencies, and with them Solr dependencies as well to this plugin.
 `<Embed-Dependency>*;scope=compile|runtime</Embed-Dependency>`
 
 
@@ -470,7 +470,7 @@ Request for indexing or deleting indexed data is done by [SolrIndexingServlet](h
     }
 ```
 
-Not much to explain here. Request parameters are evaluated and depending on users choice, method for indexing data or deleting index are called.
+Not much to explain here. Request parameters are evaluated and depending on user’s choice, method for indexing data or deleting index are called.
 
 If deleting existing data is required, it is easily done with the following:
 
@@ -523,7 +523,7 @@ However, if indexing is requested, it requires more coding.
     }
 ```
 
-With the data set in configuration manager, _HttpSolrClient_ is created. Then two methods are called. First one is crawlContent which crawls through content to return it in shape defined by the _AbstractSlrItemModel_.
+With the data set in configuration manager, _HttpSolrClient_ is created. Then two methods are called. First one is _crawlContent_ which crawls through content to return it in shape defined by the _AbstractSlrItemModel_.
 
 After that all returned data is indexed using the _indexPageToSolr_ method. After that response of successful or unsuccessful indexing is returned to user.
 
@@ -720,9 +720,9 @@ Same as with Jackrabbit Oak Lucene, search request is handled by the SearchServl
     }
 ```
 
-After taking request parameters such as search term (fulltext), SolrQuery is instantiated. After that predicated are added to the SolrQuery variable. When query is ready, HttpSolrClient method is instantiated using already explained configuration and query response is forwarded to the addResultDocsToResultItemList method.
+After taking request parameters such as search term (fulltext), _SolrQuery_ is instantiated. After that predicated are added to the _SolrQuery_ variable. When query is ready, _HttpSolrClient_ method is instantiated using already explained configuration and query response is forwarded to the _addResultDocsToResultItemList_ method.
 
-Depending on users choice, query predicates are set to query Solr index for assets, pages, all content or content by tags.
+Depending on users choice, query predicates are set to query _Solr_ index for assets, pages, all content or content by tags.
 ```*.java
 /**
      * This method takes searchContentType to add different query parameters
