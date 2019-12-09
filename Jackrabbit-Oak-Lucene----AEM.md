@@ -253,7 +253,7 @@ The whole frontend part of the search component can be found [here](https://gith
 **As there are many options of performing search in this project, we have to decide which one to use by reading the users choice from the options bar.**
 
 <p align="center">
-<img width="1000" height="670" alt="Search Servlet" src="https://user-images.githubusercontent.com/21061194/70393831-d2563f80-19ee-11ea-8230-d253f7010cf8.png">
+<img width="1000" height="570" alt="Search Servlet" src="https://user-images.githubusercontent.com/21061194/70393831-d2563f80-19ee-11ea-8230-d253f7010cf8.png">
 </p>
 <p align="center">Search Servlet - search method choice</p>
 
