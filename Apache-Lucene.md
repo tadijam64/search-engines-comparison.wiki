@@ -98,7 +98,7 @@ The lower its appearance is in other documents (or whole index), it will have hi
 
 After reading this, you are ready to dive into practical work on implementing Jackrabbit Oak Lucene, Apache Solr and Elasticsearch.
 
-<p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Jackrabbit-Oak-Lucene---AEM">Jackrabbit Oak Lucene -></a></p>
+<p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Jackrabbit-Oak-Lucene----AEM">Jackrabbit Oak Lucene -></a></p>
 
 
 ***
