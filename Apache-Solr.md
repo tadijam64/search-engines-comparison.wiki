@@ -21,7 +21,7 @@ Per [Adobe documentation](https://helpx.adobe.com/uk/experience-manager/6-4/site
 
 Both Embedding Solr and Remote Solr are happening on the repository level. Remote Server can be set inside the Web Console in the Configuration Manager, and more about it can be found [here](https://helpx.adobe.com/uk/experience-manager/6-4/sites/deploying/using/queries-and-indexing.html#TheSolrIndex). 
 
-**The only recommended way of integrating Solr to AEM by Adobe is to implement custom Solr integration using its REST Client.**
+**The only Adobe's recommended way of integrating Solr with AEM is implementing custom Solr integration using its REST Client.**
 
 ## RESTful Apache Solr
 First step to start working with Solr is to edit its configuration files. There are few of them:
