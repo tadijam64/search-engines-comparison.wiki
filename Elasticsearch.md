@@ -1,14 +1,442 @@
+In this post I'll show you how to make modern, fast and reliable search engines using Elasticsearch in Adobe Experience Manager. Altho this post is for Adobe Experience Manager, it is pretty much the same for every other technology, specially the ones based on Java. You are going to learn what is Elasticsearch, why it is used and how to index and search different structured and unstructured data. 
+
 <p align="center">
   <img width="800" height="400" src="https://miro.medium.com/max/3422/1*BmvPfSSm2G8C-khX1rhCGg.png">
 </p>
 <p align="center">Source: <a href="https://towardsdatascience.com/dive-into-elasticsearch-fbf848e8cf08">Medium - Dive into Elasticsearch</a></p>
 
+## Introduction
+
+**Elasticsearch** is open source project based on Java and **Lucene** library that offers a whole infrastructure when working with search engines. There are many tools that goes well with Elasticsearch, and they are all from **Elastic** toolset. Main concept of Elasticsearch is to offer developers use of Apache Lucene on much higher abstraction level which comes from using its simplistic REST api - **High-Level-Java-Client**.
+
+It is distributes system that saves documents in real time where every field is indexed and can be searched. It has an ability to scale on a hundreds of servers and petabytes of data.
+
+For indexing and searching usual data format is JSON, while configuration files are mostly written using YAML. Since it is based on Lucene, it work on the same principles, indexing data - using inverted index, and then searching through it. More about Lucene can be found [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene), and everything can be applied to the Elasticsearch as well.
+
+### Difference between Elasticserch and Apache Lucene
+* Elasticsearch is a **server**, while Lucene is just a **library**.
+* Elasticsearch is made on top of the Lucene and it provides **REST API** based on JSON to easily use Lucenes functionalities.
+* Elasticsearch is **distributed** system unlike the Lucene
+* Elasticsearch offers **additional functionalities** like working with threads, nodes, rows, clusters, supervision of API and data, clusters management
+* Elasticsearch offers data **replication** since it is distributed system
+* **JSON** interface for reading and writing complex queries
+* **No schema needed** so data format does not need to be defined in advance
+
+**In context of AEM, it is also important to mention that external data, not saved to the repository can be indexed using Elasticsearch.**
+
+There are three ways of implementing Elasticsearch in you application:
+* Elasticsearch as core of you application - Elasticsearch is both search engine and data repository.
+* Adding Elasticsearch on the existing database - existing system has expanded and relational database can not scale good enough. Then it is useful to have search engine that will do the search, and updating and inserting operations are still going to be done inside of the existing database.
+* Using Elasticsearch with additional programs from Elastic stack - There is whole environment built around Elasticsearch so there are many use cases where Elasticsearch can be used together with i.e. Kibana or Logstash.
+
+## Implementation
+What we want to achieve? We want to make user able to index data, delete existing index and search for Elasticsearch data all from one search component like this:
 
 
+<p align="center">
+  <img width="800" height="300" src="https://user-images.githubusercontent.com/21061194/70546421-8c74b500-1b6f-11ea-8da7-0d8d653267c2.png">
+</p>
+<p align="center">Elasticsearch index management</p>
+
+To achieve this frontend part is pretty basic (not the best looking tho), so we will focus on the backend part. There we will have to implement indexing, deleting indexed data and searching.
+
+### Indexing
+To be able to index data, unlike with the Apache Solr, no special configurations are needed. This is what makes Elasticsearch so easy to start working with. **You don't even have to know format of the data which is going to be indexed**. However, this might be a problem because Elasticsearch can wrongly interpret some fields inside of index. It works with the respect to the first field inside of index. If it is recognised as a date in the first document, the same field in every other document is going to be set as date, even if it's format has nothing to do with the date.
+
+`By default, when a previously unseen field is found in a document, Elasticsearch will add the new field to the type mapping. This behaviour can be disabled, both at the document and at the object level, by setting the dynamic parameter to false (to ignore new fields) or strict (to throw an exception if an unknown field is encountered).`
+
+This can be tricky, but it is still a lot easier to deal with it when you already see your data and it is not throwing exceptions because of the wrong configurations.
+
+To start our indexing process, the following dependencies have to be added:
+
+```*.xml
+<!-- Elasticsearch Rest High Level Client-->
+            <dependency>
+                <groupId>org.elasticsearch.client</groupId>
+                <artifactId>elasticsearch-rest-high-level-client</artifactId>
+                <version>${elasticsearch.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.elasticsearch</groupId>
+                <artifactId>elasticsearch</artifactId>
+                <version>${elasticsearch.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.elasticsearch.client</groupId>
+                <artifactId>elasticsearch-rest-client</artifactId>
+                <version>${elasticsearch.version}</version>
+            </dependency>
+```
+
+These dependencies are not OSGi bundles, but JAR's, so if working with AEM, it is necessary to do the following:
+1. add this to your [core pom.xml_maven-bundle-plugin_](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/pom.xml) to be able to use packages from other bundles.
+```*.xml
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <Embed-Dependency>*;scope=compile|runtime</Embed-Dependency>
+                        <Embed-Transitive>true</Embed-Transitive>
+                        <Embed-Directory>OSGI-INF/lib</Embed-Directory>
+                        <Export-Package>we.retail.core.model*</Export-Package>
+                        <Import-Package>*;resolution:=optional</Import-Package>
+                        <Private-Package>
+                            we.retail.core*
+                        </Private-Package>
+                        <Sling-Model-Packages>
+                            we.retail.core.model
+                        </Sling-Model-Packages>
+                    </instructions>
+                </configuration>
+            </plugin>
+```
 
 
+2. Add this to your [apps pom.xml _content-package-maven-plugin_](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/ui.apps/pom.xml) file:
+```*.xml
+            <embedded>
+               <groupId>com.adobe.cq.sample</groupId>
+               <artifactId>we.retail.core</artifactId>
+               <target>/apps/weretail/install</target>
+            </embedded>
+            <embedded>
+               <groupId>org.elasticsearch.client</groupId>
+               <artifactId>elasticsearch-rest-high-level-client</artifactId>
+               <target>/apps/weretail/install</target>
+            </embedded>
+            <embedded>
+               <groupId>org.elasticsearch</groupId>
+               <artifactId>elasticsearch</artifactId>
+               <target>/apps/weretail/install</target>
+            </embedded>
+            <embedded>
+               <groupId>org.elasticsearch.plugin</groupId>
+               <artifactId>rank-eval-client</artifactId>
+               <target>/apps/weretail/install</target>
+            </embedded>
+```
+
+3. Now it is necessary to convert JAR's of added dependencies to the OSGi bundles and upload them to the project bundles. There are many ways of doing this, but the easiest one I've found is to use Eclipse in the following way:
+
+1. Download needed .jar from the [Maven Central Repository](https://mvnrepository.com/search?q=elasticsearch)
+2. Go to Eclipse and go to "File -> New -> Other -> Plug-in Development -> Plug-in from Existing JAR Archives -> Next".
+3. "Add External" downloaded JAR file -> Next.
+4. Set bundle name as the "Project name", set "This plug-in is targeted to run with: an OSGi framework:" and choose option "standard". Mark all options and press Finish.
+5. Open the "MANIFEST.MF" file and go to the "Runtime" tab.  Click "Add" and add all of libraries shown.
+6. Right click on your newly created project and click "Export", and export it as the "Plug-in Development -> Deployable plug-ins and fragments"
+
+Now your OSGi bundle is ready to be uploaded to the AEM. To do this, open the "http://localhost:4902/system/console/bundles", click "Install/Update", mark "Start Bundle" option and load your exported bundle. Alternative to this step is to add bundles to your project apps/install folder. Then they will be installed automatically when building your program.
+
+**Make 3rd step for these dependencies - elasticsearch-rest-high-level-client, elasticsearch, elasticsearch-client**
+
+#### Setting Elasticsearch server information
+
+It is going to be done through AEM WebConsole: Content author will be able to access "http://localhost:4902/system/console/configMgr" and search for _AEM Elasticsearch Search - Elasticsearch Configuration Service_. This way all relevant Elasticsearch server informations could be set:
+
+<p align="center">
+  <img width="800" height="300" alt="Elasticsearch server configurations" src="https://user-images.githubusercontent.com/21061194/70550874-bed5e080-1b76-11ea-9597-d7e9b1822bf8.png">
+</p>
+<p align="center">Elasticsearch server configurations</p>
 
 
+To make this done in the following way:
+
+[ElasticsearchConfigurationService](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/main/java/we/retail/core/services/EsConfigService.java)
+
+```*.java
+@ObjectClassDefinition(name = "AEM Elasticsearch Search - Elasticsearch Configuration Service", description = "Service Configuration")
+public @interface EsConfigService
+{
+    @AttributeDefinition(name = "Protocol", description = "Configuration value") //
+      String protocolValue() default "http";
+
+    @AttributeDefinition(name = "Elasticsearch Server Name", description = "Server name or IP address") //
+      String serverName() default "localhost";
+
+    @AttributeDefinition(name = "Elasticsearch Server Port", description = "Server Port") //
+      String serverPort() default "9200";
+
+    @AttributeDefinition(name = "Elasticsearch Second Server Port", description = "Second Server Port") //
+      String secondServerPort() default "9201";
+
+    @AttributeDefinition(name = "Elasticsearch Index Name", description = "Core name in Elasticsearch server") //
+      String serverIndex() default "gettingstarted";
+}
+```
+
+[ElasticsearchServerConfiguration](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/main/java/we/retail/core/config/ElasticsearchServerConfiguration.java)
+
+```*.java
+public interface ElasticsearchServerConfiguration
+{
+    String getElasticsearchProtocol();
+
+    String getElasticsearchServerName();
+
+    String getElasticsearchServerPort();
+
+    String getElasticsearchSecondServerPort();
+
+    String getElasticsearchIndexName();
+}
+```
+
+[ElasticsearchServerConfigurationImpl](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/src/main/java/we/retail/core/config/impl/ElasticsearchServerConfigurationImpl.java)
+
+```*.java
+/**
+ * Configuration impl class.
+ * Values can be set using AEM Web Console - OSGi Configuration
+ */
+@Component(immediate = true, service = ElasticsearchServerConfiguration.class, configurationPolicy = ConfigurationPolicy.REQUIRE)
+@Designate(ocd = EsConfigService.class)
+public class ElasticsearchServerConfigurationImpl implements ElasticsearchServerConfiguration
+{
+    private String elasticsearchProtocol;
+    private String elasticsearchServerName;
+    private String elasticsearchServerPort;
+    private String elasticsearchSecondServerPort;
+    private String elasticsearchIndexName;
+
+    @Activate
+    @Modified
+    public void activate(EsConfigService config)
+    {
+        this.elasticsearchProtocol = config.protocolValue();
+        this.elasticsearchServerName = config.serverName();
+        this.elasticsearchServerPort = config.serverPort();
+        this.elasticsearchSecondServerPort = config.secondServerPort();
+        this.elasticsearchIndexName = config.serverIndex();
+    }
+
+    @Override
+    public String getElasticsearchProtocol()
+    {
+        return this.elasticsearchProtocol;
+    }
+
+    @Override
+    public String getElasticsearchServerName()
+    {
+        return this.elasticsearchServerName;
+    }
+
+    @Override
+    public String getElasticsearchServerPort()
+    {
+        return this.elasticsearchServerPort;
+    }
+
+    @Override
+    public String getElasticsearchSecondServerPort()
+    {
+        return this.elasticsearchSecondServerPort;
+    }
+
+    @Override
+    public String getElasticsearchIndexName()
+    {
+        return this.elasticsearchIndexName;
+    }
+}
+```
+
+Not much time will be wasted on configuration since it is pretty straight forward. This way it is easy to change Elasticsearch server info, and it is easily accessible in the code by implemented interface.
+
+
+Indexing is done inside the ElasticsearchServet. Request is sent to this servlet by trying to index data or delete indexed data. Here are main concept of indexing with Elasticsearch:
+
+```*.java
+/**
+     * This method calls other methods for indexing content or deleting indexed content from Elasticsearch server.
+     * This is based on user's choice provided in given request.
+     * This method writes response of successful or unsuccessful indexing/deleting.
+     * @param request
+     * @param response
+     */
+    @Override
+    protected void doPost(@Nonnull SlingHttpServletRequest request, @Nonnull SlingHttpServletResponse response)
+    {
+        response.setContentType(CT_TEXT_HTML);
+        String indexType = request.getParameter(PARAM_INDEX_TYPE);
+
+        try (RestHighLevelClient client = getEsClient(this.esConfigService); ResourceResolver resourceResolver = request.getResourceResolver())
+        {
+            if (indexType.equalsIgnoreCase(PROP_INDEX_TYPE_INDEX))
+            {
+                indexData(response, client, resourceResolver);
+            }
+            else if (indexType.equalsIgnoreCase(PROP_INDEX_TYPE_DELETE))
+            {
+                deleteData(client, response);
+            }
+        }
+        catch (ElasticsearchException ex)
+        {
+            handleElasticsearchException(ex);
+        }
+        catch (IOException | RepositoryException ex)
+        {
+            LOG.error("Elasticsearch exception: {}", ex);
+        }
+    }
+```
+
+Rest high Level Java Client is instantiated and given to the indexData or deleteData methods based on users choice.
+
+To index data we do the following:
+
+```*.java
+/**
+     * This method performs indexing.
+     * This is done by taking Elasticsearch server client and resourceResolver to index data and writes indexing response
+     * @param response
+     * @param client
+     * @param resourceResolver
+     * @throws IOException
+     * @throws RepositoryException
+     */
+    private void indexData(SlingHttpServletResponse response, RestHighLevelClient client, ResourceResolver resourceResolver) throws IOException, RepositoryException
+    {
+        Session session = resourceResolver.adaptTo(Session.class);
+        String indexName = this.esConfigService.getElasticsearchIndexName();
+
+        GetIndexRequest getIndexRequest = new GetIndexRequest(indexName);
+        boolean indesNameExists = client.indices().exists(getIndexRequest, RequestOptions.DEFAULT);
+
+        if (indesNameExists)
+        {
+            response.getWriter().write("Index already exists. Choose different index name.");
+        }
+        else
+        {
+            List<XContentBuilder> builders = this.elasticsearchService.crawlContent(session);
+
+            CreateIndexRequest createIndexRequest = new CreateIndexRequest(indexName);
+            setIndexRequestOptions(createIndexRequest);
+            client.indices().create(createIndexRequest, RequestOptions.DEFAULT);
+
+            BulkRequest bulkRequest = new BulkRequest();
+            addDocsToRequest(bulkRequest, builders, indexName);
+
+            BulkResponse indexResponse = client.bulk(bulkRequest, RequestOptions.DEFAULT);
+            writeResponse(indexResponse, response);
+        }
+    }
+```
+
+It is first checked if index already exists. If that is not the case, all AEM repository data is crawled through and put inside of the CContentBuilder list which represents JSON data format.
+
+When our data is ready and in right format, it is indexed using Bulk Inde Request (Bulk since many documents are going to be indexed at once).
+
+To add documents too request we use the following method:
+
+```*.java
+/**
+     * This method adds retrieved indexed documents to bulk request needed for synchronous indexing of many documents
+     * @param bulkRequest
+     * @param builders
+     * @param indexName
+     */
+    private void addDocsToRequest(BulkRequest bulkRequest, List<XContentBuilder> builders, String indexName)
+    {
+        for (XContentBuilder builder : builders)
+        {
+            String id = Integer.toString(builders.indexOf(builder));
+            IndexRequest indexRequest = new IndexRequest(indexName).id(id).source(builder);
+            bulkRequest.add(indexRequest);
+        }
+    }
+```
+
+To crawl the content and save it to result list, following two methods are used:
+
+
+```*.java
+/**
+     * This method takes session to crawls AEM content querying CRXDE.
+     * This content is returned to be indexed on ES server.
+     * @param session
+     * @return List<XContentBuilder> list of json objects (documents) adapted to correct format
+     * @throws IOException
+     * @throws RepositoryException
+     */
+    @Override
+    public List<XContentBuilder> crawlContent(Session session) throws IOException, RepositoryException
+    {
+        Map<String, String> predicatesMap = new HashMap<>();
+        prepareQuery(predicatesMap);
+
+        PredicateGroup predicates = PredicateConverter.createPredicates(predicatesMap);
+        Query query = this.queryBuilder.createQuery(predicates, session);
+        SearchResult searchResults = query.getResult();
+
+        LOG.info("Found '{}' matches in CRXDE for query. Indexing process continues.", searchResults.getTotalMatches());
+        return createResultsList(searchResults);
+    }
+
+    /**
+     * This method takes search results and converts every result hit to the JSON page or JSON asset object.
+     * @param searchResults
+     * @return list of json builders
+     * @throws IOException
+     * @throws RepositoryException
+     */
+    private List<XContentBuilder> createResultsList(SearchResult searchResults) throws IOException, RepositoryException
+    {
+        ArrayList<XContentBuilder> builders = new ArrayList<>();
+
+        for (Hit hit : searchResults.getHits())
+        {
+            Resource resource = hit.getResource();
+            if (StringUtils.equals(resource.getResourceType(), NT_PAGE))
+            {
+                builders.add(createPageObject(resource, hit));
+            }
+            else if (StringUtils.equals(resource.getResourceType(), NT_DAM_ASSET))
+            {
+                builders.add(createAssetObject(resource));
+            }
+        }
+
+        return builders;
+    }
+```
+
+If users choice was to delete existing data from index, it is done in the following way:
+
+```*.java
+ /**
+     * This method takes Elasticsearch server client to delete indexed data and write response
+     * @param client
+     * @param response
+     * @throws IOException
+     */
+    private void deleteData(RestHighLevelClient client, SlingHttpServletResponse response) throws IOException
+    {
+        String indexName = this.esConfigService.getElasticsearchIndexName();
+
+        DeleteIndexRequest deleteRequest = new DeleteIndexRequest(indexName);
+        AcknowledgedResponse deleteIndexResponse = null;
+        boolean acknowledged = false;
+
+        try
+        {
+            deleteIndexResponse = client.indices().delete(deleteRequest, RequestOptions.DEFAULT);
+            acknowledged = deleteIndexResponse.isAcknowledged();
+        }
+        catch (ElasticsearchException ex)
+        {
+            LOG.error("Index can not be found", ex);
+        }
+        finally
+        {
+            writeResponse(acknowledged, response, indexName);
+        }
+    }
+```
 
 
 
