@@ -1,4 +1,14 @@
-// TODO
+<p align="center">
+  <img width="800" height="400" src="https://miro.medium.com/max/3422/1*BmvPfSSm2G8C-khX1rhCGg.png">
+</p>
+<p align="center">Source: <a href="https://towardsdatascience.com/dive-into-elasticsearch-fbf848e8cf08">Medium - Dive into Elasticsearch</a></p>
+
+
+
+
+
+
+
 
 
 
