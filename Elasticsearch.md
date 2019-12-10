@@ -327,7 +327,7 @@ To index data we do the following:
     }
 ```
 
-It is first checked if index already exists. If that is not the case, all AEM repository data is crawled through and put inside of the CContentBuilder list which represents JSON data format.
+It is first checked if index already exists. If that is not the case, all AEM repository data is crawled through and put inside of the ContentBuilder list which represents JSON data format.
 
 When our data is ready and in right format, it is indexed using Bulk Inde Request (Bulk since many documents are going to be indexed at once).
 
