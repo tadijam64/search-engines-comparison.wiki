@@ -329,9 +329,9 @@ To index data we do the following:
 
 It is first checked if index already exists. If that is not the case, all AEM repository data is crawled through and put inside of the ContentBuilder list which represents JSON data format.
 
-When our data is ready and in right format, it is indexed using Bulk Inde Request (Bulk since many documents are going to be indexed at once).
+When our data is ready and in right format, it is indexed using Bulk Index Request (Bulk since many documents are going to be indexed at once).
 
-To add documents too request we use the following method:
+To add documents to the request we use the following method:
 
 ```*.java
 /**
@@ -439,6 +439,160 @@ If users choice was to delete existing data from index, it is done in the follow
 ```
 
 
+Our content is now saved into the Elasticsearch index and it is ready to be searched for.
+
+### Searching
+
+Search user interface is accomplished through the following frontend part of search component:
+
+```*.html
+<form class="cmp-search__form" data-cmp-hook-search="form" method="get" action="${currentPage.path @ addSelectors=['mysearchresults'], extension='json', suffix = search.relativePath}" autocomplete="off">
+        <div class="cmp-search__field">
+            <i class="cmp-search__icon" data-cmp-hook-search="icon"></i>
+            <span class="cmp-search__loading-indicator" data-cmp-hook-search="loadingIndicator"></span>
+            <input class="cmp-search__input" data-cmp-hook-search="input" type="text" name="fulltext" placeholder="${'Search' @ i18n}" role="combobox" aria-autocomplete="list" aria-haspopup="true" aria-invalid="false">
+            <button class="cmp-search__clear" data-cmp-hook-search="clear">
+                <i class="cmp-search__clear-icon"></i>
+            </button>
+        </div>
+        <div>
+            <h3>Choose search options</h3>
+            <div style="display:inline-block;margin-right:10px;">
+                <select style="background-color:#D43732;" name="searchContent">
+                    <option value="pages" selected> Pages</option>
+                    <option value="assets"> Assets</option>
+                    <option value="allContent"> All content</option>
+                    <option value="tags"> Content with tag</option>
+                </select>
+            </div>
+
+            <div style="display:inline-block">
+                <select style="background-color:#D43732;" name="searchEngine" id="searchEngine" onchange="yesnoCheck(this);">
+                    <option value="lucene" selected> Lucene</option>
+                    <option value="solr"> Solr</option>
+                    <option value="elasticsearch"> Elasticsearch</option>
+                </select>
+            </div>
+        </div>
+    </form>
+```
+
+This way, by typing search term, request is sent and dealt with by the "SearchServlet", the same it was done with _Apache Solr_ example.
+
+
+```*.java
+/**
+     * This method takes request to return search results by querying index on remote Elasticsearch server
+     * @param request
+     * @return list of search results
+     */
+    private List<ListItem> getElasticsearchResults(SlingHttpServletRequest request)
+    {
+        List<ListItem> results = new ArrayList<>();
+        String fulltext = request.getParameter(PREDICATE_FULLTEXT);
+        String searchContentType = request.getParameter(PROP_SEARCH_CONTENT_TYPE);
+        String indexName = this.esConfigService.getElasticsearchIndexName();
+
+        try (RestHighLevelClient client = getEsClient(this.esConfigService))
+        {
+            BoolQueryBuilder boolQueryBuilder = getBoolQuery(fulltext, searchContentType);
+            SearchSourceBuilder sourceBuilder = getSourceBuilder(boolQueryBuilder);
+            SearchRequest searchRequest = getSearchRequest(sourceBuilder, indexName);
+
+            SearchResponse searchResponse = client.search(searchRequest, RequestOptions.DEFAULT);
+
+            addResultsToResultItemList(results, request, searchResponse);
+        }
+        catch (ElasticsearchException | IOException e)
+        {
+            LOGGER.error("Exception due to ", e);
+        }
+
+        return results;
+    }
+```
+The term typed by user is saved in the "fulltext" variable. Using data from the earlier set configurations, we are able to connect to the Elasticsearch RestHighLevelClient. With the client we are going to look for the data after the proper query parameters are set. In this case we are using _BoolQueryParameters_ in the following way:
+
+```*.java
+    /**
+     * This method takes user's search input (fulltext) parameter and search type (searchContentType) parameter
+     * to return query based on these parameters
+     * @param fulltext
+     * @param searchContentType
+     * @return
+     */
+    public static BoolQueryBuilder getBoolQuery(String fulltext, String searchContentType)
+    {
+        BoolQueryBuilder boolQueryBuilder = QueryBuilders.boolQuery();
+
+        if (searchContentType.equalsIgnoreCase(PROP_SEARCH_TAGS))
+        {
+            boolQueryBuilder.should(QueryBuilders.matchQuery("tags", "*" + fulltext + "*"));
+        }
+        else
+        {
+            boolQueryBuilder.must(QueryBuilders.queryStringQuery(fulltext));
+
+            if (searchContentType.equalsIgnoreCase(PROP_SEARCH_ASSETS))
+            {
+                boolQueryBuilder.must(QueryBuilders.matchPhraseQuery(PROP_SEARCH_TYPE, NT_DAM_ASSET));
+            }
+            else if (searchContentType.equalsIgnoreCase(PROP_SEARCH_PAGES))
+            {
+                boolQueryBuilder.must(QueryBuilders.matchPhraseQuery(PROP_SEARCH_TYPE, NT_PAGE));
+            }
+        }
+        return boolQueryBuilder;
+    }
+```
+
+It can be seen how query predicates are set based on users choice to search for pages, assets, all content or tags.
+
+After that query is executed and results are converted to the format that will be needed for showing search results to the user.
+
+```*.java
+/**
+     * This method takes search results and request to convert each result to data format needed for indexing
+     * @param results
+     * @param request
+     * @param searchResponse
+     */
+    public static void addResultsToResultItemList(List<ListItem> results, SlingHttpServletRequest request, SearchResponse searchResponse)
+    {
+        long numberOfHits = searchResponse.getHits().getTotalHits().value;
+        LOG.info("Number of hits recieved from index: {}", numberOfHits);
+
+        ResourceResolver resourceResolver = request.getResourceResolver();
+        SearchHits hits = searchResponse.getHits();
+
+        for (SearchHit hit : hits)
+        {
+            Map<String, Object> sourceAsMap = hit.getSourceAsMap();
+
+            String path = (String) sourceAsMap.get("id");
+            Resource res = resourceResolver.getResource(path);
+
+            if (res != null)
+            {
+                if (res.getResourceType().equals(NT_PAGE))
+                {
+                    addPageToResultsList(results, request, res);
+                }
+                else if (res.getResourceType().equals(NT_DAM_ASSET))
+                {
+                    addAssetToResultsList(results, request, res);
+                }
+            }
+        }
+    }
+```
+
+At the end, content is shown to the user:
+
+<p align="center">
+  <img width="800" height="400" src="https://user-images.githubusercontent.com/21061194/70622945-3f4f1c80-1c1d-11ea-95d5-df52411d207a.png">
+</p>
+<p align="center">Elasticsearch on We Retail page</a></p>
 
 <p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Research-Results">Research Results -></a></p>
 
