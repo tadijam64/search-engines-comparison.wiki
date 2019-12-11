@@ -45,7 +45,7 @@ Options are:
 
 * Lucene (OOTB AEM Lucene Oak)
 * Apache Solr
-* Elasticsearch
+* **Elasticsearch**
 
 The user can choose to search different types of content.
 
@@ -62,7 +62,7 @@ Manual reindexing or deleting index data is also possible directly from the sear
 
 To achieve this, frontend part is pretty basic (not the best looking tho), so we will focus on the backend part. There we will have to implement indexing, deleting indexed data and searching.
 
-### Indexing
+### Indexing with Elasticsearch
 To be able to index data, unlike with the Apache Solr, no special configurations are needed. This is what makes Elasticsearch so easy to start working with. **You don't even have to know format of the data which is going to be indexed**. However, this might be a problem because Elasticsearch can wrongly interpret some fields inside of index. It works with the respect to the first field inside of index. If it is recognised as a date in the first document, the same field in every other document is going to be set as date, even if it's format has nothing to do with the date.
 
 `By default, when a previously unseen field is found in a document, Elasticsearch will add the new field to the type mapping. This behaviour can be disabled, both at the document and at the object level, by setting the dynamic parameter to false (to ignore new fields) or strict (to throw an exception if an unknown field is encountered).`
@@ -463,7 +463,7 @@ If users choice was to delete existing data from index, it is done in the follow
 
 Our content is now saved into the Elasticsearch index and it is ready to be searched for.
 
-### Searching
+### Searching indexed data through Elasticsearch
 
 Search user interface is accomplished through the following frontend part of search component:
 
