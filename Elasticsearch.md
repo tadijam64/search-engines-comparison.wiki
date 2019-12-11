@@ -38,7 +38,29 @@ What we want to achieve? We want to make user able to index data, delete existin
 </p>
 <p align="center">Elasticsearch index management</p>
 
-To achieve this frontend part is pretty basic (not the best looking tho), so we will focus on the backend part. There we will have to implement indexing, deleting indexed data and searching.
+
+The search component is updated with an option for the user to choose a search engine to execute a query with the given term.
+
+Options are:
+
+* Lucene (OOTB AEM Lucene Oak)
+* Apache Solr
+* Elasticsearch
+
+The user can choose to search different types of content.
+
+Options are:
+
+* Pages (all nodes with cq:Page type - i.e. products)
+* Assets (all nodes with dam:Asset type - i.e pictures of products for content authors to edit)
+* All content (pages and assets combined in results)
+* Content by tag (look for all pages and assets with tag that matches the given term)
+
+
+Manual reindexing or deleting index data is also possible directly from the search component.
+
+
+To achieve this, frontend part is pretty basic (not the best looking tho), so we will focus on the backend part. There we will have to implement indexing, deleting indexed data and searching.
 
 ### Indexing
 To be able to index data, unlike with the Apache Solr, no special configurations are needed. This is what makes Elasticsearch so easy to start working with. **You don't even have to know format of the data which is going to be indexed**. However, this might be a problem because Elasticsearch can wrongly interpret some fields inside of index. It works with the respect to the first field inside of index. If it is recognised as a date in the first document, the same field in every other document is going to be set as date, even if it's format has nothing to do with the date.
