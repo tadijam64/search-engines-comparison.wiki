@@ -25,9 +25,9 @@ For indexing and searching usual data format is JSON, while configuration files 
 **In context of AEM, it is also important to mention that external data, not saved to the repository can be indexed using Elasticsearch.**
 
 There are three ways of implementing Elasticsearch in you application:
-* Elasticsearch as core of you application - Elasticsearch is both search engine and data repository.
-* Adding Elasticsearch on the existing database - existing system has expanded and relational database can not scale good enough. Then it is useful to have search engine that will do the search, and updating and inserting operations are still going to be done inside of the existing database.
-* Using Elasticsearch with additional programs from Elastic stack - There is whole environment built around Elasticsearch so there are many use cases where Elasticsearch can be used together with i.e. Kibana or Logstash.
+* **Elasticsearch as core of you application** - Elasticsearch is both search engine and data repository.
+* **Adding Elasticsearch on the existing database** - existing system has expanded and relational database can not scale good enough. Then it is useful to have search engine that will do the search, and updating and inserting operations are still going to be done inside of the existing database.
+* **Using Elasticsearch with additional programs from Elastic stack** - There is whole environment built around Elasticsearch so there are many use cases where Elasticsearch can be used together with i.e. Kibana or Logstash.
 
 ## Implementation
 What we want to achieve? We want to make user able to index data, delete existing index and search for Elasticsearch data all from one search component like this:
