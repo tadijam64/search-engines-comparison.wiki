@@ -11,7 +11,7 @@ In this post I'll show you how to make modern, fast and reliable search engines 
 
 It is distributes system that saves documents in real time where every field is indexed and can be searched. It has an ability to scale on a hundreds of servers and petabytes of data.
 
-For indexing and searching usual data format is JSON, while configuration files are mostly written using YAML. Since it is based on Lucene, it work on the same principles, indexing data - using inverted index, and then searching through it. More about Lucene can be found [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene), and everything can be applied to the Elasticsearch as well.
+For indexing and searching usual data format is JSON, while configuration files are mostly written using YAML. Since it is based on Lucene, it works on the same principles, indexing data by using inverted index, and then searching through it. More about Lucene can be found [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene), and everything can be applied to the Elasticsearch as well.
 
 ### Difference between Elasticserch and Apache Lucene
 * Elasticsearch is a **server**, while Lucene is just a **library**.
