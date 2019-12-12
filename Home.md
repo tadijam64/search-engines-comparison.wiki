@@ -1,6 +1,8 @@
 # Apache Lucene vs. Apache Solr vs. Elasticsearch
 
-Since we are witnessing fast growth of data, scalability isn't a problem that only big companies need to worry about. This tutorial will show you how to build scalable search engines and how should big data be handled with keeping high performance of your application.
+
+Since we are witnessing fast growth of data, scalability isn't a problem that only big companies need to worry about. This tutorial will show you how to build scalable **search engines** and how should big data be handled with keeping high performance of your application.
+
 
 <p align="center">
   <img width="800" height="400" src="https://previews.123rf.com/images/vectortone/vectortone1609/vectortone160900021/62742793-big-data-and-data-analysis-information-data-and-gadgets-icon-flowing-through-the-searching-operation.jpg">
