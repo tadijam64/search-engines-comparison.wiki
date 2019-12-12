@@ -59,6 +59,8 @@ Options are:
 
 Manual reindexing or deleting index data is also possible directly from the search component.
 
+Before diving deeper into implementation details, if you are new to the Elasticsearch, make sure to go through [this part of the great documentation that Elasticsearch provides](https://www.elastic.co/guide/en/elasticsearch/reference/current/getting-started.html) to install and set everything before doing more detailed implementation that follows. 
+
 
 To achieve this, frontend part is pretty basic (not the best looking tho), so we will focus on the backend part. There we will have to implement indexing, deleting indexed data and searching.
 
