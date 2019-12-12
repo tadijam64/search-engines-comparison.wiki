@@ -1,4 +1,4 @@
-In this post I'll show you how to make modern, fast and reliable search engines using Elasticsearch in Adobe Experience Manager. Altho this post is for Adobe Experience Manager, it is pretty much the same for every other technology, specially the ones based on Java. You are going to learn what is Elasticsearch, why it is used and how to index and search different structured and unstructured data. 
+In this post I'll show you how to make modern, fast and reliable search engines using Elasticsearch in Adobe Experience Manager. Although this post is for Adobe Experience Manager, it is pretty much the same for every other technology, especially the ones based on Java. You are going to learn what is Elasticsearch, why it is used and how to index and search different structured and unstructured data. 
 
 <p align="center">
   <img width="800" height="400" src="https://miro.medium.com/max/3422/1*BmvPfSSm2G8C-khX1rhCGg.png">
@@ -9,7 +9,7 @@ In this post I'll show you how to make modern, fast and reliable search engines 
 
 **Elasticsearch** is open source project based on Java and **Lucene** library that offers a whole infrastructure when working with search engines. There are many tools that goes well with Elasticsearch, and they are all from **Elastic** toolset. Main concept of Elasticsearch is to offer developers use of Apache Lucene on much higher abstraction level which comes from using its simplistic REST api - **High-Level-Java-Client**.
 
-It is distributes system that saves documents in real time where every field is indexed and can be searched. It has an ability to scale on a hundreds of servers and petabytes of data.
+It is distributed system that saves documents in real time where every field is indexed and can be searched. It has an ability to scale on a hundred of servers and petabytes of data.
 
 For indexing and searching usual data format is JSON, while configuration files are mostly written using YAML. Since it is based on Lucene, it works on the same principles, indexing data by using inverted index, and then searching through it. More about Lucene can be found [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene), and everything can be applied to the Elasticsearch as well.
 
@@ -24,9 +24,9 @@ For indexing and searching usual data format is JSON, while configuration files 
 
 **In context of AEM, it is also important to mention that external data, not saved to the repository can be indexed using Elasticsearch.**
 
-There are three ways of implementing Elasticsearch in you application:
-* **Elasticsearch as core of you application** - Elasticsearch is both search engine and data repository.
-* **Adding Elasticsearch on the existing database** - existing system has expanded and relational database can not scale good enough. Then it is useful to have search engine that will do the search, and updating and inserting operations are still going to be done inside of the existing database.
+There are three ways of implementing Elasticsearch in your application:
+* **Elasticsearch as core of your application** - Elasticsearch is both search engine and data repository.
+* **Adding Elasticsearch on the existing database** - existing system has expanded and relational database can not scale good enough. Then it is useful to have search engine that will do the search and updating and inserting operations are still going to be done inside of the existing database.
 * **Using Elasticsearch with additional programs from Elastic stack** - There is whole environment built around Elasticsearch so there are many use cases where Elasticsearch can be used together with i.e. Kibana or Logstash.
 
 ## Implementation
@@ -51,8 +51,8 @@ The user can choose to search different types of content.
 
 Options are:
 
-* Pages (all nodes with cq:Page type - i.e. products)
-* Assets (all nodes with dam:Asset type - i.e pictures of products for content authors to edit)
+* Pages (all nodes with _cq:Page_ type - i.e. products)
+* Assets (all nodes with _dam:Asset_ type - i.e pictures of products for content authors to edit)
 * All content (pages and assets combined in results)
 * Content by tag (look for all pages and assets with tag that matches the given term)
 
@@ -62,7 +62,7 @@ Manual reindexing or deleting index data is also possible directly from the sear
 Before diving deeper into implementation details, if you are new to the Elasticsearch, make sure to go through [this part of the great documentation that Elasticsearch provides](https://www.elastic.co/guide/en/elasticsearch/reference/current/getting-started.html) to install and set everything before doing more detailed implementation that follows. 
 
 
-To achieve this, frontend part is pretty basic (not the best looking tho), so we will focus on the backend part. There we will have to implement indexing, deleting indexed data and searching.
+To achieve this, frontend part is pretty basic (not the best looking though), so we will focus on the backend part. There we will have to implement indexing, deleting indexed data and searching.
 
 ### Indexing with Elasticsearch
 To be able to index data, unlike with the Apache Solr, no special configurations are needed. This is what makes Elasticsearch so easy to start working with. **You don't even have to know format of the data which is going to be indexed**. However, this might be a problem because Elasticsearch can wrongly interpret some fields inside the index. It works with the respect to the first field in the index. If it is recognised as a date in the first document, the same field in every other document is going to be set as date, even if its format has nothing to do with the date.
@@ -93,7 +93,7 @@ To start our indexing process, the following dependencies have to be added:
 ```
 
 These dependencies are not OSGi bundles, but JAR's, so if working with AEM, it is necessary to do the following:
-1. add this to your [core pom.xml_maven-bundle-plugin_](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/pom.xml) to be able to use packages from other bundles.
+1. add this to your [core pom.xml_maven-bundle-plugin](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/core/pom.xml) to be able to use packages from other bundles.
 ```*.xml
             <plugin>
                 <groupId>org.apache.felix</groupId>
@@ -118,7 +118,7 @@ These dependencies are not OSGi bundles, but JAR's, so if working with AEM, it i
 ```
 
 
-2. Add this to your [apps pom.xml _content-package-maven-plugin_](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/ui.apps/pom.xml) file:
+2. Add this to your [apps pom.xml _content-package-maven-plugin](https://github.com/tadijam64/search-engines-comparison-on-we-retail/blob/master/ui.apps/pom.xml) file:
 ```*.xml
             <embedded>
                <groupId>com.adobe.cq.sample</groupId>
@@ -270,7 +270,7 @@ public class ElasticsearchServerConfigurationImpl implements ElasticsearchServer
 Not much time will be wasted on configuration since it is pretty straight forward. This way it is easy to change Elasticsearch server info, and it is easily accessible in the code by implemented interface.
 
 
-Indexing is done inside the ElasticsearchServet. Request is sent to this servlet by trying to index data or delete indexed data. Here are main concept of indexing with Elasticsearch:
+Indexing is done inside the ElasticsearchServet. Request is sent to this servlet by trying to index data or delete indexed data. Here is the main concept of indexing with Elasticsearch:
 
 ```*.java
 /**
@@ -308,9 +308,9 @@ Indexing is done inside the ElasticsearchServet. Request is sent to this servlet
     }
 ```
 
-Rest high Level Java Client is instantiated and given to the indexData or deleteData methods based on users choice.
+Rest high Level Java Client is instantiated and given to the indexData or deleteData methods based on user’s choice.
 
-To index data we do the following:
+To index data, we do the following:
 
 ```*.java
 /**
@@ -429,7 +429,7 @@ To crawl the content and save it to result list, following two methods are used:
     }
 ```
 
-If users choice was to delete existing data from index, it is done in the following way:
+If user’s choice was to delete existing data from index, it is done in the following way:
 
 ```*.java
  /**
@@ -570,7 +570,7 @@ The term typed by user is saved in the "fulltext" variable. Using data from the 
     }
 ```
 
-It can be seen how query predicates are set based on users choice to search for pages, assets, all content or tags.
+It can be seen how query predicates are set based on the user’s choice to search for pages, assets, all content or tags.
 
 After that query is executed and results are converted to the format that will be needed for showing search results to the user.
 
@@ -617,6 +617,8 @@ At the end, content is shown to the user:
   <img width="800" height="400" src="https://user-images.githubusercontent.com/21061194/70622945-3f4f1c80-1c1d-11ea-95d5-df52411d207a.png">
 </p>
 <p align="center">Elasticsearch on We Retail page</a></p>
+
+This is how _Elasticsearch_ was implemented in the We Retail project. For further details and complete comparisson between _Apache Lucene_, _Apache Solr_ and _Elasticsearch_, check out the following post.
 
 <p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Research-Results">Research Results -></a></p>
 
