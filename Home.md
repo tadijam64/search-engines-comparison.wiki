@@ -135,7 +135,7 @@ Options are:
 
 Manual reindexing or deleting index data is possible directly from the search component.
 
-This way user is going to be able to perform different search options very fast with the three search engines mentioned above. After giving you implementation details, I will compare all search engines and see which one offers performances on real data from the We Retail project. It will be tested also with some additional data to test the scaling abilities.
+**This way user is going to be able to perform different search options very fast with the three search engines mentioned above. After giving you implementation details, I will compare all search engines and see which one offers performances on real data from the We Retail project. It will be tested also with some additional data to test the scaling abilities.**
 
 ***
 
