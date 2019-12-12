@@ -134,6 +134,8 @@ Options are:
 Manual reindexing or deleting index data is possible directly from the search component.
 
 
+Key words: search, Lucene, Solr, Elasticsearch, Elastic, Apache, index, data, AEM
+
 <p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene">Apache Lucene -></a></p>
 
 ***
