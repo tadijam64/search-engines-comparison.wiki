@@ -7,7 +7,7 @@ It will also be shown how to index and search data using **Apache Solr and AEM**
 <p align="center">Source: <a href="https://www.zdnet.com/article/exploit-code-published-for-two-dangerous-apache-solr-remote-code-execution-flaws/">ZDNet</a></p>
 
 ## Introduction
-**Apache Solr** is the search engine written in Java and based on Apache Lucene library. It acts as Enterprise Search Server. Good thing about Solr is that it can be used to index external data which doesn't need to be saved to the repository which makes stuff faster. It supports XML and JSON files and offers server, data crawler and great API - **SolrJ**.
+**Apache Solr** is the search engine written in Java and based on Apache Lucene library. It acts as Enterprise Search Server. Good thing about Solr is that it can be used to index external data which doesn't need to be saved to the repository which makes stuff faster and requires less memory resources. It supports XML and JSON files and offers server, data crawler and great API - **SolrJ**.
 
 With every good thing, there is at least one bad. In this case it is regarding the additional effort needed to edit **configuration files** in order to properly index data and it requires some additional time to get your index up and running.
 
