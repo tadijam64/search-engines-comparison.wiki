@@ -24,7 +24,7 @@ Both Embedded Solr and Remote Solr are happening on the repository level. Remote
 **The only Adobe's recommended way of integrating Solr with AEM is implementing custom Solr integration using its REST Client.**
 
 ## RESTful Apache Solr
-First step to start working with Solr is to edit its configuration files. There are few of them:
+First step to start working with Solr, [after downloading it](https://lucene.apache.org/solr/downloads.html), is to edit its configuration files. There are few of them:
 * **solr.xml** - general Solr configuration like host, hostPort, timeouts etc.
 * **zoo.cfg** - needed for SolrCloud mode
 * **protwords.xml** - if there are some words to be indexed that have the same root, but we don't want stemming to equalise them, this is the place to put them
@@ -32,6 +32,8 @@ First step to start working with Solr is to edit its configuration files. There 
 * **synonyms.xml** - it's self-explanatory
 * **solrconfig.xml** - Solr server configurations. It is important to set right Lucene version.
 * **managed-schema.xml** - this is the file that should be changed to our data needs. Here we define all the types of data that the index can receive and set how that data should be handled.
+
+After downloading Solr, run it by going to the _"solr-version/bin"_ and run > ./solr start -e cloud command. Also it will be usefull to check the files mentioned above.
 
 ## Implementation
 
