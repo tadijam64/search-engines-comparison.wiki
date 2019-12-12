@@ -33,7 +33,7 @@ First step to start working with Solr, [after downloading it](https://lucene.apa
 * **solrconfig.xml** - Solr server configurations. It is important to set right Lucene version.
 * **managed-schema.xml** - this is the file that should be changed to our data needs. Here we define all the types of data that the index can receive and set how that data should be handled.
 
-After downloading Solr, run it by going to the _"solr-version/bin"_ and run > ./solr start -e cloud command. Also it will be usefull to check the files mentioned above.
+After downloading Solr, run it by going to the _"solr-version/bin"_ and run _./solr start -e cloud_ command from your console. Also it will be useful to check the files mentioned above.
 
 ## Implementation
 
