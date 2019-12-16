@@ -25,7 +25,7 @@ Two problems mentioned above are solvable by using one the technologies from the
 These are both infrastructures that rely on Apache Lucene. They are similar since they are both using Lucene, but there are some differences to be compared.
 
 <p align="center">
-  <img width="713" height="302" src="https://logz.io/wp-content/uploads/2016/09/soir-versus-elasticsearch-1-1024x372.jpg">
+  <img width="713" height="252" src="https://logz.io/wp-content/uploads/2016/09/soir-versus-elasticsearch-1-1024x372.jpg">
 </p>
 <p align="center">Apache Solr vs. Elasticsearch</p>
 
