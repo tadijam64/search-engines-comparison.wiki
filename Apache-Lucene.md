@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="513" height="202" src="https://lucene.apache.org/images/mantle-asf.png">
+  <img width="513" height="202" alt = "Apache Lucene" src="https://lucene.apache.org/images/mantle-asf.png">
 </p>
 <p align="center">Apache Lucene Logo</p>
 
@@ -99,6 +99,11 @@ The lower its appearance is in other documents (or whole index), it will have hi
 **After reading this, you are ready to dive deeper into practical work on implementing Jackrabbit Oak Lucene, Apache Solr and Elasticsearch.**
 
 <p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Jackrabbit-Oak-Lucene----AEM">Jackrabbit Oak Lucene -></a></p>
+
+
+***
+
+Key words: search, Lucene, Apache, inverted index, analyzers, documents, fields, data, AEM
 
 
 ***
