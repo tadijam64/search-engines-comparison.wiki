@@ -2,8 +2,11 @@ We Retail is a Web shop that contains about 800 pages which is not much in aspec
 
 There will also be additional content rendering to test the search performance, but for now focus will be on ease of starting to use the search engines mentioned and how well they perform at common, usual business case of Web-shop application.
 
-![WeRetial](https://user-images.githubusercontent.com/21061194/69993586-67b78680-154c-11ea-9fff-e21abdebae1a.png)
-> We Retail Home Page
+<p align="center">
+  <img width="513" height="202" src="https://user-images.githubusercontent.com/21061194/69993586-67b78680-154c-11ea-9fff-e21abdebae1a.png">
+</p>
+<p align="center">We Retail Home Page</p>
+
 
 ## Apache Lucene vs. Jackrabbit Oak Lucene
 Apache Lucene is a great root of many search engines in many applications we use everyday. It surely can be considered as a revolution in search world specially if we consider it was made in 1999. However, it is just a library and it is not efficient to use it since the whole system should be set up to have a fast, relevant and remote search engine. **Better approach would be to use some of engines with expanded capabilities based on Apache Lucene, like AEM's Jackrabbit Oak implementation of Lucene.**
@@ -20,6 +23,12 @@ Two problems mentioned above are solvable by using one the technologies from the
 
 ## Apache Solr vs. Elasticsearch
 These are both infrastructures that rely on Apache Lucene. They are similar since they are both using Lucene, but there are some differences to be compared.
+
+<p align="center">
+  <img width="513" height="202" src="https://logz.io/wp-content/uploads/2016/09/soir-versus-elasticsearch-1-1024x372.jpg">
+</p>
+<p align="center">Apache Solr vs. Elasticsearch</p>
+
 
 > **Note that this research is based on using the search engines with Adobe Experience Manager and We Retail application, so it might not be the case for every other business case. Also, please take notice of the versions of used technologies mentioned in the [Introduction section](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene-vs.-Apache-Solr-vs.-Elasticsearch#introduction), because both Apache Solr and Elasticsearch tend to improve their functionalities pretty often.**
 
@@ -49,6 +58,11 @@ Scalability is what search engines are made for. Both compared search engines ar
 In Solr, maximum number of documents per one index is 2 billion.  There are no other restrictions, but performance is significantly lower when unusual number of documents/fields are indexed. This could be avoided with proper use of indexes, documents fields and configuration files. I.e. dynamic fields are usually sign of a bad configuration in Solr. It is hard to reach limits on production app.
 
 In Elasticsearch, borders are set in configuration files. The number of documents per one shard is 2 billion, but it is always recommended to use lower number of fields inside of one document, and larger number of documents. Maximum number of fields is defined inside of the configuration files. There are methods that can improve retrieving large number of documents like Scroll API.
+
+<p align="center">
+  <img width="513" height="202" src="http://merger.com/wp-content/uploads/2015/07/Increasing-Arrow-and-Bars-iStock-117247268.jpg">
+</p>
+<p align="center">Scalability</p>
 
 **Since scalability is in correlation with speed, I will show you the difference in speed while searching terms with both search engines compared.** When using Solr or Elasticsearch for production purposes, it is always important to set results border. I.e get only ~30 results by one request because getting billion of them will slow down the entire search. It is easier to send new request for every 30 results because user will rarely use any results that are not in the top 10. If user is using results lower in the list, then sorting mechanism or index configurations are not configured well enough.
 
@@ -120,6 +134,11 @@ Latency primarily depends on configuration files, ways of implementation and phy
 
 In _Solr_, dynamic fields can be set in configuration file, while in _Elasticsearch_ it is OOTB functionality.
 
+<p align="center">
+  <img width="513" height="202" src="https://www.docsvault.com/wordpress/wp-content/uploads/2017/01/document-indexing-400x266.jpg">
+</p>
+<p align="center">Indexing</p>
+
 Time required for indexing in this case was the following:
 
 > 16.12.2019 13:40:59.575 *INFO* [0:0:0:0:0:0:0:1 [1576500052006] GET /content/we-retail/language-masters/en/products.indexSolrPages.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SolrIndexingServlet **Solr - Indexing ~1000 items takes: 7399**
@@ -170,6 +189,12 @@ Fields were searched, but only documents were returned in results since it is na
 > * Third-party security trimming APIs
 
 For _Solr_ authentication is defined in _security.json_ file or with _Basic Authentication API_. Username and password are sent in a plain text so you should make sure to secure _SSL_. With _Elasticsearch_ authentication is defined in _elasticsearch.yaml_ file under x_pack.security.authc.realms_ section.
+
+
+<p align="center">
+  <img width="513" height="202" src="https://www.smsam.net/wp-content/uploads/2019/08/Cybersecurity.jpg">
+</p>
+<p align="center">Security</p>
 
 Both search engines support existing authentication mechanisms like _LDAP_ (without support for sub-groups), _PKI, Active Directory, Kerberos_ etc...
 
