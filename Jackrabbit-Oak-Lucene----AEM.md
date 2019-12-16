@@ -312,6 +312,11 @@ Here is how search is executed using Predicates.
 
 ***
 
+Key words: search, Lucene, Apache, Oak, index, analyzers, documents, fields, data, AEM, rules, aggregations
+
+***
+
+
 
 
 
