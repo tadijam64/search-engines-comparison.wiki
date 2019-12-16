@@ -3,7 +3,7 @@ We Retail is a Web shop that contains about 800 pages which is not much in aspec
 There will also be additional content rendering to test the search performance, but for now focus will be on ease of starting to use the search engines mentioned and how well they perform at common, usual business case of Web-shop application.
 
 <p align="center">
-  <img width="813" height="402" src="https://user-images.githubusercontent.com/21061194/69993586-67b78680-154c-11ea-9fff-e21abdebae1a.png">
+  <img width="813" height="402" alt="We Retail" src="https://user-images.githubusercontent.com/21061194/69993586-67b78680-154c-11ea-9fff-e21abdebae1a.png">
 </p>
 <p align="center">We Retail Home Page</p>
 
@@ -25,7 +25,7 @@ Two problems mentioned above are solvable by using one the technologies from the
 These are both infrastructures that rely on Apache Lucene. They are similar since they are both using Lucene, but there are some differences to be compared.
 
 <p align="center">
-  <img width="713" height="252" src="https://logz.io/wp-content/uploads/2016/09/soir-versus-elasticsearch-1-1024x372.jpg">
+  <img width="713" height="252" alt="Apache Solr vs. Elasticsearch" src="https://logz.io/wp-content/uploads/2016/09/soir-versus-elasticsearch-1-1024x372.jpg">
 </p>
 <p align="center">Apache Solr vs. Elasticsearch</p>
 
@@ -60,7 +60,7 @@ In Solr, maximum number of documents per one index is 2 billion.  There are no o
 In Elasticsearch, borders are set in configuration files. The number of documents per one shard is 2 billion, but it is always recommended to use lower number of fields inside of one document, and larger number of documents. Maximum number of fields is defined inside of the configuration files. There are methods that can improve retrieving large number of documents like Scroll API.
 
 <p align="center">
-  <img width="713" height="402" src="http://merger.com/wp-content/uploads/2015/07/Increasing-Arrow-and-Bars-iStock-117247268.jpg">
+  <img width="713" height="402" alt="Scalability" src="http://merger.com/wp-content/uploads/2015/07/Increasing-Arrow-and-Bars-iStock-117247268.jpg">
 </p>
 <p align="center">Scalability</p>
 
@@ -135,7 +135,7 @@ Latency primarily depends on configuration files, ways of implementation and phy
 In _Solr_, dynamic fields can be set in configuration file, while in _Elasticsearch_ it is OOTB functionality.
 
 <p align="center">
-  <img width="613" height="302" src="https://www.docsvault.com/wordpress/wp-content/uploads/2017/01/document-indexing-400x266.jpg">
+  <img width="613" height="302" alt="Indexing" src="https://www.docsvault.com/wordpress/wp-content/uploads/2017/01/document-indexing-400x266.jpg">
 </p>
 <p align="center">Indexing</p>
 
@@ -192,7 +192,7 @@ For _Solr_ authentication is defined in _security.json_ file or with _Basic Auth
 
 
 <p align="center">
-  <img width="513" height="202" src="https://www.smsam.net/wp-content/uploads/2019/08/Cybersecurity.jpg">
+  <img width="513" height="202" alt="Security" src="https://www.smsam.net/wp-content/uploads/2019/08/Cybersecurity.jpg">
 </p>
 <p align="center">Security</p>
 
