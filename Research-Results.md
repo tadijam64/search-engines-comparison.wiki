@@ -9,12 +9,12 @@ There will also be additional content rendering to test the search performance, 
 
 
 ## Apache Lucene vs. Jackrabbit Oak Lucene
-Apache Lucene is a great root of many search engines in many applications we use everyday. It surely can be considered as a revolution in search world specially if we consider it was made in 1999. However, it is just a library and it is not efficient to use it since the whole system should be set up to have a fast, relevant and remote search engine. **Better approach would be to use some of engines with expanded capabilities based on Apache Lucene, like AEM's Jackrabbit Oak implementation of Lucene.**
+Apache Lucene is a great root of many search engines in many applications we use every day. It surely can be considered as a revolution in search world specially if we consider it was made in 1999. However, it is just a library and it is not efficient to use it since the whole system should be set up to have a fast, relevant and remote search engine. **Better approach would be to use some of engines with expanded capabilities based on Apache Lucene, like AEM's Jackrabbit Oak implementation of Lucene.**
 
 
-Jackrabbit Oak Lucene is a search system, or functionality implemented as part of the AEM's JCR repository to "mark" data from the repository that should be indexed and searched. There are many rules that could be set up and can satisfy all clients needs except the following two:
-* Searching external data - external data should be first saved to the repository to be searched which is often not efficient and scalabile.
-* Scalability - since it can search only data that is saved in the repository, it is not possible to seaarch for external data which is often required by a client.
+Jackrabbit Oak Lucene is a search system, or functionality implemented as part of the AEM's JCR repository to "mark" data from the repository that should be indexed and searched. There are many rules that could be set up and can satisfy all clients’ needs except the following two:
+* Searching external data - external data should be first saved to the repository to be searched which is often not efficient and scalable.
+* Scalability - since it can search only data that is saved in the repository, it is not possible to search for external data which is often required by a client.
 
 
 More details on Jackrabbit Oak Lucene are available in this [post](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Jackrabbit-Oak-Lucene----AEM).
@@ -32,7 +32,7 @@ These are both infrastructures that rely on Apache Lucene. They are similar sinc
 
 > **Note that this research is based on using the search engines with Adobe Experience Manager and We Retail application, so it might not be the case for every other business case. Also, please take notice of the versions of used technologies mentioned in the [Introduction section](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene-vs.-Apache-Solr-vs.-Elasticsearch#introduction), because both Apache Solr and Elasticsearch tend to improve their functionalities pretty often.**
 
-For this purpose, there is a great article on top 10 criteria for evaluating search engines made by SEARCH TECHNOLOGIES - part of ACCENTURE. Every criteria is going to be mentioned and explained in relation with the research made in this project.
+For this purpose, there is a great article on top 10 criteria for evaluating search engines made by SEARCH TECHNOLOGIES - part of ACCENTURE. Every criterion is going to be mentioned and explained in relation with the research made in this project.
 
 
 ### 1. Core Technology
@@ -64,7 +64,7 @@ In Elasticsearch, borders are set in configuration files. The number of document
 </p>
 <p align="center">Scalability</p>
 
-**Since scalability is in correlation with speed, I will show you the difference in speed while searching terms with both search engines compared.** When using Solr or Elasticsearch for production purposes, it is always important to set results border. I.e get only ~30 results by one request because getting billion of them will slow down the entire search. It is easier to send new request for every 30 results because user will rarely use any results that are not in the top 10. If user is using results lower in the list, then sorting mechanism or index configurations are not configured well enough.
+**Since scalability is in correlation with speed, I will show you the difference in speed while searching terms with both search engines compared.** When using Solr or Elasticsearch for production purposes, it is always important to set results border. I.e. get only ~30 results by one request because getting billion of them will slow down the entire search. It is easier to send new request for every 30 results because user will rarely use any results that are not in the top 10. If user is using results lower in the list, then sorting mechanism or index configurations are not configured well enough.
 
 
 > 16.12.2019 12:37:23.844 *INFO* [0:0:0:0:0:0:0:1 [1576496243629] GET /content/we-retail/language-masters/en/products.mysearchresults.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SearchServlet **Solr - Getting 1000 items from index time: 211**
@@ -145,7 +145,7 @@ Time required for indexing in this case was the following:
 
 > 16.12.2019 13:41:44.143 *INFO* [0:0:0:0:0:0:0:1 [1576500102131] GET /content/we-retail/language-masters/en/products.indexElasticsearchPages.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.ElasticsearchServlet **Elasticsearch - Indexing ~1000 items takes: 1031**
 
-Difference here is significant considering only ~1000 documents are indexed. But again, this can not prove anything since configurations and code implementations are different. When working with Elasticsearch we've used approach with indexing content in JSON format, while in the Solr case, we've created new object for every document and then index objects one by one. Tis is main difference in these results.
+Difference here is significant considering only ~1000 documents are indexed. But again, this cannot prove anything since configurations and code implementations are different. When working with Elasticsearch we've used approach with indexing content in JSON format, while in the Solr case, we've created new object for every document and then index objects one by one. Tis is main difference in these results.
 
 **Index creation and manipulation is satisfying for given use case in both search engines.**
 
@@ -204,7 +204,7 @@ _Apache Solr_ supports only rule-based authentication while _Elasticsearch_ supp
 There is no OOTB user interface for Apache Solr and Elasticsearch.
 
 ### 10. Administration, Monitoring & Maintenance
-Apache Solr has free administration interface which is very detailed, intuitive and reliable, while Elasticsearch has the same, but it is free only for trail period of 14 days.
+Apache Solr has free administration interface, which is very detailed, intuitive and reliable, while Elasticsearch has the same, but it is free only for trail period of 14 days.
 
 
 <p align="right"><a href="https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki">Apache Lucene vs. Apache Solr vs. Elasticsearch -></a></p>
