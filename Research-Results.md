@@ -3,7 +3,7 @@ We Retail is a Web shop that contains about 800 pages which is not much in aspec
 There will also be additional content rendering to test the search performance, but for now focus will be on ease of starting to use the search engines mentioned and how well they perform at common, usual business case of Web-shop application.
 
 <p align="center">
-  <img width="513" height="202" src="https://user-images.githubusercontent.com/21061194/69993586-67b78680-154c-11ea-9fff-e21abdebae1a.png">
+  <img width="813" height="402" src="https://user-images.githubusercontent.com/21061194/69993586-67b78680-154c-11ea-9fff-e21abdebae1a.png">
 </p>
 <p align="center">We Retail Home Page</p>
 
