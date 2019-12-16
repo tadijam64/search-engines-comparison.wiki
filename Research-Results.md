@@ -60,7 +60,7 @@ In Solr, maximum number of documents per one index is 2 billion.  There are no o
 In Elasticsearch, borders are set in configuration files. The number of documents per one shard is 2 billion, but it is always recommended to use lower number of fields inside of one document, and larger number of documents. Maximum number of fields is defined inside of the configuration files. There are methods that can improve retrieving large number of documents like Scroll API.
 
 <p align="center">
-  <img width="513" height="202" src="http://merger.com/wp-content/uploads/2015/07/Increasing-Arrow-and-Bars-iStock-117247268.jpg">
+  <img width="713" height="402" src="http://merger.com/wp-content/uploads/2015/07/Increasing-Arrow-and-Bars-iStock-117247268.jpg">
 </p>
 <p align="center">Scalability</p>
 
