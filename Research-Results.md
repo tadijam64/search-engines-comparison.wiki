@@ -1,4 +1,6 @@
-We Retail is a Web shop that contains about 800 pages which is not much in aspect of what search engines can handle, but it is common application with real content and search engine component as a core functionality. There will also be additional content rendering to test search performance, but for now the focus will be on ease of starting to use the search engines mentioned and how well they perform at common, usual business case of Web-shop application.
+We Retail is a Web shop that contains about 800 pages which is not much in aspect of what search engines can handle. Why is it good for testing search engines? For true comparison there is no sense to test edge cases to see which technology is better. It has more sense to test regular, usual business cases and see how easy or hard is it to implement some search engine in that cases. Another good point of working with We Retail application is that it is common application with the real content and search component as a core functionality.
+
+There will also be additional content rendering to test the search performance, but for now focus will be on ease of starting to use the search engines mentioned and how well they perform at common, usual business case of Web-shop application.
 
 ![WeRetial](https://user-images.githubusercontent.com/21061194/69993586-67b78680-154c-11ea-9fff-e21abdebae1a.png)
 > We Retail Home Page
