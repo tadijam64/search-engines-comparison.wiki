@@ -37,6 +37,20 @@ After downloading Solr, run it by going to the _"solr-version/bin"_ and run _./s
 
 ## Implementation
 
+
+### What we want to achieve?
+
+We want user to be able to index data, delete indexing data and search for data in Elasticsearch all from one component like this:
+
+
+<p align="center">
+  <img width="800" height="350" src="https://user-images.githubusercontent.com/21061194/70898464-ff10e500-1ff4-11ea-959b-0732cfa42302.png">
+</p>
+<p align="center">Solr collection management</p>
+
+
+How to do this?
+
 ### Configuration files
 First, we are going to show the most important snippets we've changed to be able to work with the data from AEM. All work from this chapter is done inside of manager-schema.xml file. Other files didn't need any specific change for purpose of establishing a regular search application for AEM data. It does not mean that this is true for all business cases. It is often required to define at least some synonyms.
 
