@@ -135,7 +135,7 @@ Latency primarily depends on configuration files, ways of implementation and phy
 In _Solr_, dynamic fields can be set in configuration file, while in _Elasticsearch_ it is OOTB functionality.
 
 <p align="center">
-  <img width="513" height="202" src="https://www.docsvault.com/wordpress/wp-content/uploads/2017/01/document-indexing-400x266.jpg">
+  <img width="113" height="352" src="https://www.docsvault.com/wordpress/wp-content/uploads/2017/01/document-indexing-400x266.jpg">
 </p>
 <p align="center">Indexing</p>
 
