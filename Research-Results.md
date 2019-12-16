@@ -145,6 +145,11 @@ Difference here is significant considering only ~1000 documents are indexed. But
 > * “Did you mean”
 > * Auto suggestion/query completion
 
+
+Query speed in already mentioned in the Scalability section. Boolean search was used in Elasticsearch and it is pretty intuitive to work with querying. It is simple system to write more complex queries and combine them. Both search engines support wildcards which are used for partial term queries i.e. "*irt" when searching for "shirt".
+
+Fields were searched, but only documents were returned in results since it is natural for AEM nodes.  Synonyms, stemming, lemming, range searches etc are all supported, but not used widely in this business case.
+
 **All of above functionalities are expected of a search engine to be able to handle, and they are all possible to implement in both Apache Solr and Elasticsearch.**
 
 ### 7. Search Relevancy
