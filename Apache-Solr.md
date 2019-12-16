@@ -2,7 +2,7 @@ In this post I'll show you what is Apache Solr and what are advantages of using 
 It will also be shown how to index and search data using **Apache Solr and AEM**, how to properly index unstructured data from AEM and what are the ways of searching through it.
 
 <p align="center">
-  <img width="500" height="350" src="https://zdnet1.cbsistatic.com/hub/i/2019/11/25/68e2e51f-d8b1-40eb-ae85-ac106f1ea199/fc320bb28e59d4b427284511960e5954/apache-solr-logo.png">
+  <img width="800" height="350" src="https://zdnet1.cbsistatic.com/hub/i/2019/11/25/68e2e51f-d8b1-40eb-ae85-ac106f1ea199/fc320bb28e59d4b427284511960e5954/apache-solr-logo.png">
 </p>
 <p align="center">Source: <a href="https://www.zdnet.com/article/exploit-code-published-for-two-dangerous-apache-solr-remote-code-execution-flaws/">ZDNet</a></p>
 
@@ -44,7 +44,7 @@ We want user to be able to index data, delete indexing data and search for data 
 
 
 <p align="center">
-  <img width="800" height="350" src="https://user-images.githubusercontent.com/21061194/70898464-ff10e500-1ff4-11ea-959b-0732cfa42302.png">
+  <img width="600" height="350" src="https://user-images.githubusercontent.com/21061194/70898464-ff10e500-1ff4-11ea-959b-0732cfa42302.png">
 </p>
 <p align="center">Solr collection management</p>
 
