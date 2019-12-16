@@ -2,7 +2,7 @@ In this post I'll show you what is Apache Solr and what are advantages of using 
 It will also be shown how to index and search data using **Apache Solr and AEM**, how to properly index unstructured data from AEM and what are the ways of searching through it.
 
 <p align="center">
-  <img width="800" height="350" src="https://zdnet1.cbsistatic.com/hub/i/2019/11/25/68e2e51f-d8b1-40eb-ae85-ac106f1ea199/fc320bb28e59d4b427284511960e5954/apache-solr-logo.png">
+  <img width="800" height="350" ale = "Apache Solr" src="https://zdnet1.cbsistatic.com/hub/i/2019/11/25/68e2e51f-d8b1-40eb-ae85-ac106f1ea199/fc320bb28e59d4b427284511960e5954/apache-solr-logo.png">
 </p>
 <p align="center">Source: <a href="https://www.zdnet.com/article/exploit-code-published-for-two-dangerous-apache-solr-remote-code-execution-flaws/">ZDNet</a></p>
 
@@ -44,7 +44,7 @@ We want user to be able to index data, delete indexing data and search for data 
 
 
 <p align="center">
-  <img width="700" height="350" src="https://user-images.githubusercontent.com/21061194/70898464-ff10e500-1ff4-11ea-959b-0732cfa42302.png">
+  <img width="700" height="350" alt = "Solr collection" src="https://user-images.githubusercontent.com/21061194/70898464-ff10e500-1ff4-11ea-959b-0732cfa42302.png">
 </p>
 <p align="center">Solr collection management</p>
 
@@ -261,7 +261,7 @@ It is also possible to define languages this way where different analyzers are u
 Now we have our configuration set properly to work with Apache Solr. **All Solr configuration files can be found** [here](https://github.com/tadijam64/search-engines-comparison-on-we-retail/tree/master/core/src/resources/solrConfig).
 
 <p align="center">
-  <img width="350" height="300" src="https://media.giphy.com/media/1bHdnX1QMeQTe/giphy.gif">
+  <img width="350" height="300" alt="Apache Solr Configuration" src="https://media.giphy.com/media/1bHdnX1QMeQTe/giphy.gif">
 </p>
 <p align="center">Apache Solr Configuration Hell</a></p>
 
@@ -374,7 +374,7 @@ The following is a frontend code which allows user to index and search for data 
 
 
 <p align="center">
-  <img width="800" height="300" src="https://user-images.githubusercontent.com/21061194/70437795-b4d7b300-1a8c-11ea-8a13-982198da2c9d.png">
+  <img width="800" height="300" alt="Apache Solr Search" src="https://user-images.githubusercontent.com/21061194/70437795-b4d7b300-1a8c-11ea-8a13-982198da2c9d.png">
 </p>
 <p align="center">Apache Solr Search</a></p>
 
@@ -475,7 +475,7 @@ public class SolrServerConfigurationImpl implements SolrServerConfiguration
 **This way content authors can edit Solr server details inside the `system/console/configMgr`:**
 
 <p align="center">
-  <img width="1200" height="200" src="https://user-images.githubusercontent.com/21061194/70439164-a9d25200-1a8f-11ea-886d-e84d4876f3ac.png">
+  <img width="1200" height="200" alt="Apache Solr Server" src="https://user-images.githubusercontent.com/21061194/70439164-a9d25200-1a8f-11ea-886d-e84d4876f3ac.png">
 </p>
 <p align="center">Apache Solr Server Details</a></p>
 
@@ -736,7 +736,7 @@ We are now ready to search indexed data.
 
 
 <p align="center">
-  <img width="350" height="350" src="https://media.giphy.com/media/26n6WywJyh39n1pBu/giphy.gif">
+  <img width="350" height="350" alt="Apache Solr Search" src="https://media.giphy.com/media/26n6WywJyh39n1pBu/giphy.gif">
 </p>
 <p align="center">Apache Solr Search</a></p>
 
@@ -847,7 +847,7 @@ After taking the request parameters such as search term (fulltext), _SolrQuery_ 
 **This way user gets the desired results:**
 
 <p align="center">
-  <img width="800" height="400" src="https://user-images.githubusercontent.com/21061194/70442220-2f590080-1a96-11ea-9cd6-a301d78dcdac.png">
+  <img width="800" height="400" alt="Apache Solr Search Results" src="https://user-images.githubusercontent.com/21061194/70442220-2f590080-1a96-11ea-9cd6-a301d78dcdac.png">
 </p>
 <p align="center">Apache Solr Search Results</p>
 
