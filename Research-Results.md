@@ -6,22 +6,24 @@ There will also be additional content rendering to test the search performance, 
 > We Retail Home Page
 
 ## Apache Lucene vs. Jackrabbit Oak Lucene
-Apache Lucene is a great root of many search engines of many applications we use everyday. It surely can be considered as a revolution in search world specially if we consider it was made in 1999. However, it is just a library and it is not efficient to use it since the whole system should be set up to have a fast, relevant and remote search engine. **Better approach would be to use some of engines that have expanded capabilities based on Apache Lucene, like AEM's Jackrabbit Oak implementation of Lucene.**
+Apache Lucene is a great root of many search engines in many applications we use everyday. It surely can be considered as a revolution in search world specially if we consider it was made in 1999. However, it is just a library and it is not efficient to use it since the whole system should be set up to have a fast, relevant and remote search engine. **Better approach would be to use some of engines with expanded capabilities based on Apache Lucene, like AEM's Jackrabbit Oak implementation of Lucene.**
 
 
-Jackrabbit Oak Lucene is search implemented as part of AEM's JCR repository to "mark" data from the repository that should be indexed and searched. There are many rules that could be set up and can satisfy all clients needs except the following two:
-* Scalability - it can search only data that is saved in repository which requires large memory resources.
+Jackrabbit Oak Lucene is a search system, or functionality implemented as part of the AEM's JCR repository to "mark" data from the repository that should be indexed and searched. There are many rules that could be set up and can satisfy all clients needs except the following two:
 * Searching external data - external data should be first saved to the repository to be searched which is often not efficient and scalabile.
+* Scalability - since it can search only data that is saved in the repository, it is not possible to seaarch for external data which is often required by a client.
 
-Many details of Jackrabbit Oak Lucene is available in this post:
-//TODO
+
+More details on Jackrabbit Oak Lucene are available in this [post](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Jackrabbit-Oak-Lucene----AEM).
+
+Two problems mentioned above are solvable by using one the technologies from the following section.
 
 ## Apache Solr vs. Elasticsearch
 These are both infrastructures that rely on Apache Lucene. They are similar since they are both using Lucene, but there are some differences to be compared.
 
-> **Note that this research is based on using the search engines with Adobe Experience Manager and We Retail application, so it might not be the case for every other business case. Also, please take notice of versions mentioned in the [Introduction section](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene-vs.-Apache-Solr-vs.-Elasticsearch#introduction), because these parameters can be changed in the future.**
+> **Note that this research is based on using the search engines with Adobe Experience Manager and We Retail application, so it might not be the case for every other business case. Also, please take notice of the versions of used technologies mentioned in the [Introduction section](https://github.com/tadijam64/search-engines-comparison-on-we-retail/wiki/Apache-Lucene-vs.-Apache-Solr-vs.-Elasticsearch#introduction), because both Apache Solr and Elasticsearch tend to improve their functionalities pretty often.**
 
-For this purpose, there is a great article on top 10 criteria for evaluating search engines made by SEARCH TECHNOLOGIES - part of ACCENTURE. Every one of them is going to be mentioned and explained in relation with research made in this project.
+For this purpose, there is a great article on top 10 criteria for evaluating search engines made by SEARCH TECHNOLOGIES - part of ACCENTURE. Every criteria is going to be mentioned and explained in relation with the research made in this project.
 
 
 ### 1. Core Technology
@@ -30,7 +32,9 @@ For this purpose, there is a great article on top 10 criteria for evaluating sea
 > * What are the total licensing costs?
 > * What are the skill sets needed?
 
-Apache Solr and Elasticsearch are both written in Java and based on Apache Lucene. They are both open source projects, so no licensing costs are needed. Skills needed are basic programming skills, because they can be implemented in almost all programming languages. Documentation is pretty detailed and there are a lot of examples available.
+Apache Solr and Elasticsearch are both written in Java and based on Apache Lucene. They are both open source projects. Skills needed are basic programming skills, because they can be implemented in almost all programming languages. Documentation is pretty detailed and there are a lot of examples available.
+
+They both offer free trial, but enterprise use is defined by the price models which are developed based on user needs and implementation specifications.
 
 **However, for me personally, Elasticsearch has better documentation and works on higher abstraction level with its High-Level-Rest-Java client. Also, it has documentation available in both Java or CURL, while for Apache Solr it is mostly written only for CURL.**
 
@@ -44,7 +48,23 @@ Scalability is what search engines are made for. Both compared search engines ar
 
 In Solr, maximum number of documents per one index is 2 billion.  There are no other restrictions, but performance is significantly lower when unusual number of documents/fields are indexed. This could be avoided with proper use of indexes, documents fields and configuration files. I.e. dynamic fields are usually sign of a bad configuration in Solr. It is hard to reach limits on production app.
 
-In Elasticsearch, borders are set in configuration files. The number of documents per one shard is 2 billion, but it is always recommended to use lower number of fields inside of one document, and larger number of documents. Maximum number of fields is defined inside of configuration files. There are methods that can improve retrieving large number of documents like Scroll API.
+In Elasticsearch, borders are set in configuration files. The number of documents per one shard is 2 billion, but it is always recommended to use lower number of fields inside of one document, and larger number of documents. Maximum number of fields is defined inside of the configuration files. There are methods that can improve retrieving large number of documents like Scroll API.
+
+**Since scalability is in correlation with speed, I will show you the difference in speed while searching terms with both search engines compared.** When using Solr or Elasticsearch for production purposes, it is always important to set results border. I.e get only ~30 results by one request because getting billion of them will slow down the entire search. It is easier to send new request for every 30 results because user will rarely use any results that are not in the top 10. If user is using results lower in the list, then sorting mechanism or index configurations are not configured well enough.
+
+
+16.12.2019 12:37:23.844 *INFO* [0:0:0:0:0:0:0:1 [1576496243629] GET /content/we-retail/language-masters/en/products.mysearchresults.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SearchServlet **Solr - Getting 1000 items from index time: 211**
+
+16.12.2019 12:37:42.099 *INFO* [0:0:0:0:0:0:0:1 [1576496261943] GET /content/we-retail/language-masters/en/products.mysearchresults.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SearchServlet **Elasticsearch - Getting 1000 items from index time: 154**
+
+Second time I've attempted to do the same:
+
+16.12.2019 12:40:16.435 *INFO* [0:0:0:0:0:0:0:1 [1576496416269] GET /content/we-retail/language-masters/en/products.mysearchresults.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SearchServlet **Solr - Getting 1000 items from index time: 165**
+
+16.12.2019 12:39:44.241 *INFO* [0:0:0:0:0:0:0:1 [1576496384165] GET /content/we-retail/language-masters/en/products.mysearchresults.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SearchServlet **Elasticsearch - Getting 1000 items from index time: 74**
+
+**We can see that Elasticsearch is slightly faster in this particular business case.**
+**This is only the time needed to get results from the index. Of course, both Apache Solr and Elasticsearch function on Apache Lucene, so the difference of these results is mainly in different configurations.**
 
 **The app used for this research had only ~800 documents so it had no scalability problems.**
 
