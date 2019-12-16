@@ -44,7 +44,7 @@ We want user to be able to index data, delete indexing data and search for data 
 
 
 <p align="center">
-  <img width="600" height="350" src="https://user-images.githubusercontent.com/21061194/70898464-ff10e500-1ff4-11ea-959b-0732cfa42302.png">
+  <img width="700" height="350" src="https://user-images.githubusercontent.com/21061194/70898464-ff10e500-1ff4-11ea-959b-0732cfa42302.png">
 </p>
 <p align="center">Solr collection management</p>
 
