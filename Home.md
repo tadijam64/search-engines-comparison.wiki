@@ -5,7 +5,7 @@ Since we are witnessing fast growth of data, scalability isn't a problem that on
 
 
 <p align="center">
-  <img width="800" height="400" src="https://previews.123rf.com/images/vectortone/vectortone1609/vectortone160900021/62742793-big-data-and-data-analysis-information-data-and-gadgets-icon-flowing-through-the-searching-operation.jpg">
+  <img width="800" height="400" alt="Search engines" src="https://previews.123rf.com/images/vectortone/vectortone1609/vectortone160900021/62742793-big-data-and-data-analysis-information-data-and-gadgets-icon-flowing-through-the-searching-operation.jpg">
 </p>
 <p align="center">Source: <a href="https://www.123rf.com/photo_62742793_stock-vector-big-data-and-data-analysis-information-data-and-gadgets-icon-flowing-through-the-searching-operation.html">123RF</a></p>
 
@@ -63,7 +63,7 @@ According to Bernard Marr, "[How Much Data Do We Create Every Day](https://www.f
 
 
 <p align="center">
-  <img width="870" height="300" src="https://www.hivery.com/wp-content/uploads/2018/07/imgDefault2.jpg">
+  <img width="870" height="300" ale= "Big Data" src="https://www.hivery.com/wp-content/uploads/2018/07/imgDefault2.jpg">
 </p>
 <p align="center">Source: <a href="https://images.unsplash.com/photo-1527474305487-b87b222841cc?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1267&q=80">Unsplash</a></p>
 
@@ -79,7 +79,7 @@ If you correlate this research with Marissa Mayer's talk on Web 2.0 conference, 
 **The truth is that the solution is not so complex as it seems, and it was made in 1999. by Doug Cutting in the form of Apache Lucene search library.**
 
 <p align="center">
-  <img width="513" height="202" src="https://lucene.apache.org/images/mantle-asf.png">
+  <img width="513" height="202" alt="Apache Lucene" src="https://lucene.apache.org/images/mantle-asf.png">
 </p>
 <p align="center">Apache Lucene Logo</p>
 
@@ -95,7 +95,7 @@ There are also some other search engines which can be found [here](https://alter
 
 The main question when you are dealing with customer that prefer fast and reliable search engine (every customer?) is to use Elasticsearch or Apache Solr.
 <p align="center">
-  <img width="870" height="300" src="https://logz.io/wp-content/uploads/2016/09/soir-versus-elasticsearch-1-1024x372.jpg">
+  <img width="870" height="300" alt="Elasticsearch vs. Apache Solr" src="https://logz.io/wp-content/uploads/2016/09/soir-versus-elasticsearch-1-1024x372.jpg">
 </p>
 <p align="center">Source: <a href="https://logz.io/blog/solr-vs-elasticsearch/">logz.io</a></p>
 With the goal of answering that question, I'll provide the results of my research made using the following technologies:
@@ -112,7 +112,7 @@ With the goal of answering that question, I'll provide the results of my researc
 To avoid thinking of an imaginary business case and content, We Retail - reference project for AEM is used.
 Here is snapshot of search component:
 
-<img width="1250" height="300" alt="Screenshot 2019-12-01 at 20 48 37" src="https://user-images.githubusercontent.com/21061194/69919336-0aec9b00-147c-11ea-8d24-77dea683bcfb.png">
+<img width="1250" height="300" alt="We Retail Search Component" src="https://user-images.githubusercontent.com/21061194/69919336-0aec9b00-147c-11ea-8d24-77dea683bcfb.png">
 
 <p align="center">We Retail Search Component</p>
 The search component is updated with an option for the user to choose a search engine to execute a query with the given term.
