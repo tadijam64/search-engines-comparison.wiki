@@ -53,15 +53,17 @@ In Elasticsearch, borders are set in configuration files. The number of document
 **Since scalability is in correlation with speed, I will show you the difference in speed while searching terms with both search engines compared.** When using Solr or Elasticsearch for production purposes, it is always important to set results border. I.e get only ~30 results by one request because getting billion of them will slow down the entire search. It is easier to send new request for every 30 results because user will rarely use any results that are not in the top 10. If user is using results lower in the list, then sorting mechanism or index configurations are not configured well enough.
 
 
-16.12.2019 12:37:23.844 *INFO* [0:0:0:0:0:0:0:1 [1576496243629] GET /content/we-retail/language-masters/en/products.mysearchresults.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SearchServlet **Solr - Getting 1000 items from index time: 211**
+> 16.12.2019 12:37:23.844 *INFO* [0:0:0:0:0:0:0:1 [1576496243629] GET /content/we-retail/language-masters/en/products.mysearchresults.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SearchServlet **Solr - Getting 1000 items from index time: 211**
 
-16.12.2019 12:37:42.099 *INFO* [0:0:0:0:0:0:0:1 [1576496261943] GET /content/we-retail/language-masters/en/products.mysearchresults.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SearchServlet **Elasticsearch - Getting 1000 items from index time: 154**
+
+> 16.12.2019 12:37:42.099 *INFO* [0:0:0:0:0:0:0:1 [1576496261943] GET /content/we-retail/language-masters/en/products.mysearchresults.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SearchServlet **Elasticsearch - Getting 1000 items from index time: 154**
 
 Second time I've attempted to do the same:
 
-16.12.2019 12:40:16.435 *INFO* [0:0:0:0:0:0:0:1 [1576496416269] GET /content/we-retail/language-masters/en/products.mysearchresults.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SearchServlet **Solr - Getting 1000 items from index time: 165**
+> 16.12.2019 12:40:16.435 *INFO* [0:0:0:0:0:0:0:1 [1576496416269] GET /content/we-retail/language-masters/en/products.mysearchresults.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SearchServlet **Solr - Getting 1000 items from index time: 165**
 
-16.12.2019 12:39:44.241 *INFO* [0:0:0:0:0:0:0:1 [1576496384165] GET /content/we-retail/language-masters/en/products.mysearchresults.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SearchServlet **Elasticsearch - Getting 1000 items from index time: 74**
+
+> 16.12.2019 12:39:44.241 *INFO* [0:0:0:0:0:0:0:1 [1576496384165] GET /content/we-retail/language-masters/en/products.mysearchresults.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SearchServlet **Elasticsearch - Getting 1000 items from index time: 74**
 
 **We can see that Elasticsearch is slightly faster in this particular business case.**
 **This is only the time needed to get results from the index. Of course, both Apache Solr and Elasticsearch function on Apache Lucene, so the difference of these results is mainly in different configurations.**
@@ -80,6 +82,9 @@ Second time I've attempted to do the same:
 * Social Media Apps
 * Many Others
 
+In this case Adobe Experience Manager was used successfully.
+
+
 ### 4. Content Processing
 
 > Records merging can follow these rules:
@@ -96,24 +101,32 @@ It is necessary to bring all data (no matter of its source) to the same format f
 
 _Apache Solr_ uses _IndexMergeTool_ to merge different indexes into one, while _Elasticsearch_ has no specific tool for doing this, but it can be done by setting configuration field "max_num_segments=1" and then running _forcemerge_ function.
 
-It is possible to create a unique data taxonomy but it always depends on the business case. For the We Retail application one page represented one document while its properties were represented as a field inside that document. The same was done with Assets (images). It is possible by using _Solr_ and _Elasticsearch_ as well.
+It is possible to create a unique data taxonomy but that always depends on the business case. For the We Retail application one page represented one document while its properties were represented as a field of inside that document. The same was done with Assets (images). This is possible by using _Solr_ and _Elasticsearch_ as well.
 
 Both Solr and Elasticsearch support entity recognition in text. In Elasticsearch it is done by _Annotated Text Plugin_.
 
 There are options of introducing special rules based on machine learning analysis in both search engines.
 
-**While elasticsearch is easier to get started with due to better documentation, higher abstraction level of its API, it is also possible to set many configuration options inside of Java code, without a need to edit configuration (.yaml) files. In Solr it is different, but once you set your .xml configuration files properly, you are ready to perform many search options with minimum room for making a mistake.**
+**While elasticsearch is easier to get started with due to better documentation, higher abstraction level of its API, it is also possible to set many configuration options inside the Java code, without a need to edit configuration (.yaml) files. In Solr it is different, but once you set your .xml configuration files properly, you are ready to perform many search options with minimum room for making mistakes.**
 
 ### 5. Indexing
 > Some aspects of an indexing task include:
 > * Speed of indexing – this is a most commonly evaluated component of indexing. Faster indexing speed allows for greater efficiency, especially if you’re indexing data from social media (ex. millions of tweets per second) or other massive data sources.
 > * Indexing latency – this is the time between indexing and when the content can actually be returned in search results.
 > * Dynamic fields – some search engines require pre-defined fields before indexing while others can automatically define fields during indexing. With the latter, you won’t need to re-index everything
-> as new fields are added; only new fields need to be added for re- indexing.
+> as new fields are added; only new fields need to be added for re-indexing.
 
 Latency primarily depends on configuration files, ways of implementation and physical memory. In Elasticsearch this is usually problem of not using _BulkIndexRequest_ class, but _IndexRequest_ class instead.
 
 In _Solr_, dynamic fields can be set in configuration file, while in _Elasticsearch_ it is OOTB functionality.
+
+Time required for indexing in this case was the following:
+
+> 16.12.2019 13:40:59.575 *INFO* [0:0:0:0:0:0:0:1 [1576500052006] GET /content/we-retail/language-masters/en/products.indexSolrPages.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.SolrIndexingServlet **Solr - Indexing ~1000 items takes: 7399**
+
+> 16.12.2019 13:41:44.143 *INFO* [0:0:0:0:0:0:0:1 [1576500102131] GET /content/we-retail/language-masters/en/products.indexElasticsearchPages.json/_jcr_content/root/header/search HTTP/1.1] we.retail.core.servlets.ElasticsearchServlet **Elasticsearch - Indexing ~1000 items takes: 1031**
+
+Difference here is significant considering only ~1000 documents are indexed. But again, this can not prove anything since configurations and code implementations are different. When working with Elasticsearch we've used approach with indexing content in JSON format, while in the Solr case, we've created new object for every document and then index objects one by one. Tis is main difference in these results.
 
 **Index creation and manipulation is satisfying for given use case in both search engines.**
 
