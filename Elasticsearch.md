@@ -1,7 +1,7 @@
 In this post I'll show you how to make modern, fast and reliable search engines using Elasticsearch in Adobe Experience Manager. Although this post is for Adobe Experience Manager, it is pretty much the same for every other technology, especially the ones based on Java. You are going to learn what is Elasticsearch, why it is used and how to index and search different structured and unstructured data. 
 
 <p align="center">
-  <img width="800" height="400" src="https://miro.medium.com/max/3422/1*BmvPfSSm2G8C-khX1rhCGg.png">
+  <img width="800" height="400" alt="Elasticsearch" src="https://miro.medium.com/max/3422/1*BmvPfSSm2G8C-khX1rhCGg.png">
 </p>
 <p align="center">Source: <a href="https://towardsdatascience.com/dive-into-elasticsearch-fbf848e8cf08">Medium - Dive into Elasticsearch</a></p>
 
@@ -34,7 +34,7 @@ What we want to achieve? We want to make user able to index data, delete existin
 
 
 <p align="center">
-  <img width="800" height="300" src="https://user-images.githubusercontent.com/21061194/70546421-8c74b500-1b6f-11ea-8da7-0d8d653267c2.png">
+  <img width="800" height="300" alt="Elasticsearch index management" src="https://user-images.githubusercontent.com/21061194/70546421-8c74b500-1b6f-11ea-8da7-0d8d653267c2.png">
 </p>
 <p align="center">Elasticsearch index management</p>
 
@@ -614,7 +614,7 @@ After that query is executed and results are converted to the format that will b
 At the end, content is shown to the user:
 
 <p align="center">
-  <img width="800" height="400" src="https://user-images.githubusercontent.com/21061194/70622945-3f4f1c80-1c1d-11ea-95d5-df52411d207a.png">
+  <img width="800" height="400" alt="Elasticsearch on We Retail page" src="https://user-images.githubusercontent.com/21061194/70622945-3f4f1c80-1c1d-11ea-95d5-df52411d207a.png">
 </p>
 <p align="center">Elasticsearch on We Retail page</a></p>
 
