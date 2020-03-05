@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="513" height="202" alt = "Apache Lucene" src="https://lucene.apache.org/images/mantle-asf.png">
+  <img width="513" height="202" alt = "Apache Lucene" src="https://lucene.apache.org/theme/images/lucene/tlp/mantle-community.png">
 </p>
 <p align="center">Apache Lucene Logo</p>
 
