@@ -79,7 +79,7 @@ If you correlate this research with Marissa Mayer's talk on Web 2.0 conference, 
 **The truth is that the solution is not so complex as it seems, and it was made in 1999. by Doug Cutting in the form of Apache Lucene search library.**
 
 <p align="center">
-  <img width="513" height="202" alt="Apache Lucene" src="https://lucene.apache.org/images/mantle-asf.png">
+  <img width="513" height="202" alt="Apache Lucene" src="https://lucene.apache.org/theme/images/lucene/mantle-power.png">
 </p>
 <p align="center">Apache Lucene Logo</p>
 
