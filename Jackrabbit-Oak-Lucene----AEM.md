@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="300" height="300" alt = "Apache Jackrabbit Oak" src="https://jackrabbit.apache.org/jcr/images/logos/jlogo.gif">
+  <img width="600" height="300" alt = "Apache Jackrabbit Oak" src="https://jackrabbit.apache.org/jcr/images/logos/jlogo.gif">
 </p>
 <p align="center">Apache Jackrabbit Oak Logo</p>
 
