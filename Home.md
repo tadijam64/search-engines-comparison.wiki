@@ -63,7 +63,7 @@ According to Bernard Marr, "[How Much Data Do We Create Every Day](https://www.f
 
 
 <p align="center">
-  <img width="870" height="300" ale= "Big Data" src="https://www.hivery.com/wp-content/uploads/2018/07/imgDefault2.jpg">
+  <img width="870" height="300" ale= "Big Data" src="https://images.unsplash.com/photo-1527474305487-b87b222841cc?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1267&q=80">
 </p>
 <p align="center">Source: <a href="https://images.unsplash.com/photo-1527474305487-b87b222841cc?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1267&q=80">Unsplash</a></p>
 
